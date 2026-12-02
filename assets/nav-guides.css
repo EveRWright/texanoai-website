@@ -64,3 +64,21 @@ nav.site-nav > a, nav.site-nav .nav-drop > summary { white-space: nowrap; }
   }
   nav.site-nav .nav-drop-menu .nav-drop-all { border-top: 0; margin-top: 0; font-size: 15px; }
 }
+
+/* Grouped "Guides & Reference" menu + Get started button (preview 2026-12-01). */
+.nav-drop-menu [data-guides-menu] { display: contents; }
+.nav-drop-menu .nav-drop-sep { border-top: 1px solid rgba(212,175,55,.35); margin-top: 4px; }
+nav.site-nav { align-items: center; }
+@media (min-width: 1181px) {
+  nav.site-nav { gap: 22px; }
+  nav.site-nav a.nav-cta { background: #D4AF37; color: #16120C; padding: 8px 14px; border-radius: 3px; }
+  nav.site-nav a.nav-cta:hover { background: #E4C86A; color: #16120C; }
+}
+@media (max-width: 1180px) {
+  nav.site-nav { align-items: stretch; overflow-y: auto; }
+  nav.site-nav .nav-drop-menu .nav-drop-sep { border-top: 0; margin-top: 0; }
+  nav.site-nav a.nav-cta { margin-top: 18px; text-align: center; background: #D4AF37; color: #16120C !important; border-radius: 3px; border-bottom: 0; }
+}
+.bar nav { align-items: center; }
+.bar nav a.nav-cta { background: #D4AF37; color: #16120C; padding: 7px 12px; border-radius: 3px; }
+.bar nav a.nav-cta:hover { background: #E4C86A; color: #16120C; }

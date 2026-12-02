@@ -1,4 +1,5 @@
-/* Guides dropdown (preview 2026-11-25).
+/* Guides & Reference dropdown (preview 2026-11-25; grouped menu 2026-12-01).
+   Only the [data-guides-menu] block is rebuilt; the reference links after it are static HTML.
    To add a guide: add one line to GUIDES below and a card on /guides/index.html.
    Every page's Guides menu is rebuilt from this list, so the nav stays in step everywhere.
    The HTML inside each menu is the no-JavaScript fallback. */
