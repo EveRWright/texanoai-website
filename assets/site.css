@@ -127,7 +127,8 @@ nav.site-nav a.gold { color: var(--gold-soft); }
       rgba(14,22,40,0.42) 58%,
       rgba(14,22,40,0.12) 100%),
     var(--hero-img);
-  background-position: 72% 12%;
+  /* Kit plate: face centre 72.1%/38.0%; 72% 38% frames him better than the stand-in 72% 12% on wide/short masts. */
+  background-position: 72% 38%;
 }
 .hero {
   padding: 72px 0 96px; position: relative; z-index: 1;
@@ -420,7 +421,7 @@ footer a, .site-footer a { color: var(--gold-soft); text-decoration: none; }
         rgba(14,22,40,0.68) 40%,
         rgba(14,22,40,0.92) 100%),
       var(--hero-img);
-    background-position: 80% 28%;
+    background-position: 78% 38%;
   }
   .hero h1, .hero .lede, .hero .motto, .hero .proof {
     text-shadow: 0 2px 16px rgba(8,12,24,0.85);
