@@ -44,7 +44,7 @@ button:focus-visible,
 
 header {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 18px 0 16px;
+  padding: 8px 0 8px; /* 2026-12-01 preview: was 18px 0 16px; header sits higher */
   border-bottom: 1px solid rgba(212,175,55,0.32);
   position: relative; z-index: 40;
 }
