@@ -14,49 +14,54 @@
       font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
       text-align:center; padding:10px 16px; position:sticky; top:0; z-index:100;
     }
-    /* Esther is a plate, not the header background — logo never sits on her crown. */
-    .mast.is-esther {
+    /* Option B (droppable): wider banner — Scout beside the headline; stacks on phones.
+       Logo stays in the header, never on the plate. */
+    .mast.is-scout {
       min-height: 0;
       background-color: var(--bg);
       background-image:
+        linear-gradient(180deg, rgba(212,175,55,0.22), rgba(212,175,55,0.22) 1px, transparent 1px),
         repeating-linear-gradient(
-          180deg,
-          transparent 0 22px,
-          rgba(212,175,55,0.055) 22px 23px
+          90deg,
+          transparent 0 28px,
+          rgba(212,175,55,0.04) 28px 29px
         );
-      background-size: 48px 100%;
-      background-position: calc(42% + 36px) 0;
+      background-size: 100% 100%, 100% 48px;
+      background-position: 0 0, 0 0;
       background-repeat: no-repeat;
     }
-    .est-split {
+    .scout-banner {
       display: grid;
-      grid-template-columns: minmax(220px, 0.85fr) 1.15fr;
-      gap: clamp(18px, 3.5vw, 44px);
+      grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
+      gap: clamp(22px, 4vw, 56px);
       align-items: center;
-      padding: 4px 0 40px;
+      padding: 10px 0 44px;
+      min-width: 0;
     }
-    .est-plate {
+    .scout-plate {
       display: block;
       width: 100%;
-      max-width: 400px;
+      max-width: 380px;
       height: auto;
-      max-height: min(62vh, 520px);
+      max-height: min(58vh, 500px);
       object-fit: contain;
-      object-position: center top;
+      object-position: center bottom;
       background: transparent;
       border: 0;
       filter: drop-shadow(0 16px 36px rgba(0,0,0,0.35));
       justify-self: start;
     }
-    .mast.is-esther .hero {
-      max-width: 36rem;
+    .mast.is-scout .hero {
+      max-width: 42rem;
+      width: 100%;
       margin-left: 0;
-      padding: 12px 0 24px;
+      padding: 8px 0 8px;
       position: relative;
       z-index: 2;
       background: transparent;
+      min-width: 0;
     }
-    .mast.is-esther h1 { max-width: 16ch; }
+    .mast.is-scout h1 { max-width: 18ch; }
     .chip-role {
       display: inline-block; font-family: var(--ui); font-size: 12px; font-weight: 800;
       letter-spacing: .1em; text-transform: uppercase; color: var(--ink);
@@ -87,28 +92,28 @@
     }
     @media (max-width: 900px) {
       .split { grid-template-columns: 1fr; }
-      .est-split {
+      .scout-banner {
         grid-template-columns: 1fr;
         justify-items: center;
-        gap: 14px;
-        padding: 4px 0 28px;
+        gap: 16px;
+        padding: 8px 0 28px;
       }
-      .est-plate {
-        max-width: min(300px, 72vw);
-        max-height: min(42vh, 340px);
+      .scout-plate {
+        max-width: min(220px, 58vw);
+        max-height: min(38vh, 300px);
         justify-self: center;
       }
-      .mast.is-esther { background-image: none; }
-      .mast.is-esther .hero { max-width: 100%; padding: 4px 0 20px; }
+      .mast.is-scout { background-image: none; }
+      .mast.is-scout .hero { max-width: 100%; padding: 4px 0 16px; }
     }
     @media (max-width: 560px) {
-      .est-plate {
-        max-width: min(240px, 78vw);
-        max-height: min(36vh, 280px);
+      .scout-plate {
+        max-width: min(200px, 62vw);
+        max-height: min(32vh, 240px);
       }
     }
     @media (min-width: 1100px) {
-      .est-plate { max-width: 440px; max-height: min(66vh, 560px); }
+      .scout-plate { max-width: 400px; max-height: min(60vh, 520px); }
     }
     .card {
       border-radius: 12px; padding: 22px 22px 18px;
@@ -156,7 +161,7 @@
 <body>
   <div class="nav-backdrop" data-nav-close hidden></div>
   <div class="hold">TexanoAI · Scaffold vs Substitute · org brief</div>
-  <div class="mast is-esther">
+  <div class="mast is-scout">
     <div class="wrap">
       <header>
         <a class="logo" href="/" aria-label="TexanoAI home"><img class="logo-img" src="assets/logo-texanoai-blackline.png?v=20261023" alt="TexanoAI™" width="226" height="72" /></a>
@@ -188,8 +193,8 @@
         </nav>
         </div>
       </header>
-      <div class="est-split">
-        <img class="est-plate" src="team/Scout-navy-gold.jpg?v=20261201" alt="Scout" width="1000" height="1250" />
+      <div class="scout-banner">
+        <img class="scout-plate" src="team/Scout-navy-gold.jpg?v=20261201" alt="Scout" width="1000" height="1250" />
         <section class="hero">
           <div class="chip-role">For organizations</div>
           <p class="eyebrow">Workforce · product · risk</p>
