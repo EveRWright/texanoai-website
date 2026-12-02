@@ -1,84 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>White Papers – TexanoAI<span class="text-orange-600">™</span></title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
-        body { font-family: 'Inter', sans-serif; }
-    </style>
-<style>.tm{color:#ea580c;}</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>White Papers – TexanoAI™</title>
+  <meta name="theme-color" content="#0E1628" />
   <link rel="canonical" href="https://www.texanoai.com/whitepapers/" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-wings-32.png?v=20261023" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-wings-16.png?v=20261023" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css?v=ship-14" />
+  <link rel="stylesheet" href="/assets/nav-guides.css?v=20261125" />
+  <script src="/assets/nav-guides.js?v=20261125" defer></script>
+  <style>
+    /* Whitepapers on the shared brand (2026-12-01): navy #0E1628, justice blue #1F6FEB, gold accent only. */
+    .wp-byline { color: var(--muted); font-family: var(--ui); font-size: 0.95em; margin-bottom: 1.4em; }
+    .wp-note { font-family: var(--ui); font-size: 14px !important; color: var(--muted) !important; border-top: 1px solid rgba(212,175,55,0.32); padding-top: 12px; margin-top: 2em; }
+    .wp-end { border-top: 1px solid rgba(212,175,55,0.32); padding-top: 14px; margin-top: 28px; }
+    .wp-end h2 { margin-top: 0.4em; font-size: 22px; }
+    .wp-end ol { padding-left: 1.3em; }
+    .wp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 8px 0 72px; }
+    .wp-grid article { background: var(--raised); border: 1px solid rgba(31,111,235,0.45); border-top: 3px solid var(--justice); padding: 22px; display: flex; flex-direction: column; font-family: var(--ui); }
+    .wp-grid h2 { font-size: 20px; margin: 0 0 10px; }
+    .wp-grid p { color: var(--muted); font-size: 15px; line-height: 1.55; margin-bottom: 16px; }
+    .wp-grid a.wp-more { margin-top: auto; color: var(--gold-soft); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 900px) { .wp-grid { grid-template-columns: 1fr; } }
+  </style>
 </head>
-<body class="bg-gray-50 text-gray-800">
-<div style="background:#0E1628;color:#E4C86A;font-family:Georgia,serif;font-size:13px;padding:8px 16px;text-align:center;position:relative;z-index:60;">
-  TexanoAI™ ethics &amp; papers archive · <a href="/" style="color:#F5F7FA;text-decoration:underline;">New front door</a>
-</div>
-    <header class="fixed top-0 inset-x-0 z-50 bg-white border-b">
-      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-        <a href="/" class="font-extrabold text-xl text-gray-900">TexanoAI<span class="text-orange-600">™</span></a>
-        <nav class="hidden md:flex items-center gap-6 text-sm">
-          <a class='hover:opacity-80' href='../index.html#about'>About</a>
-          <a class='hover:opacity-80' href='../index.html#mmx'>MMX™ &amp; Pulse™</a>
-          <a class='hover:opacity-80' href='../index.html#raguelai'>RaguelAI™</a>
-          <a href="index.html" class="hover:opacity-80 font-bold text-orange-600">White Papers</a>
-          <a href="/blog/" class="hover:opacity-80">Blog</a>
-          <a class='inline-flex items-center px-3 py-1.5 rounded-md bg-orange-600 text-white hover:bg-orange-700' href='../index.html#contact'>Contact</a>
-        </nav>
-        <button id="navOpen" aria-controls="mobileDrawer" aria-expanded="false" aria-label="Open menu"
-                class="md:hidden inline-flex items-center justify-center p-2 rounded border border-gray-300 text-gray-700">☰</button>
+<body>
+  <div class="nav-backdrop" data-nav-close hidden></div>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="/" aria-label="TexanoAI home">
+        <img class="logo-img" src="/assets/logo-texanoai-blackline.png?v=20261023" alt="TexanoAI™" width="226" height="72" />
+      </a>
+      <div class="header-right">
+        <span class="stars header-stars-desktop" aria-hidden="true">
+          <span class="s">★</span><span class="s lg">★</span><span class="s">★</span>
+        </span>
+        <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/blog/">Blog</a>
+        <a href="/mmx-ethics.html">Ethics</a>
+        <a href="/dictionary.html">Dictionary</a>
+        <a href="/about.html">About</a>
+        <details class="nav-drop">
+          <summary>Guides</summary>
+          <div class="nav-drop-menu" data-guides-menu>
+            <a href="/guides/visual-artists/">Visual Artists</a>
+            <a class="nav-drop-all" href="/guides/">All guides</a>
+          </div>
+        </details>
+        <a class="gold" href="/intake.html">Get started</a>
+      </nav>
       </div>
     </header>
-    <div class="h-16 md:h-[68px]"></div>
-    <div id="mobileDrawer" aria-hidden="true" class="fixed inset-0 z-50 hidden">
-      <div id="navOverlay" class="absolute inset-0 bg-black/60"></div>
-      <nav class="absolute right-0 top-0 h-full w-72 max-w-[80vw] bg-white shadow-2xl p-4 flex flex-col gap-3 text-base">
-        <div class="flex items-center justify-between pb-2 border-b">
-          <span class="font-extrabold text-lg text-gray-900">TexanoAI<span class="text-orange-600">™</span></span>
-          <button id="navClose" aria-label="Close menu" class="p-2 rounded border border-gray-300">✕</button>
+
+    <section class="page-hero">
+      <h1>Research &amp; White Papers</h1>
+    </section>
+
+    <div>
+<p class="wp-byline">By TexanoAI™ • <time>Updated</time></p>
+        <p>Our white papers explore the philosophy and mechanics behind TexanoAI™. Each paper offers a deeper dive into the principles guiding our technology and the practical implications for organisations seeking to build fair, accountable and human-centered AI.</p>
+        <div class="wp-grid">
+            <article>
+                <div>
+                    <h2>The Ethics Pulse™: Why AI Needs a Heartbeat of Purpose</h2>
+                    <p>Discover how a fairness-first guardrail transforms AI from a passive tool into a moral engine. We outline why kindness isn’t enough and how due process, transparency and harm minimisation help guide users toward lawful, constructive ends.</p>
+                </div>
+                <a class="wp-more" href="ethics-pulse-heartbeat.html">Read more →</a>
+            </article>
+            <article>
+                <div>
+                    <h2>MMX™ in Plain English: A Purpose-Driven Primer</h2>
+                    <p>What exactly is MMX™? This primer breaks down the Motivation × Identity × Context × Time engine in simple terms. Learn how measuring human factors results in AI that respects agency and avoids drift.</p>
+                </div>
+                <a class="wp-more" href="mmx-plain-english.html">Read more →</a>
+            </article>
+            <article>
+                <div>
+                    <h2>Epistemic Transparency: Facts, Assumptions, Projections</h2>
+                    <p>In an age of hallucinations, labeling every claim as Fact, Assumption or Projection is revolutionary. This paper explains how F/A/P improves accuracy, trust and auditability without revealing proprietary code.</p>
+                </div>
+                <a class="wp-more" href="epistemic-transparency.html">Read more →</a>
+            </article>
         </div>
-        <a class='py-2' href='../index.html#about'>About</a>
-        <a class='py-2' href='../index.html#mmx'>MMX™ &amp; Pulse™</a>
-        <a class='py-2' href='../index.html#raguelai'>RaguelAI™</a>
-        <a href="index.html" class="py-2 font-semibold text-orange-600">White Papers</a>
-        <a href="/blog/" class="py-2">Blog</a>
-        <a class='inline-flex mt-2 items-center justify-center px-3 py-2 rounded-md bg-orange-600 text-white' href='../index.html#contact'>Contact</a>
-      </nav>
+
     </div>
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <h1 class="text-4xl font-extrabold text-gray-900 mb-10">Research &amp; White Papers</h1>
-<p class="byline text-sm text-gray-500 mt-1">By TexanoAI<span class="text-orange-600">™</span> • <time>Updated</time></p>
-        <p class="text-lg text-gray-700 mb-8">Our white papers explore the philosophy and mechanics behind TexanoAI<span class="text-orange-600">™</span>. Each paper offers a deeper dive into the principles guiding our technology and the practical implications for organisations seeking to build fair, accountable and human-centered AI.</p>
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            <article class="bg-white border rounded-xl shadow p-6 flex flex-col justify-between">
-                <div>
-                    <h2 class="text-xl font-semibold text-gray-900 mb-2">The Ethics Pulse™: Why AI Needs a Heartbeat of Purpose</h2>
-                    <p class="text-sm text-gray-700 mb-4">Discover how a fairness-first guardrail transforms AI from a passive tool into a moral engine. We outline why kindness isn’t enough and how due process, transparency and harm minimisation help guide users toward lawful, constructive ends.</p>
-                </div>
-                <a class='mt-auto inline-block text-orange-600 font-medium hover:underline' href='ethics-pulse-heartbeat.html'>Read more →</a>
-            </article>
-            <article class="bg-white border rounded-xl shadow p-6 flex flex-col justify-between">
-                <div>
-                    <h2 class="text-xl font-semibold text-gray-900 mb-2">MMX™ in Plain English: A Purpose-Driven Primer</h2>
-                    <p class="text-sm text-gray-700 mb-4">What exactly is MMX™? This primer breaks down the Motivation × Identity × Context × Time engine in simple terms. Learn how measuring human factors results in AI that respects agency and avoids drift.</p>
-                </div>
-                <a class='mt-auto inline-block text-orange-600 font-medium hover:underline' href='mmx-plain-english.html'>Read more →</a>
-            </article>
-            <article class="bg-white border rounded-xl shadow p-6 flex flex-col justify-between">
-                <div>
-                    <h2 class="text-xl font-semibold text-gray-900 mb-2">Epistemic Transparency: Facts, Assumptions, Projections</h2>
-                    <p class="text-sm text-gray-700 mb-4">In an age of hallucinations, labeling every claim as Fact, Assumption or Projection is revolutionary. This paper explains how F/A/P improves accuracy, trust and auditability without revealing proprietary code.</p>
-                </div>
-                <a class='mt-auto inline-block text-orange-600 font-medium hover:underline' href='epistemic-transparency.html'>Read more →</a>
-            </article>
-        </div>
-    </main>
-    <footer class="bg-gray-800 text-white py-8 mt-8">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <p class="text-sm text-gray-400">© 2025 TexanoAI<span class="text-orange-600">™</span>. All rights reserved.</p>
-      </div>
+
+    <footer>
+      <span>© TexanoAI™ · MMX™ · Ethics Pulse™</span>
+      <span class="footer-links">
+        <a href="/blog/">Blog</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="/whitepapers/">White papers</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="/privacy.html">Privacy</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="/terms.html">Terms</a>
+      </span>
     </footer>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector(".nav-toggle");
+      var backdrop = document.querySelector(".nav-backdrop");
+      var nav = document.getElementById("site-nav");
+      if (!toggle || !nav) return;
+      function setOpen(open) {
+        document.body.classList.toggle("nav-open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        if (backdrop) backdrop.hidden = !open;
+      }
+      toggle.addEventListener("click", function () {
+        setOpen(!document.body.classList.contains("nav-open"));
+      });
+      if (backdrop) backdrop.addEventListener("click", function () { setOpen(false); });
+      nav.addEventListener("click", function (e) { e.stopPropagation(); });
+      nav.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () { setOpen(false); });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") setOpen(false);
+      });
+      if (/[?&]menu=1\b/.test(location.search)) setOpen(true);
+    })();
+  </script>
 </body>
 </html>
