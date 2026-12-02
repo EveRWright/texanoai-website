@@ -7,61 +7,16 @@
   <meta name="robots" content="noindex" />
   <meta name="description" content="What AI does to your workforce, your product, and your risk — if people hand the thinking over, or keep the judgment." />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/site.css?v=ship-11" />
+  <link rel="stylesheet" href="assets/site.css?v=ship-15" />
   <style>
     .hold {
       background: rgba(160,28,28,.92); color:#ffe8e8; font-family: var(--ui);
       font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
       text-align:center; padding:10px 16px; position:sticky; top:0; z-index:100;
     }
-    /* Option B (droppable): wider banner — Scout beside the headline; stacks on phones.
-       Logo stays in the header, never on the plate. */
-    .mast.is-scout {
-      min-height: 0;
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(180deg, rgba(212,175,55,0.22), rgba(212,175,55,0.22) 1px, transparent 1px),
-        repeating-linear-gradient(
-          90deg,
-          transparent 0 28px,
-          rgba(212,175,55,0.04) 28px 29px
-        );
-      background-size: 100% 100%, 100% 48px;
-      background-position: 0 0, 0 0;
-      background-repeat: no-repeat;
-    }
-    .scout-banner {
-      display: grid;
-      grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
-      gap: clamp(22px, 4vw, 56px);
-      align-items: center;
-      padding: 10px 0 44px;
-      min-width: 0;
-    }
-    .scout-plate {
-      display: block;
-      width: 100%;
-      max-width: 380px;
-      height: auto;
-      max-height: min(58vh, 500px);
-      object-fit: contain;
-      object-position: center bottom;
-      background: transparent;
-      border: 0;
-      filter: drop-shadow(0 16px 36px rgba(0,0,0,0.35));
-      justify-self: start;
-    }
-    .mast.is-scout .hero {
-      max-width: 42rem;
-      width: 100%;
-      margin-left: 0;
-      padding: 8px 0 8px;
-      position: relative;
-      z-index: 2;
-      background: transparent;
-      min-width: 0;
-    }
-    .mast.is-scout h1 { max-width: 18ch; }
+    /* Hero = home's .mast/.hero (assets/site.css). Only the image differs.
+       KIT: swap the plate by changing this one URL (see spec in commit message). */
+    .mast.is-scout { --hero-img: url("/team/Scout-hero-standin.jpg?v=20261201"); }
     .chip-role {
       display: inline-block; font-family: var(--ui); font-size: 12px; font-weight: 800;
       letter-spacing: .1em; text-transform: uppercase; color: var(--ink);
@@ -90,31 +45,7 @@
     .split {
       display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 22px 0;
     }
-    @media (max-width: 900px) {
-      .split { grid-template-columns: 1fr; }
-      .scout-banner {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        gap: 16px;
-        padding: 8px 0 28px;
-      }
-      .scout-plate {
-        max-width: min(220px, 58vw);
-        max-height: min(38vh, 300px);
-        justify-self: center;
-      }
-      .mast.is-scout { background-image: none; }
-      .mast.is-scout .hero { max-width: 100%; padding: 4px 0 16px; }
-    }
-    @media (max-width: 560px) {
-      .scout-plate {
-        max-width: min(200px, 62vw);
-        max-height: min(32vh, 240px);
-      }
-    }
-    @media (min-width: 1100px) {
-      .scout-plate { max-width: 400px; max-height: min(60vh, 520px); }
-    }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
     .card {
       border-radius: 12px; padding: 22px 22px 18px;
       border: 1px solid rgba(212,175,55,.28); background: var(--raised);
@@ -151,7 +82,7 @@
     .sources li { margin: 0 0 8px; line-height: 1.4; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
     .who {
-      margin-top: 18px; font-family: var(--ui); font-size: 13px; color: var(--gold-soft);
+      margin-top: 22px; font-family: var(--ui); font-size: 13px; color: var(--gold-soft);
       letter-spacing: .04em;
     }
   </style>
@@ -193,20 +124,17 @@
         </nav>
         </div>
       </header>
-      <div class="scout-banner">
-        <img class="scout-plate" src="team/Scout-navy-gold.jpg?v=20261201" alt="Scout" width="1000" height="1250" />
-        <section class="hero">
-          <div class="chip-role">For organizations</div>
-          <p class="eyebrow">Workforce · product · risk</p>
-          <h1>Scaffold or substitute — your org will pick one.</h1>
-          <p class="lede">Same AI tools. Two habits. One builds people who can still think when the tool is gone. The other slowly rents the thinking out — and the company pays later in quality, control, and liability.</p>
-          <p class="who">Esther · companion field for this brief</p>
-          <div class="actions">
-            <a class="btn btn-gold" href="TexanoAI_The_Scaffold_and_the_Substitute.pdf">Download PDF</a>
-            <a class="btn btn-ghost" href="#org-cost">See the org cost</a>
-          </div>
-        </section>
-      </div>
+      <section class="hero">
+        <div class="chip-role">For organizations</div>
+        <p class="eyebrow">Workforce · product · risk</p>
+        <h1>Scaffold or substitute — your org will pick one.</h1>
+        <p class="lede">Same AI tools. Two habits. One builds people who can still think when the tool is gone. The other slowly rents the thinking out — and the company pays later in quality, control, and liability.</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="TexanoAI_The_Scaffold_and_the_Substitute.pdf">Download PDF</a>
+          <a class="btn btn-ghost" href="#org-cost">See the org cost</a>
+        </div>
+        <p class="who">Esther · companion field for this brief</p>
+      </section>
     </div>
   </div>
 

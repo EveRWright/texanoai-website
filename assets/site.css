@@ -117,6 +117,18 @@ nav.site-nav a.gold { color: var(--gold-soft); }
       rgba(14,22,40,0.14) 100%),
     url("hero.jpg");
 }
+/* Page-specific hero image on the SAME mast/hero layout as home (2026-12-01 preview).
+   Set --hero-img on the page (one line); gradients are home's own. */
+.mast.is-scout {
+  background-image:
+    linear-gradient(90deg,
+      rgba(14,22,40,0.96) 0%,
+      rgba(14,22,40,0.88) 32%,
+      rgba(14,22,40,0.42) 58%,
+      rgba(14,22,40,0.12) 100%),
+    var(--hero-img);
+  background-position: 72% 12%;
+}
 .hero {
   padding: 72px 0 96px; position: relative; z-index: 1;
   max-width: 38rem;
@@ -400,6 +412,15 @@ footer a, .site-footer a { color: var(--gold-soft); text-decoration: none; }
         rgba(14,22,40,0.62) 32%,
         rgba(14,22,40,0.90) 100%),
       url("hero.jpg");
+  }
+  .mast.is-scout {
+    background-image:
+      linear-gradient(180deg,
+        rgba(14,22,40,0.62) 0%,
+        rgba(14,22,40,0.68) 40%,
+        rgba(14,22,40,0.92) 100%),
+      var(--hero-img);
+    background-position: 80% 28%;
   }
   .hero h1, .hero .lede, .hero .motto, .hero .proof {
     text-shadow: 0 2px 16px rgba(8,12,24,0.85);
