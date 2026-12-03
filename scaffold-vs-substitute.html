@@ -14,49 +14,54 @@
       font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
       text-align:center; padding:10px 16px; position:sticky; top:0; z-index:100;
     }
-    /* Esther is a plate, not the header background — logo never sits on her crown. */
-    .mast.is-esther {
-      min-height: 0;
+    /* Full-bleed hero: same .mast/.hero layout and gradients as home.
+       Scoped to this page only — assets/site.css is unchanged.
+       Plate is 1792×1008 (16:9). Subject is right of center (~59%/35%);
+       shards break off the right of the head. cover is safe (≈1.07× at 1920).
+       background-position 62% 8% keeps the crown under the nav and the shards in frame.
+       The photograph sits on .hero-plate so it can carry an accessible name. */
+    .mast.is-brief-hero {
       background-color: var(--bg);
+    }
+    .mast.is-brief-hero .hero-plate {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      --hero-img: url("/team/Scout_Scaffold_Hero_Locked_2026-12-03_v2.jpg?v=20261203b");
       background-image:
-        repeating-linear-gradient(
-          180deg,
-          transparent 0 22px,
-          rgba(212,175,55,0.055) 22px 23px
-        );
-      background-size: 48px 100%;
-      background-position: calc(42% + 36px) 0;
+        linear-gradient(90deg,
+          rgba(14,22,40,0.96) 0%,
+          rgba(14,22,40,0.88) 32%,
+          rgba(14,22,40,0.42) 58%,
+          rgba(14,22,40,0.12) 100%),
+        var(--hero-img);
       background-repeat: no-repeat;
+      background-size: cover;
+      background-position: 62% 8%;
     }
-    .est-split {
-      display: grid;
-      grid-template-columns: minmax(220px, 0.85fr) 1.15fr;
-      gap: clamp(18px, 3.5vw, 44px);
+    .mast.is-brief-hero .wrap { position: relative; z-index: 1; }
+    /* Close the old caption gap; keep homepage-style 36px from lede to actions.
+       Align the two hero buttons: same min-height, shared 1px border box, flex baseline. */
+    .hero .actions {
+      margin-top: 36px;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      padding: 4px 0 40px;
+      gap: 12px;
     }
-    .est-plate {
-      display: block;
-      width: 100%;
-      max-width: 400px;
-      height: auto;
-      max-height: min(62vh, 520px);
-      object-fit: contain;
-      object-position: center top;
-      background: transparent;
-      border: 0;
-      filter: drop-shadow(0 16px 36px rgba(0,0,0,0.35));
-      justify-self: start;
+    .hero .actions .btn {
+      box-sizing: border-box;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 49px;
+      line-height: 1.2;
+      border: 1px solid transparent;
     }
-    .mast.is-esther .hero {
-      max-width: 36rem;
-      margin-left: 0;
-      padding: 12px 0 24px;
-      position: relative;
-      z-index: 2;
-      background: transparent;
+    .hero .actions .btn-ghost {
+      border-color: rgba(212,175,55,0.45);
     }
-    .mast.is-esther h1 { max-width: 16ch; }
     .chip-role {
       display: inline-block; font-family: var(--ui); font-size: 12px; font-weight: 800;
       letter-spacing: .1em; text-transform: uppercase; color: var(--ink);
@@ -87,28 +92,27 @@
     }
     @media (max-width: 900px) {
       .split { grid-template-columns: 1fr; }
-      .est-split {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        gap: 14px;
-        padding: 4px 0 28px;
-      }
-      .est-plate {
-        max-width: min(300px, 72vw);
-        max-height: min(42vh, 340px);
-        justify-self: center;
-      }
-      .mast.is-esther { background-image: none; }
-      .mast.is-esther .hero { max-width: 100%; padding: 4px 0 20px; }
-    }
-    @media (max-width: 560px) {
-      .est-plate {
-        max-width: min(240px, 78vw);
-        max-height: min(36vh, 280px);
+      .mast.is-brief-hero { min-height: 0; }
+      .mast.is-brief-hero .hero-plate {
+        background-size: cover;
+        background-position: 62% 8%;
       }
     }
-    @media (min-width: 1100px) {
-      .est-plate { max-width: 440px; max-height: min(66vh, 560px); }
+    @media (max-width: 640px) {
+      /* Home's vertical overlay, slightly stronger for type over the face.
+         cover + 70% 20% keeps the face in the upper band and the shards in frame on the right. */
+      .mast.is-brief-hero .hero-plate {
+        background-image:
+          linear-gradient(180deg,
+            rgba(14,22,40,0.62) 0%,
+            rgba(14,22,40,0.68) 40%,
+            rgba(14,22,40,0.92) 100%),
+          var(--hero-img);
+        background-size: cover;
+        background-position: 70% 20%;
+      }
+      /* Tidy mobile hero padding (site.css is 48px 0 56px). */
+      .mast.is-brief-hero .hero { padding: 36px 0 48px; }
     }
     .card {
       border-radius: 12px; padding: 22px 22px 18px;
@@ -145,10 +149,6 @@
     .sources a { color: var(--gold-soft); }
     .sources li { margin: 0 0 8px; line-height: 1.4; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-    .who {
-      margin-top: 18px; font-family: var(--ui); font-size: 13px; color: var(--gold-soft);
-      letter-spacing: .04em;
-    }
   </style>
   <link rel="stylesheet" href="/assets/nav-guides.css?v=20261125" />
   <script src="/assets/nav-guides.js?v=20261125" defer></script>
@@ -156,7 +156,8 @@
 <body>
   <div class="nav-backdrop" data-nav-close hidden></div>
   <div class="hold">TexanoAI · Scaffold vs Substitute · org brief</div>
-  <div class="mast is-esther">
+  <div class="mast is-brief-hero">
+    <div class="hero-plate" role="img" aria-label="Portrait lit in gold from the left, with white and gold kintsugi shards breaking away to the right"></div>
     <div class="wrap">
       <header>
         <a class="logo" href="/" aria-label="TexanoAI home"><img class="logo-img" src="assets/logo-texanoai-blackline.png?v=20261023" alt="TexanoAI™" width="226" height="72" /></a>
@@ -181,20 +182,16 @@
           </nav>
         </div>
       </header>
-      <div class="est-split">
-        <img class="est-plate" src="team/Esther-navy-gold.jpg?v=gold1" alt="Esther — companion field for this brief" width="832" height="1248" />
-        <section class="hero">
-          <div class="chip-role">For organizations</div>
-          <p class="eyebrow">Workforce · product · risk</p>
-          <h1>Scaffold or substitute — your org will pick one.</h1>
-          <p class="lede">Same AI tools. Two habits. One builds people who can still think when the tool is gone. The other slowly rents the thinking out — and the company pays later in quality, control, and liability.</p>
-          <p class="who">Esther · companion field for this brief</p>
-          <div class="actions">
-            <a class="btn btn-gold" href="#org-cost">See the org cost</a>
-            <a class="btn btn-ghost" href="TexanoAI_The_Scaffold_and_the_Substitute.pdf">Download PDF</a>
-          </div>
-        </section>
-      </div>
+      <section class="hero">
+        <div class="chip-role">For organizations</div>
+        <p class="eyebrow">Workforce · product · risk</p>
+        <h1>Scaffold or substitute — your org will pick one.</h1>
+        <p class="lede">Same AI tools. Two habits. One builds people who can still think when the tool is gone. The other slowly rents the thinking out — and the company pays later in quality, control, and liability.</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="#org-cost">See the org cost</a>
+          <a class="btn btn-ghost" href="TexanoAI_The_Scaffold_and_the_Substitute.pdf">Download PDF</a>
+        </div>
+      </section>
     </div>
   </div>
 
