@@ -13,12 +13,12 @@
   <link rel="canonical" href="https://www.texanoai.com/whitepapers/epistemic-transparency.html" />
 </head>
 <body class="bg-gray-50 text-gray-800">
-<div style="background:#0E1628;color:#E4C86A;font-family:Georgia,serif;font-size:13px;padding:8px 16px;text-align:center;position:relative;z-index:60;">
+<div style="background:#0E1628;color:#E4C86A;font-family:Georgia,serif;font-size:13px;padding:8px 16px;text-align:center;">
   TexanoAI™ ethics &amp; papers archive · <a href="/" style="color:#F5F7FA;text-decoration:underline;">New front door</a>
 </div>
 
     <!-- Header -->
-    <header class="fixed top-0 inset-x-0 z-50 bg-white border-b">
+    <header class="sticky top-0 inset-x-0 z-50 bg-white border-b">
       <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
         <a class='font-extrabold text-xl text-gray-900' href='/'>TexanoAI<span class="text-orange-600">™</span></a>
         <nav class="hidden md:flex items-center gap-6 text-sm">
@@ -30,24 +30,23 @@
           <a class='inline-flex items-center px-3 py-1.5 rounded-md bg-orange-600 text-white hover:bg-orange-700' href='../index.html#contact'>Contact</a>
         </nav>
         <button id="navOpen" aria-controls="mobileDrawer" aria-expanded="false" aria-label="Open menu"
-                class="md:hidden inline-flex items-center justify-center p-2 rounded border border-gray-300 text-gray-700">☰</button>
+                class="md:hidden inline-flex items-center justify-center p-2 min-w-[44px] min-h-[44px] rounded border border-gray-300 text-gray-700">☰</button>
       </div>
     </header>
-    <div class="h-16 md:h-[68px]"></div>
     <!-- Mobile Drawer -->
     <div id="mobileDrawer" aria-hidden="true" class="fixed inset-0 z-50 hidden">
       <div id="navOverlay" class="absolute inset-0 bg-black/60"></div>
-      <nav class="absolute right-0 top-0 h-full w-72 max-w-[80vw] bg-white shadow-2xl p-4 flex flex-col gap-3 text-base">
+      <nav class="absolute right-0 top-0 h-full overflow-y-auto overscroll-contain w-72 max-w-[80vw] bg-white shadow-2xl p-4 flex flex-col gap-3 text-base">
         <div class="flex items-center justify-between pb-2 border-b">
           <span class="font-extrabold text-lg text-gray-900">TexanoAI<span class="text-orange-600">™</span></span>
-          <button id="navClose" aria-label="Close menu" class="p-2 rounded border border-gray-300">✕</button>
+          <button id="navClose" aria-label="Close menu" class="p-2 min-w-[44px] min-h-[44px] rounded border border-gray-300">✕</button>
         </div>
-        <a class='py-2' href='../index.html#mission'>About</a>
-        <a class='py-2' href='../index.html#mmx'>MMX™ &amp; Pulse™</a>
-        <a class='py-2' href='../index.html#raguelai'>RaguelAI™</a>
-        <a href="index.html" class="py-2 font-semibold text-orange-600">White Papers</a>
-        <a href="/blog/" class="py-2">Blog</a>
-        <a class='inline-flex mt-2 items-center justify-center px-3 py-2 rounded-md bg-orange-600 text-white' href='../index.html#contact'>Contact</a>
+        <a class='py-3' href='../index.html#mission'>About</a>
+        <a class='py-3' href='../index.html#mmx'>MMX™ &amp; Pulse™</a>
+        <a class='py-3' href='../index.html#raguelai'>RaguelAI™</a>
+        <a href="index.html" class="py-3 font-semibold text-orange-600">White Papers</a>
+        <a href="/blog/" class="py-3">Blog</a>
+        <a class='inline-flex mt-2 items-center justify-center px-3 py-3 rounded-md bg-orange-600 text-white' href='../index.html#contact'>Contact</a>
       </nav>
     </div>
     <!-- Main content -->
