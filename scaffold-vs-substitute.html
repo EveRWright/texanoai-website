@@ -16,10 +16,11 @@
     }
     /* Scout full-bleed hero: same .mast/.hero layout and gradients as home.
        Scoped to this page only — assets/site.css is unchanged.
-       Plate is 1168×784; cover at 1440/1920 upscales and puts the face under the type,
-       so the image is height-capped and anchored right, with navy filling the left. */
+       v2 plate is 1792×1008 (16:9). Face is right of center (~59%/35%);
+       shards break off the right of the head. cover is safe (≈1.07× at 1920).
+       background-position 62% 8% keeps the crown under the nav and the shards in frame. */
     .mast.is-scout {
-      --hero-img: url("/team/Scout_Scaffold_Hero_Locked_2026-12-03.jpg?v=20261203");
+      --hero-img: url("/team/Scout_Scaffold_Hero_Locked_2026-12-03_v2.jpg?v=20261203b");
       background-color: var(--bg);
       background-image:
         linear-gradient(90deg,
@@ -29,8 +30,8 @@
           rgba(14,22,40,0.12) 100%),
         var(--hero-img);
       background-repeat: no-repeat;
-      background-size: auto 100%;
-      background-position: right center;
+      background-size: cover;
+      background-position: 62% 8%;
     }
     .chip-role {
       display: inline-block; font-family: var(--ui); font-size: 12px; font-weight: 800;
@@ -64,13 +65,13 @@
       .split { grid-template-columns: 1fr; }
       .mast.is-scout {
         min-height: 0;
-        background-size: auto 100%;
-        background-position: right center;
+        background-size: cover;
+        background-position: 62% 8%;
       }
     }
     @media (max-width: 640px) {
       /* Home's vertical overlay, slightly stronger for type over the face.
-         cover + 35% 28% keeps the face in the upper band; shards stay in frame on the right. */
+         cover + 70% 20% keeps the face in the upper band and the shards in frame on the right. */
       .mast.is-scout {
         background-image:
           linear-gradient(180deg,
@@ -79,7 +80,7 @@
             rgba(14,22,40,0.92) 100%),
           var(--hero-img);
         background-size: cover;
-        background-position: 35% 28%;
+        background-position: 70% 20%;
       }
     }
     .card {
