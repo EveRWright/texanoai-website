@@ -8,7 +8,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import copy_en, copy_es
 
-V = "20261204b"  # one cache-bust key for the intake CSS/JS/art
+V = "20261204c"  # one cache-bust key for the intake CSS/JS/art
 ART = "/assets/intake/"
 # ---- Hero slot: the only place hero files are named. Swap = drop files, change these + the two CSS vars. ----
 HERO = {"phone": "2026-12-04_Intake_Hero_Phone_v3_Kit", "phone_wh": (1080, 1350),
