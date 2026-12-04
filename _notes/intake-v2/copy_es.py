@@ -351,11 +351,10 @@ SCENES += [
           ("B","Buen plan, con un hueco. Aquí el porqué, y tres salidas.","Ya cubrió lo que la gente nota: la comida, las mesas, quién trae qué. La limpieza es el hueco. La limpieza puede quedarle a quien se quede al último. Con el salón que hay que entregar a las 3, eso importa. Algunas salidas: pedírselo a dos personas por su nombre, agregar una línea de limpieza a la hoja para anotarse, o terminar la comida un poco antes para que todos recojan juntos. Usted decide, y le ayudo con la que escoja."),
           ("C","Buen plan. Falta la limpieza; resuélvalo antes del sábado.","Es un buen plan, y la gente se va a sentir bien atendida. Lo único pendiente es la limpieza, con el salón que hay que entregar para las 3. No hace falta resolverlo esta noche, pero yo lo dejaría arreglado antes del sábado para que no le caiga todo a usted. ¿A quién se sentiría a gusto pidiéndoselo?")]},
 ]
-# Scene 6/7 ES alt: MACHINE DRAFT (Sol's file has none yet), from Esther's EN alt. Follows copy_en.SCENE_ART_PAIR.
-# Scene 7 ES alt needs Sol: EN is now "Two pairs of hands...". Draft updated to "Dos pares de manos..."; please review.
+# Scene 6/7 ES alt: Sol, final read 2026-12-04 (texano-brain 24360b7), verbatim. Follows copy_en.SCENE_ART_PAIR.
 from copy_en import SCENE_ART_PAIR
-ALT += {"esther": ["Unas manos sostienen un teléfono con un mensaje sin enviar junto a la llave de la cocina que gotea.",
-                   "Dos pares de manos ponen platos tapados junto a una hoja para anotarse con un renglón vacío, y un reloj cerca de las tres."],
+ALT += {"esther": ["Unas manos sostienen un celular con un mensaje sin enviar, junto a la llave de la cocina que gotea.",
+                   "Dos pares de manos ponen platos tapados junto a una hoja para anotarse con un renglón vacío, y un reloj marca casi las tres."],
         "esther_v1": ["Unas manos sostienen un teléfono con un mensaje sin enviar junto a la llave de la cocina que gotea.",
                       "Unas manos ponen platos tapados junto a una hoja para anotarse con un renglón vacío, y un reloj cerca de las tres."],
         "first":  ["Unas manos con suéter azul marino sostienen un teléfono que brilla suavemente en la mesa de la cocina, de noche, junto a una taza reparada con oro y un tazón de limones.",

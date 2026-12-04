@@ -95,6 +95,6 @@ How the letters map to anything else lives only in Esther's internal file. It is
 - **Switching paths keeps every answer** in the form and in localStorage, so switching back restores it. The card and the Send payload carry only the current path's scenes, plus `path`.
 - **localStorage `txai_intake_v2`** now also holds `path`. The answers carry across EN/ES.
 - **Scene 6/7 art:** set by `SCENE_ART_PAIR` in `copy_en.py` (one line). Current `"esther"` = HardMessageHome + GroupPlan **v2** (non-gendered hands, per Gabriel; object-position 50% 60% and 50% 55%). Alt text is Esther's EN, not Kit's note. `"esther_v1"` is the same pair's v1 (files stay unused in `assets/intake/`). `"first"` is HardMessage + HouseholdPlan (stays in the art folder, not in the branch). Only the phone crops are used, like scenes 1-5; the wide files are not in the branch.
-- **ES status:** Sol has done the path keys, SCENES 6-7, `c_path` and `c_path_val`. The ES alt text for scenes 6-7 is still a MACHINE DRAFT for Sol. Scene 7's draft was updated to "Dos pares de manos..." to match Esther's new EN; Sol should review it.
+- **ES status:** Sol has done the path keys, SCENES 6-7, `c_path` and `c_path_val`. The ES alt text for scenes 6-7 is Sol's final wording (24360b7), verbatim.
 - **Sol's addendum c4c7493:** applied verbatim. Evita cleared all six EVITA strings. Evita's hedge is applied to `card_fixed[1]` in EN and ES.
 - **Scene 1 ES rows 69-71:** applied. Option B is unchanged in both languages.
