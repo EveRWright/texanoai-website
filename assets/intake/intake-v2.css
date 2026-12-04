@@ -1,4 +1,9 @@
 /* Companion intake v2 (preview). Self-contained; does not depend on site.css. */
+/* Self-hosted fonts (SIL OFL 1.1; licenses in /assets/intake/fonts/). Variable files, latin subset. */
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/intake/fonts/source-sans-3-latin.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/intake/fonts/source-serif-4-latin.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url(/assets/intake/fonts/source-serif-4-italic-latin.woff2) format("woff2")}
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:600 700;font-display:swap;src:url(/assets/intake/fonts/cinzel-latin.woff2) format("woff2")}
 :root{
   /* Hero slot: swap = drop new files + change these two values */
   --hero-pos-phone:50% 60%;--hero-pos-wide:70% 35%;
@@ -30,8 +35,8 @@ main{flex:1}
 .progress-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:600 14px/1.3 var(--ui);color:var(--muted)}
 .progress-row .now{color:var(--gold-soft);letter-spacing:.04em;min-width:0}
 .progress-row .leave{flex:0 0 auto}
-.progress .wrap{position:relative}
-.saved{position:absolute;right:20px;top:100%;margin-top:6px;padding:4px 10px;border-radius:12px;background:var(--surface);border:1px solid rgba(159,216,176,.4);font:500 13px var(--ui);color:var(--ok);opacity:0;pointer-events:none;transition:opacity .25s}
+/* saved cue: its own reserved row under the bar, so it never sits on content */
+.saved{display:block;height:18px;margin-top:4px;text-align:right;font:500 13px/18px var(--ui);color:var(--ok);opacity:0;transition:opacity .25s}
 .saved.on{opacity:1}
 .bar{height:6px;background:var(--raised);border-radius:6px;margin-top:8px;overflow:hidden}
 .bar>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-soft));border-radius:6px;transition:width .35s ease}
@@ -179,3 +184,9 @@ blockquote.privacy cite{display:block;margin-top:6px;font:600 14px var(--ui);fon
 .card-group{border-top:1px solid #DCD2BC;margin-top:16px;padding-top:12px}
 .card-group:first-of-type{border-top:0;margin-top:0;padding-top:0}
 .foot a,.privacy-link a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+
+/* required marker */
+.req{color:var(--gold-soft);font-weight:700;margin-left:4px}
+.req-key{font:500 15px/1.4 var(--ui);color:var(--muted);margin:-6px 0 16px}
+.req-key .req{margin:0 2px 0 0}
+.withdraw a{display:inline-flex;align-items:center;min-height:44px}

@@ -14,7 +14,9 @@
 
   var lang = form.getAttribute("data-lang") || "en";
   var thanksUrl = form.getAttribute("data-thanks");
-  var KEY = "txai_intake_v2_" + lang;
+  // One save key for both languages: field names are identical, so answers carry across a language switch.
+  var KEY = "txai_intake_v2";
+  var SENT = "txai_intake_v2_sent";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var screens = Array.prototype.slice.call(document.querySelectorAll(".screen"));
   var byId = {};
@@ -50,15 +52,17 @@
     });
   }
   var saveTimer = null, savedTimer = null;
-  function save() {
+  function save(flash) {
     try {
       localStorage.setItem(KEY, JSON.stringify({ v: 1, screen: state.screen, order: state.order, sc5: state.sc5, data: collect(), ts: Date.now() }));
+      if (!flash) return;
+      try { sessionStorage.removeItem(SENT); } catch (x) {} // a real edit means a new intake has started
       savedEl.classList.add("on");
       clearTimeout(savedTimer);
       savedTimer = setTimeout(function () { savedEl.classList.remove("on"); }, 1600);
     } catch (e) { /* storage off: the form still works, it just won't resume */ }
   }
-  function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 250); }
+  function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(function () { save(true); }, 250); }
   function load() {
     try { var raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
   }
@@ -88,8 +92,13 @@
     var step = parseInt(target.getAttribute("data-step") || "0", 10);
     progress.hidden = step === 0;
     if (step) {
-      bar.style.width = Math.round((step / 6) * 100) + "%";
+      // inside step 3 the bar moves a little on each scene
+      var frac = target.getAttribute("data-frac");
+      var done = frac !== null ? (step - 1) + parseFloat(frac) : step;
+      bar.style.width = Math.round((done / 6) * 1000) / 10 + "%";
       var label = progText.replace("{n}", step) + " · " + target.getAttribute("data-step-name");
+      var sub = target.getAttribute("data-sub");
+      if (sub) label += " · " + sub;
       progNow.textContent = label;
       bar.parentNode.setAttribute("aria-valuenow", String(step));
       bar.parentNode.setAttribute("aria-valuetext", label);
@@ -231,7 +240,7 @@
       b.setAttribute("aria-label", b.getAttribute(open ? "data-show-aria" : "data-hide-aria"));
     }
     else if (act === "leave") {
-      e.preventDefault(); save();
+      e.preventDefault(); save(true);
       var lp = document.getElementById("leave-panel"); lp.hidden = false;
       var lh = lp.querySelector("[tabindex]"); if (lh) lh.focus();
     }
@@ -317,7 +326,8 @@
       var title = h.getAttribute("data-title");
       var pick = h.querySelector("input:checked");
       var own = (h.querySelector("textarea") || {}).value || "";
-      if (pick) scenes.push({ lead: title + ":", text: "“" + pick.closest(".choice").querySelector(".lbl").textContent.trim() + "”" });
+      // our own summary of a picked reply: no quote marks (only the person's own words are quoted)
+      if (pick) scenes.push({ lead: title + ":", text: pick.closest(".choice").querySelector(".lbl").textContent.trim() });
       else if (own.trim()) scenes.push({ lead: title + ":", text: "“" + own.trim() + "”" + " " + form.getAttribute("data-msg-own") });
     });
     putList("scenes", scenes);
@@ -354,11 +364,11 @@
     form.elements.submitted_at.value = new Date().toISOString();
     if (PREVIEW_STUB || !ENDPOINT) {
       try { sessionStorage.setItem("txai_intake_v2_preview_sends", String(1 + parseInt(sessionStorage.getItem("txai_intake_v2_preview_sends") || "0", 10))); } catch (x) {}
-      setTimeout(function () { clearSaved(); location.assign(thanksUrl); }, reduce ? 50 : 500);
+      setTimeout(function () { clearSaved(); try { sessionStorage.setItem(SENT, "1"); } catch (x) {} location.assign(thanksUrl); }, reduce ? 50 : 500);
       return;
     }
     fetch(ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
-      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); clearSaved(); location.assign(thanksUrl); })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); clearSaved(); try { sessionStorage.setItem(SENT, "1"); } catch (x) {} location.assign(thanksUrl); })
       .catch(function () {
         sending = false; btn.disabled = false; btn.removeAttribute("aria-disabled");
         btn.textContent = btn.getAttribute("data-label");
@@ -366,11 +376,38 @@
       });
   });
 
+  /* ---------- after a send: Back must not show the last person's answers ---------- */
+  function wipeIfSent() {
+    var sent = false;
+    try { sent = sessionStorage.getItem(SENT) === "1"; } catch (x) {}
+    if (!sent) return false;
+    clearSaved(); form.reset();
+    form.querySelectorAll(".own").forEach(function (b) { b.hidden = true; });
+    form.querySelectorAll('[data-act="own"]').forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    form.querySelectorAll('[aria-invalid="true"]').forEach(function (x) { x.setAttribute("aria-invalid", "false"); });
+    form.querySelectorAll(".err, .err-summary").forEach(function (x) { x.textContent = ""; });
+    sending = false;
+    var btn = form.querySelector('button[type="submit"]');
+    if (btn) { btn.disabled = false; btn.removeAttribute("aria-disabled"); btn.textContent = btn.getAttribute("data-label"); }
+    state = { screen: "welcome", order: {}, reviewing: false, sc5: "unset" };
+    placeChoices();
+    var rs = document.getElementById("resume"); if (rs) rs.hidden = true;
+    screens.forEach(function (sc) { sc.hidden = sc.id !== "welcome"; });
+    progress.hidden = true;
+    try { history.replaceState({ s: "welcome" }, "", location.pathname + location.search); } catch (x) {}
+    try { localStorage.removeItem(KEY); } catch (x) {}
+    return true;
+  }
+  window.addEventListener("pageshow", function () { wipeIfSent(); });
+  // carry answers across a language switch, and keep them if the tab closes mid-typing
+  document.querySelectorAll("a.lang").forEach(function (a) { a.addEventListener("click", function () { if (state.screen !== "welcome") save(); }); });
+  window.addEventListener("pagehide", function () { try { if (sessionStorage.getItem(SENT) !== "1" && state.screen !== "welcome") save(); } catch (x) {} });
+
   /* ---------- start ---------- */
   // Screens are ids; keep the browser from jumping to them on load.
   try { history.scrollRestoration = "manual"; } catch (e) {}
   window.addEventListener("load", function () { if (window.scrollY < 200) window.scrollTo(0, 0); });
-  var saved = load();
+  var saved = wipeIfSent() ? null : load();
   if (saved && saved.data) {
     state.order = saved.order || {};
     state.sc5 = saved.sc5 || "unset";

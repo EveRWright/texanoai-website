@@ -173,3 +173,20 @@ C.update({
  "t_marks": "Hecho sobre MMX™ y Ethics Pulse™ de TexanoAI: usted pone las condiciones.",
 })
 C.update({"c_project": "Lo que esto define", "progress_aria": "Progreso"})
+# Round 2. All new strings are [ADA-FILL]; Spanish machine-drafted for Sol.
+C.update({
+ "home": "/",
+ "req_word": "obligatorio",
+ "req_key": "Los campos con * son obligatorios.",
+ "withdraw_pre": "¿Cambió de opinión? Para retirar o borrar su formulario, escriba a",
+ "withdraw_mail": "eve@texanoai.com",
+ "withdraw_subject": "Intake withdrawal / delete",
+ "paths_link": "Vea las opciones y lo que sigue (en inglés)",
+ "paths_href": "/companion.html#house",
+})
+
+# ---- Elena check 2026-12-04: structural mirror of the EN changes; Spanish for Sol ----
+C["w_p"][0] = C["w_p"][0].replace("Toma unos minutos.", "Toma unos 10 minutos.")
+C["mem_opts"][0] = ("how_said", "Cómo le gusta que le digan las cosas (ritmo, formato, qué tan directo).", C["mem_opts"][0][2])
+C["card_fixed"] = [x for x in C["card_fixed"] if "ajustarla" not in x]
+C["free_note"] = "Omita lo que prefiera no tener en su tarjeta."

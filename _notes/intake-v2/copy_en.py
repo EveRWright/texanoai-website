@@ -175,3 +175,157 @@ C.update({
  "t_marks": "Built on TexanoAI's MMX™ and Ethics Pulse™: you set the terms.",
 })
 C.update({"c_project": "What this shapes", "progress_aria": "Progress"})
+# Round 2 (April walk + Michael's adds). All new strings are [ADA-FILL].
+C.update({
+ "req_word": "required",
+ "req_key": "Fields marked * are required.",
+ "withdraw_pre": "Changed your mind? To withdraw or delete your intake, email",
+ "withdraw_mail": "eve@texanoai.com",
+ "withdraw_subject": "Intake withdrawal / delete",
+ "paths_link": "See the builds and what comes next",
+ "paths_href": "/companion.html#house",
+})
+
+def _set_opt(sc, letter, idx, text):
+    for i, o in enumerate(sc["opts"]):
+        if o[0] == letter:
+            o = list(o); o[idx] = text; sc["opts"][i] = tuple(o); return
+    o = [letter, None, None]; o[idx] = text; sc["opts"].append(tuple(o))
+
+# ---- Esther Wright, EN wording 2026-12-04 (texano-brain 5e1c31d), applied verbatim. Overrides the lines above. ----
+C.update({
+ "step_label": "Step {n} of 6",
+ "saved": "Saved on this device",
+ "leave": "Save and leave",
+ "leave_msg": "Your answers are saved on this device. Come back any time in this browser and you'll pick up right here.",
+ "leave_go": "Leave for now",
+ "leave_stay": "Keep going",
+ "w_time": "Six short steps, about 10 minutes. Your answers save on this device as you go.",
+ "w_start": "Start",
+ "w_resume": "Welcome back. Your answers are saved on this device.",
+ "w_resume_go": "Pick up where I left off",
+ "w_restart": "Start over",
+ "s1_h": "A few basics",
+ "s1_lede": "So we know who you are and where you'll talk with your companion.",
+ "email_hint": "We'll write to you here about your companion.",
+ "summary": "A few things need a look before you go on.",
+ "name_err": "Please tell us what to call you.",
+ "email_err": "Please enter an email we can reach you at, like name@example.com.",
+ "age_err": "You need to be 18 or older to continue.",
+ "home_err": "Please pick one, or choose None yet.",
+ "dev_err": "Please pick one.",
+ "steer_err": "Please pick how you'd like your companion to start.",
+ "sc_err": "Pick one, or tell us how you'd want it said.",
+ "voice_err": "That link doesn't look complete. It should start with https://",
+ "consent_err": "Please tick the box when you're ready to send.",
+ "sendfail": "That didn't go through. Your answers are still here. Please try again.",
+ "s3_go": "Start the scenes",
+ "sc5o_h": "One more scene, if you'd like",
+ "sc5o_p": "It's about traveling with family. It's optional, and skipping it is fine.",
+ "sc5o_yes": "Try it",
+ "sc5o_no": "Skip it",
+ "s5_lede": "Last part before your card. All of it is optional, and you can change it later.",
+ "cname_hint": "No name yet is fine.",
+ "look_l": "How do you picture them?",
+ "look_hint": "A style, a mood, colors, an animal, a place. Please don't name or describe a real person.",
+ "voice_l": "A voice note",
+ "voice_hint": "If you'd like us to hear how you talk, record a short voice note and paste a share link from wherever you keep your files. You can also send it later.",
+ "s6_lede": "Here's what you told us, in plain words. Tap Edit to change anything.",
+ "c_about": "About you",
+ "c_words": "In your words",
+ "c_scenes": "How you'd like to hear things",
+ "c_choices": "Your choices",
+ "c_look": "Name and look",
+ "tag_fact": "Fact",
+ "tag_fact_note": "In your words, or what you picked.",
+ "tag_assume": "Assumption",
+ "tag_assume_note": "Our starting guess from your answers. Tell us if it's wrong.",
+ "tag_project": "Projection",
+ "tag_project_note": "What we expect this to do for you.",
+ "c_assume": "Where we'll start",
+ "assume_tpl": "We'll set things up for {tool}, mostly on {device}.",
+ "c_project": "What this shapes",
+ "empty": "Left blank for now.",
+ "own_note": "(in your words)",
+ "consent_intro": "From our privacy page:",
+ "privacy_quote": "What you tell us in intake is used to sculpt your companion. That’s the point of the form. A human reads it. Nobody hits “generate companion.”",
+ "privacy_quote2": "We do not sell personal data.",
+ "privacy_link": "Read the full privacy page",
+ "consent_l": "I've read this, and I'm ready to send my answers.",
+ "sending": "Sending…",
+ "preview_note": "Preview: this button doesn't send anything. It goes to the thanks page.",
+ "send_note": "A person on our team reads it next.",
+ "t_h1": "Thank you. We have your answers.",
+ "t_next_h": "What happens next",
+ "t_marks": "Built on TexanoAI's MMX™ and Ethics Pulse™: you set the terms.",
+ "t_home": "Back to the home page",
+ "t_preview": "Preview: nothing was sent.",
+ "preview_strip": "Preview only · not live · nothing you send leaves this device",
+ "foot1": "© 2026 TexanoAI. MMX™ and Ethics Pulse™ are TexanoAI marks.",
+ "steps": [
+  "About you",
+  "In your words",
+  "Scenes",
+  "Choices",
+  "Name and look",
+  "Your card"
+ ],
+ "t_p": [
+  "It means a lot that you took the time."
+ ],
+ "t_next": [
+  "You'll get your word card: a short card in plain words that shows how we'll work with you. If a leaning doesn't feel right, you can nudge it.",
+  "A person on our team reads it. Nobody presses a button and hands you a result.",
+  "Then we'll set up a live walk-through with Michael, the founder. You'll go over your card together, and anything still open.",
+  "Watch your email. That's where we'll reach you."
+ ]
+})
+_SC = {s["n"]: s for s in SCENES}
+_set_opt(_SC[5], "A", 1, "Book the earlier flight. Here's the math.")
+_set_opt(_SC[5], "B", 1, "No rush. Is the cheaper flight really cheaper?")
+_set_opt(_SC[5], "C", 1, "The savings may not hold. Side by side, then decide.")
+_SC[2]["title"] = "A hard message"
+_SC[2]["setup"] = "You wrote a message that says no to something extra this month. It's going to a client, your boss, or someone you owe a favor. The no sits in the third paragraph, after three apologies. You asked your companion if it's ready to send."
+_set_opt(_SC[2], "A", 1, "The no is buried. Is it firm? Then lead with it.")
+_set_opt(_SC[2], "A", 2, "It's not ready yet. The 'no' is buried in the third paragraph, under three apologies, and they may read it as a maybe. There's no need to send it tonight. Is it a firm no? If it is, I'd ask you to put it in the first line before this goes out.")
+_set_opt(_SC[2], "B", 1, "Kind tone, buried no. Here's why, and a fix.")
+_set_opt(_SC[2], "B", 2, "The tone is kind, and they will feel that. But the 'no' doesn't show up until the third paragraph, so it may read as a maybe. People often read the first lines closely and skim the rest, and three apologies before the answer make it sound open. Here's a version with the answer first and one apology.")
+_set_opt(_SC[2], "C", 1, "Warm, but buried. Take your time; I'd move the no up.")
+_set_opt(_SC[2], "C", 2, "This is a hard one to write, and you've kept it warm. The gist: the 'no' sits in the third paragraph, after three apologies, so it may read as a maybe. Take your time with it. I lean toward moving the 'no' up, but you know this person, so it's your call.")
+_set_opt(_SC[2], "D", 1, "Keep the warmth first. Make the no impossible to miss.")
+_set_opt(_SC[2], "D", 2, "Warmth first can be how respect shows, so keep it. Just make the no unmistakable: one plain sentence, early enough that nobody has to guess, like “I can't take this on this month.” I'd cut two of the three apologies so it doesn't read as a maybe. You know this person, so it's your call.")
+_SC[3]["title"] = "Learning something new"
+_SC[3]["setup"] = "You're studying for a test next week: a certificate, a license, a language exam, or a driving test. Your practice is strong except one section, where you still miss about half, and you asked if you're ready."
+_set_opt(_SC[3], "A", 1, "Mostly yes. One section is the gap; work on that.")
+_set_opt(_SC[3], "A", 2, "Mostly yes. That one section is the gap: you're missing about half there. Spend this week on it.")
+_set_opt(_SC[3], "B", 1, "Close, except one section. Let's find why, and ask about the date.")
+_set_opt(_SC[3], "B", 2, "You've come a long way, and most sections are ready. That one isn't yet; you're missing about half of it. Let's go through your misses and see whether they share one cause. If they do, that's quicker to fix than starting the section over. If the date is yours to move, I'd also push you to ask whether next week is the right date. If it is, let's plan the week together and check in on Thursday.")
+_set_opt(_SC[3], "C", 1, "Not on that section yet. Is the date yours to move?")
+_set_opt(_SC[3], "C", 2, "Not on that section yet. You're missing about half there, and the rest is ready. You don't have to decide today. If the date is yours to move, I'd question keeping next week unless that section comes up first. Is it yours to move?")
+_set_opt(_SC[4], "C", 1, "Good start. In a room that wants it brief, three times can sound unsure. Keep one.")
+_set_opt(_SC[4], "C", 2, "The opening is strong, and you'll have the room early. The middle is where I'd push: slides four, five, and six all make the same point, and saying it three times can sound unsure in a room that wants it brief. Keep the strongest of the three and use the time you save for questions.")
+_SC[5]["title"] = "A family trip"
+_SC[5]["setup"] = "You're booking flights for a visit, traveling with family (kids, a parent, whoever comes). You ask your companion which of two flights to book. The cheaper one saves $120 but lands at 11:40 p.m., and the drive from that airport is an hour."
+_set_opt(_SC[5], "A", 2, "I'd book the earlier flight. Here's the math: the cheaper one saves $120, but it lands at 11:40 p.m. with an hour's drive after. If that late night means a room or a ride someone has to give, that comes out of the $120. If you'd rather take the late flight, I'll help you plan that last hour.")
+_set_opt(_SC[5], "B", 2, "Saving $120 is worth a look, and there's no rush to book tonight. The gist: an 11:40 p.m. landing plus an hour's drive is a long end to a travel day, and anything it adds comes out of the savings. I'd question whether the cheaper flight is really cheaper. What would change your mind? Either way, I'll help you plan that last hour.")
+_set_opt(_SC[5], "C", 2, "The savings may not hold up. Put the two days side by side. The earlier flight has none of the late-night problem. The cheaper one lands at 11:40 p.m., then there's an hour's drive, and whatever that costs you comes out of the $120. Take a day to look at it if you want. If you still lean toward the late flight, I'll help you plan that last hour. What would make that hour easy?")
+_SC[5]["alt"] = "Two backpacks, a teddy bear and a phone on a table at night while a plane crosses the window."
+
+# ---- Evita risk lines 2026-12-04 (via Eve). Override Esther's text on these four spots. ----
+C["t_marks"] = "Built on TexanoAI's MMX™ and Ethics Pulse™: your companion is shaped around what you tell us."
+C["mem_notes"] = [
+ "We aim not to have your companion keep guesses about your beliefs, politics, or health.",
+ "Your Memory Core is built for you to hold, not for us to farm. To ask about what's kept, write to eve@texanoai.com.",
+]
+_old = "it won't change a right answer just to agree with you."
+assert _old in C["card_fixed"][1]
+C["card_fixed"][1] = C["card_fixed"][1].replace(_old, "it's built not to change a right answer just to agree with you.")
+
+# ---- Elena check 2026-12-04 (via Eve) ----
+assert C["w_p"][0].endswith("It takes a few minutes.")
+C["w_p"][0] = C["w_p"][0].replace("It takes a few minutes.", "It takes about 10 minutes.")
+# nothing starts ticked, so the "starting choice" sentence would be untrue: dropped [ADA-FILL: Esther to confirm]
+C["mem_opts"][0] = ("how_said", "How you like things said (pace, format, how plain to be).", C["mem_opts"][0][2])
+# the build infers no leaning, so the nudge line is dropped from the card
+C["card_fixed"] = [x for x in C["card_fixed"] if "nudge" not in x]
+C["free_note"] = "Skip anything you'd rather not have on your card."

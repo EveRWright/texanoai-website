@@ -8,13 +8,25 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import copy_en, copy_es
 
-V = "20261204a"  # one cache-bust key for the intake CSS/JS/art
+V = "20261204b"  # one cache-bust key for the intake CSS/JS/art
 ART = "/assets/intake/"
 # ---- Hero slot: the only place hero files are named. Swap = drop files, change these + the two CSS vars. ----
 HERO = {"phone": "2026-12-04_Intake_Hero_Phone_v3_Kit", "phone_wh": (1080, 1350),
         "wide": "2026-12-04_Intake_Hero_Wide_v1_Kit", "wide_wh": (1920, 1080)}
 
 def e(s): return html.escape(s, quote=True)
+
+def star(c, sr=False):
+    # visible * ; spoken word only where no aria-required carries it (fieldsets)
+    return '<span class="req" aria-hidden="true">*</span>' + (f'<span class="sr-only"> ({e(c["req_word"])})</span>' if sr else "")
+
+def req_key(c): return f'<p class="req-key">{e(c["req_key"])}</p>'
+
+def withdraw(c, cls="note withdraw"):
+    from urllib.parse import quote
+    href = f'mailto:{c["withdraw_mail"]}?subject={quote(c["withdraw_subject"], safe="")}'
+    return f'<p class="{cls}">{e(c["withdraw_pre"])} <a href="{href}">{e(c["withdraw_mail"])}</a>.</p>'
+
 
 def head(c, title, canonical_path):
     other = c["other_lang_href"].replace("intake-v2.html", os.path.basename(canonical_path))
@@ -34,9 +46,8 @@ def head(c, title, canonical_path):
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-wings-32.png?v=20261023" />
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-wings-16.png?v=20261023" />
   <link rel="apple-touch-icon" href="/assets/favicon-wings-32.png?v=20261023" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/intake/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/intake/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/intake/intake-v2.css?v={V}" />
 '''
 
@@ -56,6 +67,7 @@ def topbar(c, lang_href):
 def footer(c):
     return f'''  <footer class="foot">
     <div class="wrap">
+      {withdraw(c, "withdraw")}
       <p>{e(c["foot1"])}</p>
       <p>{e(c["foot2"])} · <a href="{c["privacy"]}">{e(c["foot_privacy"])}</a></p>
     </div>
@@ -86,7 +98,7 @@ def chips(name, opts, kind="radio", cls="", required=False, plain=None, extra_at
         if name == "brief_memory_keep": say = f' data-say="{e(rest[0])}"'
         if name == "brief_standing_steering": say = f' data-say="{e(lab + " " + rest[0])}"'
         pl = f' data-plain="{e(plain[val])}"' if plain and val in plain else ""
-        chk = " checked" if (name == "brief_memory_keep" and val == "how_said") else ""
+        chk = ""  # nothing starts ticked
         tall = " tall" if sub or name == "brief_memory_keep" else ""
         out.append(f'<label class="chip{tall}"><input type="{kind}" name="{name}" value="{val}"{say}{pl}{chk} /><span class="mk" aria-hidden="true"></span>'
                    f'<span><span class="lbl">{e(lab)}</span>{sub}</span></label>')
@@ -116,7 +128,8 @@ def field_text(c, name, label, hint=None, kind="textarea", required=False, err=N
     else:
         ctrl = f'<input id="{fid}" name="{name}" type="{kind}"{ad}{req} {attrs} />'
     errp = f'<span class="err" id="{fid}_e" aria-live="polite"></span>' if (required or err) else ""
-    return f'<div class="field"{check}><label for="{fid}">{e(label)}{optm}</label>{hint_html}{ctrl}{errp}</div>'
+    mark = star(c) if required else ""
+    return f'<div class="field"{check}><label for="{fid}">{e(label)}{mark}{optm}</label>{hint_html}{ctrl}{errp}</div>'
 
 def group(c, name, legend, inner, err=None, kind="radio", note=None):
     gid = "g_" + name
@@ -124,10 +137,12 @@ def group(c, name, legend, inner, err=None, kind="radio", note=None):
     optm = "" if err else f'<span class="opt">{e(c["optional"])}</span>'
     note_html = f'<p class="note">{e(note)}</p>' if note else ""
     errp = f'<span class="err" id="{gid}_e" aria-live="polite"></span>' if err else ""
-    return f'<fieldset{check}><legend>{e(legend)}{optm}</legend>{inner}{note_html}{errp}</fieldset>'
+    mark = star(c, sr=True) if err else ""
+    return f'<fieldset{check}><legend>{e(legend)}{mark}{optm}</legend>{inner}{note_html}{errp}</fieldset>'
 
-def screen(sid, step, step_name, body):
-    return f'<section class="screen" id="{sid}" data-step="{step}" data-step-name="{e(step_name)}" hidden><div class="wrap">{body}</div></section>\n'
+def screen(sid, step, step_name, body, sub=None, frac=None):
+    extra = (f' data-sub="{e(sub)}"' if sub else "") + (f' data-frac="{frac}"' if frac is not None else "")
+    return f'<section class="screen" id="{sid}" data-step="{step}" data-step-name="{e(step_name)}"{extra} hidden><div class="wrap">{body}</div></section>\n'
 
 def summary(): return '<div class="err-summary" role="alert" aria-live="assertive"></div>'
 
@@ -147,9 +162,9 @@ def scene(c, sc, alt, optional=False):
     label = c["continue"] if n in (4, 5) else c["next_scene"]
     gid = f"g_sc{n}"
     body = (f'{summary()}<div class="scene-grid"><div class="art{" tall" if n == 5 else ""}">{picture(sc["img"], (1080,1350), alt, sc["pos"])}</div><div>'
-            f'<p class="eyebrow">{e(eyebrow)}</p><h2>{e(sc["title"])}</h2><p class="scene-setup">{e(sc["setup"])}</p>'
+            f'<p class="eyebrow">{e(eyebrow)}</p><h2>{e(sc["title"])}</h2><p class="scene-setup">{e(sc["setup"])}</p>{req_key(c)}'
             f'<fieldset data-check="scene" data-scene-holder="{n}" data-title="{e(sc["title"])}" data-msg-required="{e(c["sc_err"])}" aria-describedby="{gid}_e">'
-            f'<legend class="note">{e(c["sc_pick"])}</legend>'
+            f'<legend class="note">{e(c["sc_pick"])}{star(c, sr=True)}</legend>'
             f'<ul class="choices" data-scene="{n}">{"".join(items)}</ul>'
             f'<button type="button" class="own-toggle" data-act="own" aria-expanded="false" aria-controls="{own_id}">{e(c["none"])}</button>'
             f'<div class="own field" id="{own_id}" hidden><label for="f_sc{n}_own">{e(c["own_l"])}</label>'
@@ -158,7 +173,8 @@ def scene(c, sc, alt, optional=False):
             f'<input type="hidden" name="brief_standing_scene{n}_order" value="" />'
             f'<p class="note">{e(c["sc_note"])}</p>'
             f'{nav(c, label)}</div></div>')
-    return screen(f"sc{n}", 3, c["steps"][2], body)
+    frac = {1: .25, 2: .4, 3: .55, 4: .7, 5: .9}[n]
+    return screen(f"sc{n}", 3, c["steps"][2], body, sub=eyebrow, frac=frac)
 
 def card_block(c, slot_title, goto, inner, tag="fact"):
     tags = {"fact": ("kind-fact", c["tag_fact"]), "assume": ("kind-assume", c["tag_assume"]), "project": ("kind-project", c["tag_project"])}
@@ -179,8 +195,9 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
     # progress + save-and-leave (every step)
     h += f'''  <div class="progress" id="progress" data-label="{e(c["step_label"])}" hidden>
     <div class="wrap">
-      <div class="progress-row"><span class="now" aria-live="polite"></span><span class="saved" aria-hidden="true">{e(c["saved"])}</span><button type="button" class="leave" data-act="leave" form="intake">{e(c["leave"])}</button></div>
+      <div class="progress-row"><span class="now" aria-live="polite"></span><button type="button" class="leave" data-act="leave" form="intake">{e(c["leave"])}</button></div>
       <div class="bar" role="progressbar" aria-label="{e(c["progress_aria"])}" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1"><span></span></div>
+      <span class="saved" aria-hidden="true">{e(c["saved"])}</span>
       <div class="leave-panel" id="leave-panel" role="region" aria-label="{e(c["leave"])}" hidden>
         <p tabindex="-1">{e(c["leave_msg"])}</p>
         <div class="nav-row"><a class="btn btn-primary" href="{c["home"]}">{e(c["leave_go"])}</a><button type="button" class="btn btn-ghost" data-act="stay" form="intake">{e(c["leave_stay"])}</button></div>
@@ -201,15 +218,15 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
     h += f'''<section class="screen" id="welcome" data-step="0"><div class="wrap wide">
 <div class="hero">{hero(c)}<div class="hero-in"><p class="eyebrow" aria-hidden="true">{e(c["w_eyebrow"])}</p><h2 class="hero-title">{e(c["w_h1"])}</h2></div></div>
 <div class="resume" id="resume" hidden><p>{e(c["w_resume"])}</p><div class="nav-row"><button type="button" class="btn btn-primary" data-act="resume">{e(c["w_resume_go"])}</button><button type="button" class="btn btn-ghost" data-act="restart">{e(c["w_restart"])}</button></div></div>
-<div class="narrow">{wp}{wf}<p class="note">{e(c["w_time"])}</p>
+<div class="narrow">{wp}{wf}<p class="note">{e(c["w_time"])}</p>{withdraw(c)}
 <div class="nav-row"><button type="button" class="btn btn-primary" data-act="start">{e(c["w_start"])}</button></div></div>
 </div></section>
 '''
     # step 1
-    b = (f'{summary()}<p class="eyebrow">{e(S[0])}</p><h2>{e(c["s1_h"])}</h2><p class="lede">{e(c["s1_lede"])}</p>'
+    b = (f'{summary()}<p class="eyebrow">{e(S[0])}</p><h2>{e(c["s1_h"])}</h2><p class="lede">{e(c["s1_lede"])}</p>{req_key(c)}'
          + field_text(c, "contact_name", c["name_l"], kind="text", required=True, err=c["name_err"], attrs='autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="next"')
          + field_text(c, "contact_email", c["email_l"], hint=c["email_hint"], kind="email", required=True, err=c["email_err"], attrs='autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next"')
-         + f'<div class="field" data-check="check" data-msg-required="{e(c["age_err"])}"><div class="chips cols-1"><label class="chip"><input type="checkbox" name="age_18_plus" value="yes" required aria-required="true" aria-describedby="f_age_e" /><span class="mk" aria-hidden="true"></span><span class="lbl">{e(c["age_l"])}</span></label></div><span class="err" id="f_age_e" aria-live="polite"></span></div>'
+         + f'<div class="field" data-check="check" data-msg-required="{e(c["age_err"])}"><div class="chips cols-1"><label class="chip"><input type="checkbox" name="age_18_plus" value="yes" required aria-required="true" aria-describedby="f_age_e" /><span class="mk" aria-hidden="true"></span><span class="lbl">{e(c["age_l"])}</span>{star(c)}</label></div><span class="err" id="f_age_e" aria-live="polite"></span></div>'
          + group(c, "brief_skills_home_tool", c["home_l"], chips("brief_skills_home_tool", c["home_opts"], plain=c["tool_plain"]), err=c["home_err"])
          + group(c, "brief_skills_tools_used", c["used_l"], chips("brief_skills_tools_used", c["used_opts"], kind="checkbox"))
          + group(c, "brief_skills_device", c["dev_l"], chips("brief_skills_device", c["dev_opts"], cls="cols-1", plain=c["dev_plain"]), err=c["dev_err"])
@@ -219,7 +236,7 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
     def prompt(name, t, q):
         fid = "f_" + name
         return f'<div class="field"><label for="{fid}"><span class="q-title">{e(t)}</span>{e(q)}<span class="opt">{e(c["optional"])}</span></label><textarea id="{fid}" name="{name}" rows="5" autocapitalize="sentences"></textarea></div>'
-    b = (f'<p class="eyebrow">{e(S[1])}</p><h2>{e(c["s2_h"])}</h2><p class="lede">{e(c["s2_lede"])}</p>'
+    b = (f'<p class="eyebrow">{e(S[1])}</p><h2>{e(c["s2_h"])}</h2><p class="lede">{e(c["s2_lede"])}</p><p class="note free-note">{e(c["free_note"])}</p>'
          + prompt("brief_memory_clear_day", c["p1_t"], c["p1_q"]) + prompt("brief_memory_loves", c["p2_t"], c["p2_q"]) + prompt("brief_memory_beside", c["p3_t"], c["p3_q"])
          + field_text(c, "brief_memory_topics", c["topics_l"], attrs='autocapitalize="sentences"')
          + field_text(c, "brief_memory_personality_16p", c["p16_l"], hint=c["p16_hint"], kind="text", attrs='autocomplete="off" autocapitalize="characters" spellcheck="false"')
@@ -227,21 +244,25 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
     h += screen("s2", 2, S[1], b)
     # step 3 intro + scenes
     b = f'<p class="eyebrow">{e(S[2])}</p><h2>{e(c["s3_h"])}</h2>' + "".join(f"<p>{e(x)}</p>" for x in c["s3_p"]) + nav(c, c["s3_go"])
-    h += screen("s3", 3, S[2], b)
+    h += screen("s3", 3, S[2], b, frac=.1)
     for i in range(4): h += scene(c, scenes[i], alts[i])
     b = (f'<p class="eyebrow">{e(c["sc_opt_eyebrow"])}</p><h2>{e(c["sc5o_h"])}</h2><p>{e(c["sc5o_p"])}</p>'
          f'<div class="nav-row"><button type="button" class="btn btn-primary" data-act="sc5-yes">{e(c["sc5o_yes"])}</button>'
          f'<button type="button" class="btn btn-ghost" data-act="sc5-skip">{e(c["sc5o_no"])}</button>'
          f'<button type="button" class="btn-link" data-act="back">{e(c["back"])}</button></div>')
-    h += screen("sc5-offer", 3, S[2], b)
+    h += screen("sc5-offer", 3, S[2], b, sub=c["sc_opt_eyebrow"], frac=.8)
     h += scene(c, scenes[4], alts[4], optional=True)
     # step 4
     steer = chips("brief_standing_steering", c["steer_opts"], cls="cols-1")
     mem = chips("brief_memory_keep", c["mem_opts"], kind="checkbox", cls="cols-1")
-    memnotes = "".join(f'<p class="note">{e(x)}</p>' for x in c["mem_notes"])
-    b = (f'{summary()}<p class="eyebrow">{e(S[3])}</p><h2>{e(c["s4_h"])}</h2><p class="lede">{e(c["s4_lede"])}</p>'
+    def linkmail(t):
+        t = e(t); m = "eve@texanoai.com"
+        return t.replace(m, f'<a href="mailto:{m}">{m}</a>')
+    memnotes = "".join(f'<p class="note withdraw">{linkmail(x)}</p>' for x in c["mem_notes"])
+    b = (f'{summary()}<p class="eyebrow">{e(S[3])}</p><h2>{e(c["s4_h"])}</h2><p class="lede">{e(c["s4_lede"])}</p>{req_key(c)}'
          + group(c, "brief_standing_steering", c["steer_l"], steer, err=c["steer_err"], note=c["steer_note"])
          + f'<fieldset><legend>{e(c["mem_l"])}</legend>{mem}{memnotes}</fieldset>'
+         + f'<p class="note free-note">{e(c["free_note"])}</p>'
          + field_text(c, "brief_standing_be_with_me", c["be_l"], attrs='autocapitalize="sentences"')
          + field_text(c, "brief_skills_learning", c["info_l"], hint=c["info_hint"], attrs='autocapitalize="sentences"', opt=False)
          + field_text(c, "brief_offpage_take_slow", c["slow_l"], attrs='autocapitalize="sentences"')
@@ -249,11 +270,11 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
     h += screen("s4", 4, S[3], b)
     # step 5
     vibe = "".join(f'<option value="{v}">{e(l)}</option>' for v, l in c["vibe_opts"])
-    b = (f'{summary()}<p class="eyebrow">{e(S[4])}</p><h2>{e(c["s5_h"])}</h2><p class="lede">{e(c["s5_lede"])}</p>'
+    b = (f'{summary()}<p class="eyebrow">{e(S[4])}</p><h2>{e(c["s5_h"])}</h2><p class="lede">{e(c["s5_lede"])}</p><p class="note free-note">{e(c["free_note"])}</p>'
          + field_text(c, "brief_look_name", c["cname_l"], hint=c["cname_hint"], kind="text", attrs='autocomplete="off" autocapitalize="words" enterkeyhint="next"')
          + f'<div class="field"><label for="f_brief_look_vibe">{e(c["vibe_l"])}<span class="opt">{e(c["optional"])}</span></label><select id="f_brief_look_vibe" name="brief_look_vibe"><option value="">{e(c["vibe_pick"])}</option>{vibe}</select></div>'
          + field_text(c, "brief_look_picture", c["look_l"], hint=c["look_hint"], attrs='autocapitalize="sentences"')
-         + field_text(c, "brief_look_voice_link", c["voice_l"], hint=c["voice_hint"], kind="url", err=c["voice_err"], attrs='inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="https://" enterkeyhint="next"')
+         + field_text(c, "brief_look_voice_link", c["voice_l"], hint=c["voice_hint"], kind="url", err=c["voice_err"], attrs='inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://" enterkeyhint="next"')
          + field_text(c, "brief_open_notes", c["notes_l"], attrs='autocapitalize="sentences"')
          + nav(c))
     h += screen("s5", 5, S[4], b)
@@ -280,9 +301,9 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
     qlang = ' lang="en"' if c["lang"] != "en" else ""
     b = (f'{summary()}<p class="eyebrow">{e(S[5])}</p><h2>{e(c["s6_h"])}</h2><p class="lede">{e(c["s6_lede"])}</p>{card}'
          + "".join(f'<p class="fixed-line">{e(x)}</p>' for x in c["w_fixed"])
-         + f'<p class="note">{e(c["consent_intro"])}</p><blockquote class="privacy"{qlang} cite="{c["privacy"]}"><p>{e(c["privacy_quote"])}</p><p>{e(c["privacy_quote2"])}</p></blockquote>{tr}'
+         + f'{req_key(c)}<p class="note">{e(c["consent_intro"])}</p><blockquote class="privacy"{qlang} cite="{c["privacy"]}"><p>{e(c["privacy_quote"])}</p><p>{e(c["privacy_quote2"])}</p></blockquote>{tr}'
          + f'<p class="privacy-link"><a href="{c["privacy"]}" target="_blank" rel="noopener">{e(c["privacy_link"])}</a></p>'
-         + f'<div class="field" data-check="check" data-msg-required="{e(c["consent_err"])}"><div class="chips cols-1"><label class="chip"><input type="checkbox" name="consent_privacy" value="yes" required aria-required="true" aria-describedby="f_consent_e" /><span class="mk" aria-hidden="true"></span><span class="lbl">{e(c["consent_l"])}</span></label></div><span class="err" id="f_consent_e" aria-live="polite"></span></div>'
+         + f'<div class="field" data-check="check" data-msg-required="{e(c["consent_err"])}"><div class="chips cols-1"><label class="chip"><input type="checkbox" name="consent_privacy" value="yes" required aria-required="true" aria-describedby="f_consent_e" /><span class="mk" aria-hidden="true"></span><span class="lbl">{e(c["consent_l"])}</span>{star(c)}</label></div><span class="err" id="f_consent_e" aria-live="polite"></span></div>{withdraw(c)}'
          + f'<div class="nav-row"><button type="submit" class="btn btn-primary" data-label="{e(c["send"])}" data-sending="{e(c["sending"])}">{e(c["send"])}</button><button type="button" class="btn btn-ghost" data-act="back">{e(c["back"])}</button></div>'
          + f'<p class="note">{e(c["send_note"])}</p><p class="preview-note" id="send-status" role="status" aria-live="polite"></p><p class="preview-note">{e(c["preview_note"])}</p>')
     h += screen("s6", 6, S[5], b)
@@ -297,7 +318,8 @@ def thanks(c, out_path, canonical, lang_href):
 <p class="eyebrow">{e(c["t_eyebrow"])}</p><h1 tabindex="-1">{e(c["t_h1"])}</h1>{tp}
 <h2>{e(c["t_next_h"])}</h2>{nx}
 <p class="fixed-line">{e(c["t_marks"])}</p>
-<div class="nav-row"><a class="btn btn-primary" href="{c["home"]}">{e(c["t_home"])}</a></div>
+<div class="nav-row"><a class="btn btn-primary" href="{c["paths_href"]}">{e(c["paths_link"])}</a><a class="btn btn-ghost" href="{c["home"]}">{e(c["t_home"])}</a></div>
+{withdraw(c)}
 <p class="preview-note">{e(c["t_preview"])}</p>
 </div></section></main>
 ''' + footer(c) + '</body>\n</html>\n'

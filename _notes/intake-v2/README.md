@@ -56,3 +56,22 @@ How the letters map to anything else lives only in Esther's internal file. It is
 - Hero phone `2026-12-04_Intake_Hero_Phone_v3_Kit.jpg` 6cc67f68…2cee; hero wide `…Hero_Wide_v1_Kit.jpg` f55d63ae…51c8; scenes 01 88f92f20…680f, 02 04913126…62d2, 03 504e03da…187f, 04 8c42f136…d7e3, 05 a7182382…7c44. Each has a .webp beside it (served first through `<picture>`).
 - **Hero swap** = drop the new files, change the `HERO` names in `build.py` (one dict) and the two CSS vars `--hero-pos-phone` / `--hero-pos-wide` at the top of `intake-v2.css`, then rebuild.
 - Phones show the scene art at 16:10 (Scene 5 is square, so the plane and the phone stay in frame). Tablet and desktop show the full 4:5 art.
+
+## Round 2 (2026-12-04, evening)
+- Esther's EN wording (texano-brain 5e1c31d) applied verbatim as an override block at the end of `copy_en.py` (109 keys). Then Evita's four risk lines and Elena's fixes are applied after it, in that order.
+- Scene 2 has four options (A–D). Field values stay as letters; the order is shuffled per person and saved.
+- Nothing starts ticked. Elena's check: our pick summaries show on the card without quote marks, and only the person's own words are quoted. The card's nudge line is dropped because the build infers no leaning.
+
+### What is saved on the device
+- One localStorage key, `txai_intake_v2`, shared by EN and ES. It holds every named form field (contact, all brief_* answers, consent box), the current screen, the per-person scene order, and whether Scene 5 was taken. The honeypot `_honey` is never saved.
+- sessionStorage: `txai_intake_v2_sent` (a "just sent" flag), plus the preview-only send counter.
+- Saved on every edit (after 250 ms), on each screen change, on Save and leave, on a language switch, and when the tab closes.
+- Cleared on Send (key removed before the thanks page), on Start over, and again if someone comes Back from the thanks page (the form is reset too).
+- Nothing leaves the device before Send. The tests logged 251 requests across all runs: all GETs for this site's own files (html/css/js/png/svg/webp/woff2), no other host, no POST, and no answer text in any URL. In the preview, Send also sends nothing.
+
+### New strings still [ADA-FILL] (not in Esther's file)
+- `req_word` "required", `req_key` "Fields marked * are required."
+- `withdraw_pre` "Changed your mind? To withdraw or delete your intake, email" + eve@texanoai.com (mailto, subject "Intake withdrawal / delete")
+- `paths_link` "See the builds and what comes next" → /companion.html#house
+- The scene counter in the progress line reuses the existing "Scene {n} of 4" / "Optional scene".
+- Elena: `free_note` "Skip anything you'd rather not have on your card." (her wording); `mem_opts[0]` drops "This is the starting choice." (it would be untrue now).
