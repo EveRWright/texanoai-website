@@ -190,3 +190,4 @@ blockquote.privacy cite{display:block;margin-top:6px;font:600 14px var(--ui);fon
 .req-key{font:500 15px/1.4 var(--ui);color:var(--muted);margin:-6px 0 16px}
 .req-key .req{margin:0 2px 0 0}
 .withdraw a{display:inline-flex;align-items:center;min-height:44px}
+.ai-note{background:var(--raised);border:1px solid var(--gold);border-radius:var(--r);padding:14px 16px;margin:0 0 18px;font:600 17px/1.5 var(--ui);color:var(--fg)}

@@ -1,4 +1,4 @@
-# English copy. Esther (Wren v2/v3) owns the words; lines marked [ADA-FILL] in FILLS are gaps Ada filled.
+# English copy. Esther (Wren v2/v3) owns the words. Override blocks below record each later wording pass.
 C = {
  "lang": "en", "html_lang": "en", "other_lang_href": "/es/intake-v2.html", "other_lang_label": "Español", "other_lang_code": "es",
  "home": "/", "thanks": "/intake-v2-thanks.html", "privacy": "/privacy.html",
@@ -175,7 +175,7 @@ C.update({
  "t_marks": "Built on TexanoAI's MMX™ and Ethics Pulse™: you set the terms.",
 })
 C.update({"c_project": "What this shapes", "progress_aria": "Progress"})
-# Round 2 (April walk + Michael's adds). All new strings are [ADA-FILL].
+# Round 2 (April walk + Michael's adds). Wording confirmed by Esther 5:10 PM (see block below).
 C.update({
  "req_word": "required",
  "req_key": "Fields marked * are required.",
@@ -324,8 +324,17 @@ C["card_fixed"][1] = C["card_fixed"][1].replace(_old, "it's built not to change 
 # ---- Elena check 2026-12-04 (via Eve) ----
 assert C["w_p"][0].endswith("It takes a few minutes.")
 C["w_p"][0] = C["w_p"][0].replace("It takes a few minutes.", "It takes about 10 minutes.")
-# nothing starts ticked, so the "starting choice" sentence would be untrue: dropped [ADA-FILL: Esther to confirm]
+# nothing starts ticked, so the "starting choice" sentence is dropped (Esther confirmed 5:10 PM)
 C["mem_opts"][0] = ("how_said", "How you like things said (pace, format, how plain to be).", C["mem_opts"][0][2])
 # the build infers no leaning, so the nudge line is dropped from the card
 C["card_fixed"] = [x for x in C["card_fixed"] if "nudge" not in x]
 C["free_note"] = "Skip anything you'd rather not have on your card."
+
+# ---- Esther, open placeholders 2026-12-04 5:10 PM (verbatim) ----
+C["t_next"][0] = "If something on your card doesn't sound like you, tell us. A person on our team reads every card."
+C["req_word"] = "required"
+C["req_key"] = "Fields marked * are required."
+C["withdraw_pre"] = "Changed your mind? To withdraw your intake or have it deleted, email"
+C["paths_link"] = "See the paths and what happens next"
+# ---- Esther, AI disclosure (April H2), 2026-12-04 5:10 PM, verbatim ----
+C["ai_note"] = "A quick word first: Eve is AI, a trained integration, not a person. She'll walk you through this, and a real person on our team reads every card."

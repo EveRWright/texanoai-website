@@ -218,7 +218,7 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
     h += f'''<section class="screen" id="welcome" data-step="0"><div class="wrap wide">
 <div class="hero">{hero(c)}<div class="hero-in"><p class="eyebrow" aria-hidden="true">{e(c["w_eyebrow"])}</p><h2 class="hero-title">{e(c["w_h1"])}</h2></div></div>
 <div class="resume" id="resume" hidden><p>{e(c["w_resume"])}</p><div class="nav-row"><button type="button" class="btn btn-primary" data-act="resume">{e(c["w_resume_go"])}</button><button type="button" class="btn btn-ghost" data-act="restart">{e(c["w_restart"])}</button></div></div>
-<div class="narrow">{wp}{wf}<p class="note">{e(c["w_time"])}</p>{withdraw(c)}
+<div class="narrow"><p class="ai-note">{e(c["ai_note"])}</p>{wp}{wf}<p class="note">{e(c["w_time"])}</p>{withdraw(c)}
 <div class="nav-row"><button type="button" class="btn btn-primary" data-act="start">{e(c["w_start"])}</button></div></div>
 </div></section>
 '''

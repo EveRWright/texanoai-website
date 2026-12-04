@@ -173,7 +173,7 @@ C.update({
  "t_marks": "Hecho sobre MMX™ y Ethics Pulse™ de TexanoAI: usted pone las condiciones.",
 })
 C.update({"c_project": "Lo que esto define", "progress_aria": "Progreso"})
-# Round 2. All new strings are [ADA-FILL]; Spanish machine-drafted for Sol.
+# Round 2. Spanish machine-drafted for Sol.
 C.update({
  "home": "/",
  "req_word": "obligatorio",
@@ -190,3 +190,5 @@ C["w_p"][0] = C["w_p"][0].replace("Toma unos minutos.", "Toma unos 10 minutos.")
 C["mem_opts"][0] = ("how_said", "Cómo le gusta que le digan las cosas (ritmo, formato, qué tan directo).", C["mem_opts"][0][2])
 C["card_fixed"] = [x for x in C["card_fixed"] if "ajustarla" not in x]
 C["free_note"] = "Omita lo que prefiera no tener en su tarjeta."
+# ---- AI disclosure: machine-drafted from Esther's EN for Sol ----
+C["ai_note"] = "Primero, algo importante: Eve es IA, una integración entrenada, no una persona. Ella le guía en esto, y una persona real de nuestro equipo lee cada tarjeta."
