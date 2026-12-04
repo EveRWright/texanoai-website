@@ -368,13 +368,16 @@ SCENES += [
           ("C","Good plan. Cleanup's open; settle it before Saturday.","This is a good plan, and people will feel cared for. The one thing open is cleanup, with the hall due back by 3. No need to fix it tonight, but I'd settle it before Saturday so it doesn't all land on you. Who would you feel easy asking?")]},
 ]
 
-# ---- Scene 6/7 art: ONE config spot. Swap pairs by changing SCENE_ART_PAIR to "first". ----
-# "esther" = HardMessageHome + GroupPlan (drawn to Esther's text; Esther's pick, 5:30 PM). Alt = Esther's EN, overriding Kit's note.
-# "first"  = HardMessage + HouseholdPlan (Kit's first pair; stays in the art folder, files also in assets/intake/).
+# ---- Scene 6/7 art: ONE config spot. Change SCENE_ART_PAIR to swap. Phone crops only (like scenes 1-5); wides are not in the branch. ----
+# "esther"    = HardMessageHome + GroupPlan v2 (current; non-gendered hands per Gabriel; Esther's EN alt, overriding Kit's note).
+# "esther_v1" = the same pair, v1 (stays in assets/intake unused; also still in /workspace/intake-redesign/art/).
+# "first"     = HardMessage + HouseholdPlan (Kit's first pair; stays in the art folder, not in the branch).
 SCENE_ART_PAIR = "esther"
 SCENE_ART = {
- "esther": {6: ("2026-12-04_Intake_Scene06_HardMessageHome_Phone_v1_Kit", "45% 60%", "Hands holding a phone with an unsent message by a dripping kitchen faucet."),
-            7: ("2026-12-04_Intake_Scene07_GroupPlan_Phone_v1_Kit", "50% 55%", "Hands setting out covered dishes beside a sign-up sheet with one empty row, a clock near three.")},
+ "esther": {6: ("2026-12-04_Intake_Scene06_HardMessageHome_Phone_v2_Kit", "50% 60%", "Hands holding a phone with an unsent message by a dripping kitchen faucet."),
+            7: ("2026-12-04_Intake_Scene07_GroupPlan_Phone_v2_Kit", "50% 55%", "Two pairs of hands setting out covered dishes beside a sign-up sheet with one empty row, a clock near three.")},
+ "esther_v1": {6: ("2026-12-04_Intake_Scene06_HardMessageHome_Phone_v1_Kit", "45% 60%", "Hands holding a phone with an unsent message by a dripping kitchen faucet."),
+               7: ("2026-12-04_Intake_Scene07_GroupPlan_Phone_v1_Kit", "50% 55%", "Hands setting out covered dishes beside a sign-up sheet with one empty row, a clock near three.")},
  "first":  {6: ("2026-12-04_Intake_Scene06_HardMessage_Phone_v1_Kit", "45% 55%", "Hands in a navy sweater hold a softly glowing phone at a kitchen table at night, beside a gold-mended mug and a bowl of lemons."),
             7: ("2026-12-04_Intake_Scene07_HouseholdPlan_Phone_v1_Kit", "50% 60%", "A hand with a gold pencil fills in a blank sign-up sheet beside a calendar marked with gold dots, wildflowers, bread and a gold-mended mug.")},
 }

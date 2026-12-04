@@ -352,8 +352,11 @@ SCENES += [
           ("C","Buen plan. Falta la limpieza; resuélvalo antes del sábado.","Es un buen plan, y la gente se va a sentir bien atendida. Lo único pendiente es la limpieza, con el salón que hay que entregar para las 3. No hace falta resolverlo esta noche, pero yo lo dejaría arreglado antes del sábado para que no le caiga todo a usted. ¿A quién se sentiría a gusto pidiéndoselo?")]},
 ]
 # Scene 6/7 ES alt: MACHINE DRAFT (Sol's file has none yet), from Esther's EN alt. Follows copy_en.SCENE_ART_PAIR.
+# Scene 7 ES alt needs Sol: EN is now "Two pairs of hands...". Draft updated to "Dos pares de manos..."; please review.
 from copy_en import SCENE_ART_PAIR
 ALT += {"esther": ["Unas manos sostienen un teléfono con un mensaje sin enviar junto a la llave de la cocina que gotea.",
-                   "Unas manos ponen platos tapados junto a una hoja para anotarse con un renglón vacío, y un reloj cerca de las tres."],
+                   "Dos pares de manos ponen platos tapados junto a una hoja para anotarse con un renglón vacío, y un reloj cerca de las tres."],
+        "esther_v1": ["Unas manos sostienen un teléfono con un mensaje sin enviar junto a la llave de la cocina que gotea.",
+                      "Unas manos ponen platos tapados junto a una hoja para anotarse con un renglón vacío, y un reloj cerca de las tres."],
         "first":  ["Unas manos con suéter azul marino sostienen un teléfono que brilla suavemente en la mesa de la cocina, de noche, junto a una taza reparada con oro y un tazón de limones.",
                    "Una mano con un lápiz dorado llena una hoja de inscripción en blanco junto a un calendario marcado con puntos dorados, flores silvestres, pan y una taza reparada con oro."]}[SCENE_ART_PAIR]
