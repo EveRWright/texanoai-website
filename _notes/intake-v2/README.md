@@ -86,3 +86,15 @@ How the letters map to anything else lives only in Esther's internal file. It is
   - Usted throughout. The scan found no tú forms, so nothing changed.
   - The card is "Su resumen" in Spanish. Keys touched, all in the last block of `copy_es.py`, so it can be swapped back in one place: `steps[5]` "Su resumen", `to_card` "Volver a mi resumen", `s5_lede` "…antes de su resumen.", `s6_h` "Su resumen", `t_next[0]` (Sol's exact text), `t_next[2]` "…su resumen…", `free_note` "…en su resumen.", `ai_note` "…lee cada resumen."
   - Left alone on purpose: "tarjeta rechazada" (a payment card in Scene 1) and "tarjetas de diapositivas" (slide cards in the Scene 4 alt text).
+
+## Paths (Michael via Eve, Dec 4, 5:22 PM; Esther's wording EN v2 69c8318; Sol's ES dc699f8 plus his 5:30 PM override)
+- **Path screen** (`#path`) comes after the welcome (ai_note and Start), before the "About you" fields. It counts as the first screen of Step 1, so the label reads "Step 1 of 6 · About you" and the total stays 6. Field `path` = work|life|both. It's required, nothing is pre-selected, and Back returns to the welcome screen.
+- **`PATH_SCENES`** in `build.py` is the one config list: work 1,2,4,3; life 6,3,7,5; both 1,6,4,5 (Esther's lists; "both" is her recommendation, not a final decision).
+- **Optional-scene offer retired:** the `sc5o_*` keys and the `sc5-offer` screen are gone. Family trip (5) is a regular scene.
+- **Scene counter:** "Scene {n} of 4" / "Escena {n} de 4". The "4" is literal in the string, and JS fills `{n}` at runtime with the scene's position in the chosen path (1-4), and again after a reload or a path change. The build-time text is only a fallback.
+- **Switching paths keeps every answer** in the form and in localStorage, so switching back restores it. The card and the Send payload carry only the current path's scenes, plus `path`.
+- **localStorage `txai_intake_v2`** now also holds `path`. The answers carry across EN/ES.
+- **Scene 6/7 art:** set by `SCENE_ART_PAIR` in `copy_en.py` (one line). "esther" = HardMessageHome + GroupPlan (current; alt text is Esther's EN). "first" = HardMessage + HouseholdPlan (Kit's first pair). To swap: set "first" **and** copy those four phone files (jpg+webp) from /workspace/intake-redesign/art/ into assets/intake/. They're not in the branch, because they're unused. Only the phone crops are used, like scenes 1-5; the wide files aren't in the branch.
+- **ES status:** Sol has done the path keys, SCENES 6-7, `c_path` and `c_path_val`. The ES alt text for scenes 6-7 is still a MACHINE DRAFT for Sol.
+- **Sol's addendum c4c7493:** applied verbatim. Evita cleared all six EVITA strings. Evita's hedge is applied to `card_fixed[1]` in EN and ES.
+- **Scene 1 ES rows 69-71:** applied. Option B is unchanged in both languages.

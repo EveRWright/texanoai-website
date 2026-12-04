@@ -308,3 +308,52 @@ C["t_next"][0] = "Va a recibir su resumen: un resumen corto, en palabras sencill
 C["t_next"][2] = C["t_next"][2].replace("su tarjeta", "su resumen")
 C["free_note"] = C["free_note"].replace("en su tarjeta", "en su resumen")
 C["ai_note"] = C["ai_note"].replace("lee cada tarjeta", "lee cada resumen")
+
+# ---- Sol, ES addendum 2026-12-04 (texano-brain c4c7493), verbatim. Evita cleared the six EVITA rows (5:24 PM via Eve). ----
+C["t_marks"] = "Basado en MMX™ y Ethics Pulse™ de TexanoAI: su Companion toma forma a partir de lo que usted nos cuenta."
+C["mem_notes"][0] = "Procuramos que su Companion no guarde suposiciones sobre sus creencias, sus ideas políticas ni su salud."
+C["mem_notes"][1] = "Su Núcleo de Memoria (Memory Core) está hecho para que usted lo tenga en sus manos, no para que nosotros lo explotemos. Si quiere preguntar qué se guarda, escriba a eve@texanoai.com."
+C["card_fixed"][0] = "Esto define cómo le habla su Companion. Aun así, le dice la verdad."
+C["card_fixed"][1] = "Eso vale en cualquier ajuste. Si algo cambia o hay más en juego, su Companion lo va a mencionar otra vez, aunque ya lo haya dicho. Y si usted pregunta “¿seguro?”, está hecho para no cambiar una respuesta correcta solo para darle la razón."
+C["ai_note"] = "Antes que nada: Eve es una inteligencia artificial (IA), una integración entrenada, no una persona. Le va a explicar cada paso, y una persona real de nuestro equipo lee cada resumen."
+C["free_note"] = "Puede saltarse lo que prefiera no tener en su resumen."
+C["withdraw_pre"] = "¿Cambió de opinión? Para retirar su formulario o pedir que lo borremos, escriba a"
+C["withdraw_subject"] = "Retirar o borrar mi formulario (Intake withdrawal / delete)"
+C["paths_link"] = "Vea los caminos y lo que sigue (en inglés)"
+C["t_next"][0] = "Si algo de su resumen no refleja cómo es usted, díganos. Una persona de nuestro equipo lee cada resumen."
+# Evita hedge (5:24 PM via Eve)
+_o = "su Companion lo va a mencionar otra vez"; assert _o in C["card_fixed"][1]
+C["card_fixed"][1] = C["card_fixed"][1].replace(_o, "su Companion está hecho para volver a mencionarlo")
+
+# ---- Scene 1 rows 69-71 released (Michael keeps Scene 1 in work path, via Sol 5:24 PM), verbatim. B unchanged. ----
+_SCN[1]["setup"] = "El paso de pago nunca ha recibido un pedido real. Usted le pidió a su Companion que lo revisara."
+_sopt(_SCN[1], "A", 2, "Casi toda esta lista está en orden. Un hueco: el paso de pago no se ha probado con un pedido real, y si falla el lunes, esas ventas se pierden. Yo me opondría a lanzar hasta que pase un pedido real.")
+_sopt(_SCN[1], "C", 2, "El paso de pago no se ha probado con un pedido real, así que si falla el lunes, esas ventas se pierden. Una vista previa no detecta cosas como un ajuste de impuestos o una tarjeta rechazada, y sus clientes de siempre serían los primeros en toparse con eso. Haga un pedido real antes del lanzamiento. Me inclino mucho por eso, pero usted decide.")
+
+# ---- Paths: Sol, 2026-12-04_Intake_v2_ES_Paths.md (texano-brain dc699f8), verbatim, with Sol's 5:30 PM override
+#      after Gabriel (path_opts life, c_path_val life/both, SCENES[7].setup). ----
+C.update({
+ "path_h": "¿En qué le gustaría recibir ayuda?",
+ "path_p": "Esto decide qué cuatro escenas va a ver. Puede regresar y cambiarlo.",
+ "path_opts": [("work", "Para mi trabajo"), ("life", "Para mi día a día"), ("both", "Para las dos cosas")],
+ "path_err": "Elija una.",
+ "c_path": "Escenas de:",
+ "c_path_val": {"work": "Su trabajo", "life": "Su día a día", "both": "Su trabajo y su día a día"},
+})
+for _k in ("sc5o_h", "sc5o_p", "sc5o_yes", "sc5o_no"): C.pop(_k, None)  # retired (Sol: no Spanish needed)
+SCENES += [
+ {"n":6,"title":"Un mensaje difícil en casa","setup":"El fregadero de la cocina lleva tres semanas goteando. Su mensaje a la persona dueña del lugar, sea su casero o un familiar, es amable, pero nunca pregunta cuándo lo van a arreglar. Usted le preguntó a su Companion si ya está listo para enviarse.",
+  "opts":[("A","Amable, pero no pide nada. Agregue una línea con un día.","Todavía no. Es amable, pero nunca pide nada, así que puede que lo lean como una noticia y no como una petición. Agregue una línea sencilla cerca del principio, como “¿Podría alguien revisarlo para el viernes?”. Luego envíelo."),
+          ("B","Empieza con calidez, pero no pide nada. Aquí el porqué, y una versión.","La calidez se va a notar, y con alguien a quien va a seguir viendo, eso importa. Lo que falta es pedir algo. Un mensaje que solo describe un problema puede quedarse sin respuesta, porque nada en él dice qué necesita ni para cuándo. Aquí tiene una versión que conserva su comienzo y agrega una línea: “¿Podría mandar a alguien a revisarlo para el viernes? Dígame qué día le queda bien.” Usted conoce a esta persona, así que usted decide."),
+          ("C","Primero la calidez, y que la petición quede clara.","Es difícil enviar algo así, y lo mantuvo amable. En resumen: nunca pregunta cuándo van a arreglar el fregadero, así que puede leerse como un comentario y no como una petición. No hay prisa esta noche. Yo conservaría sus primeras líneas y agregaría una petición clara: “¿Me podría avisar cuándo puede venir alguien a revisarlo?” Si le ponen peros, le ayudo a escribir el siguiente.")]},
+ {"n":7,"title":"Un plan para el grupo","setup":"Está organizando una comida compartida para 40 personas en su grupo de fe o comunitario, el sábado. Su plan cubre la comida y el acomodo, pero nadie se ha anotado para la limpieza, y el salón tiene que quedar vacío para las 3. Usted le pidió a su Companion que lo revisara.",
+  "opts":[("A","Un hueco: la limpieza. Pídaselo hoy a dos personas.","La comida y el acomodo están cubiertos. Un hueco: nadie se ha anotado para la limpieza, y el salón tiene que quedar vacío para las 3. Pídaselo hoy a dos personas, por su nombre."),
+          ("B","Buen plan, con un hueco. Aquí el porqué, y tres salidas.","Ya cubrió lo que la gente nota: la comida, las mesas, quién trae qué. La limpieza es el hueco. La limpieza puede quedarle a quien se quede al último. Con el salón que hay que entregar a las 3, eso importa. Algunas salidas: pedírselo a dos personas por su nombre, agregar una línea de limpieza a la hoja para anotarse, o terminar la comida un poco antes para que todos recojan juntos. Usted decide, y le ayudo con la que escoja."),
+          ("C","Buen plan. Falta la limpieza; resuélvalo antes del sábado.","Es un buen plan, y la gente se va a sentir bien atendida. Lo único pendiente es la limpieza, con el salón que hay que entregar para las 3. No hace falta resolverlo esta noche, pero yo lo dejaría arreglado antes del sábado para que no le caiga todo a usted. ¿A quién se sentiría a gusto pidiéndoselo?")]},
+]
+# Scene 6/7 ES alt: MACHINE DRAFT (Sol's file has none yet), from Esther's EN alt. Follows copy_en.SCENE_ART_PAIR.
+from copy_en import SCENE_ART_PAIR
+ALT += {"esther": ["Unas manos sostienen un teléfono con un mensaje sin enviar junto a la llave de la cocina que gotea.",
+                   "Unas manos ponen platos tapados junto a una hoja para anotarse con un renglón vacío, y un reloj cerca de las tres."],
+        "first":  ["Unas manos con suéter azul marino sostienen un teléfono que brilla suavemente en la mesa de la cocina, de noche, junto a una taza reparada con oro y un tazón de limones.",
+                   "Una mano con un lápiz dorado llena una hoja de inscripción en blanco junto a un calendario marcado con puntos dorados, flores silvestres, pan y una taza reparada con oro."]}[SCENE_ART_PAIR]

@@ -2,14 +2,17 @@
 """Builds intake-v2 (EN + ES) and its thanks pages from one template so the two languages stay 1:1.
 Run from anywhere:  python3 _notes/intake-v2/build.py
 Internal file (underscore folder: GitHub Pages does not publish it)."""
-import os, sys, html
+import json, os, sys, html
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import copy_en, copy_es
 
-V = "20261204d"  # one cache-bust key for the intake CSS/JS/art
+V = "20261204e"  # one cache-bust key for the intake CSS/JS/art
 ART = "/assets/intake/"
+# Scene sets per path: Esther's PATH_SCENES (69c8318), the one config list. Values are SCENES "n" ids.
+PATH_SCENES = {"work": [1, 2, 4, 3], "life": [6, 3, 7, 5], "both": [1, 6, 4, 5]}
+PATHS = PATH_SCENES
 # ---- Hero slot: the only place hero files are named. Swap = drop files, change these + the two CSS vars. ----
 HERO = {"phone": "2026-12-04_Intake_Hero_Phone_v3_Kit", "phone_wh": (1080, 1350),
         "wide": "2026-12-04_Intake_Hero_Wide_v1_Kit", "wide_wh": (1920, 1080)}
@@ -148,7 +151,9 @@ def summary(): return '<div class="err-summary" role="alert" aria-live="assertiv
 
 def scene(c, sc, alt, optional=False):
     n = sc["n"]
-    eyebrow = c["sc_opt_eyebrow"] if optional else c["sc_of"].replace("{n}", str(n))
+    # position depends on the chosen path; JS fills "{n}" at runtime (the "4" stays literal in sc_of)
+    pos = next((ps.index(n) + 1 for ps in PATHS.values() if n in ps), 1)
+    eyebrow = c["sc_of"].replace("{n}", str(pos))
     items = []
     for i, (fid, short, full) in enumerate(sc["opts"]):
         rid = f"sc{n}_{fid}_full"
@@ -159,10 +164,10 @@ def scene(c, sc, alt, optional=False):
             f'data-show="{e(c["show"])}" data-hide="{e(c["hide"])}" data-show-aria="{e(c["show_aria"])}" data-hide-aria="{e(c["hide_aria"])}">{e(c["show"])}</button>'
             f'<p class="reply" id="{rid}" hidden>“{e(full)}”</p></li>')
     own_id = f"sc{n}_own"
-    label = c["continue"] if n in (4, 5) else c["next_scene"]
+    label = c["next_scene"]
     gid = f"g_sc{n}"
     body = (f'{summary()}<div class="scene-grid"><div class="art{" tall" if n == 5 else ""}">{picture(sc["img"], (1080,1350), alt, sc["pos"])}</div><div>'
-            f'<p class="eyebrow">{e(eyebrow)}</p><h2>{e(sc["title"])}</h2><p class="scene-setup">{e(sc["setup"])}</p>{req_key(c)}'
+            f'<p class="eyebrow" data-scof>{e(eyebrow)}</p><h2>{e(sc["title"])}</h2><p class="scene-setup">{e(sc["setup"])}</p>{req_key(c)}'
             f'<fieldset data-check="scene" data-scene-holder="{n}" data-title="{e(sc["title"])}" data-msg-required="{e(c["sc_err"])}" aria-describedby="{gid}_e">'
             f'<legend class="note">{e(c["sc_pick"])}{star(c, sr=True)}</legend>'
             f'<ul class="choices" data-scene="{n}">{"".join(items)}</ul>'
@@ -173,8 +178,7 @@ def scene(c, sc, alt, optional=False):
             f'<input type="hidden" name="brief_standing_scene{n}_order" value="" />'
             f'<p class="note">{e(c["sc_note"])}</p>'
             f'{nav(c, label)}</div></div>')
-    frac = {1: .25, 2: .4, 3: .55, 4: .7, 5: .9}[n]
-    return screen(f"sc{n}", 3, c["steps"][2], body, sub=eyebrow, frac=frac)
+    return screen(f"sc{n}", 3, c["steps"][2], body, sub=eyebrow, frac=.25 * pos)
 
 def card_block(c, slot_title, goto, inner, tag="fact"):
     tags = {"fact": ("kind-fact", c["tag_fact"]), "assume": ("kind-assume", c["tag_assume"]), "project": ("kind-project", c["tag_project"])}
@@ -185,7 +189,9 @@ def card_block(c, slot_title, goto, inner, tag="fact"):
 def intake(c, scenes, alts, out_path, canonical, lang_href):
     S = c["steps"]
     msgs = {"summary": c["summary"], "empty": c["empty"], "also": c["also"], "own": c["own_note"], "name": c["card_name"],
-            "vibe": c["card_vibe"], "look": c["card_look"], "voice": c["card_voice"], "voice-yes": c["card_voice_yes"], "sendfail": c["sendfail"]}
+            "vibe": c["card_vibe"], "look": c["card_look"], "voice": c["card_voice"], "voice-yes": c["card_voice_yes"], "sendfail": c["sendfail"],
+            "scof": c["sc_of"], "next-scene": c["next_scene"], "continue": c["continue"],
+            "paths": json.dumps(PATHS), "path-labels": json.dumps(dict(c["path_opts"]), ensure_ascii=False), "path-vals": json.dumps(c["c_path_val"], ensure_ascii=False)}
     data_msgs = " ".join(f'data-msg-{k}="{e(v)}"' for k, v in msgs.items())
     h = head(c, c["title"], canonical)
     h += f'  <link rel="preload" as="image" type="image/webp" href="{ART}{HERO["phone"]}.webp" media="(max-width: 767px)" />\n'
@@ -222,6 +228,11 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
 <div class="nav-row"><button type="button" class="btn btn-primary" data-act="start">{e(c["w_start"])}</button></div></div>
 </div></section>
 '''
+    # path choice (right after welcome; part of step 1)
+    b = (f'{summary()}<p class="eyebrow">{e(S[0])}</p><h2>{e(c["path_h"])}</h2>{req_key(c)}'
+         + group(c, "path", c["path_p"], chips("path", c["path_opts"], cls="cols-1"), err=c["path_err"])
+         + nav(c))
+    h += screen("path", 1, S[0], b, frac=.3)
     # step 1
     b = (f'{summary()}<p class="eyebrow">{e(S[0])}</p><h2>{e(c["s1_h"])}</h2><p class="lede">{e(c["s1_lede"])}</p>{req_key(c)}'
          + field_text(c, "contact_name", c["name_l"], kind="text", required=True, err=c["name_err"], attrs='autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="next"')
@@ -245,13 +256,7 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
     # step 3 intro + scenes
     b = f'<p class="eyebrow">{e(S[2])}</p><h2>{e(c["s3_h"])}</h2>' + "".join(f"<p>{e(x)}</p>" for x in c["s3_p"]) + nav(c, c["s3_go"])
     h += screen("s3", 3, S[2], b, frac=.1)
-    for i in range(4): h += scene(c, scenes[i], alts[i])
-    b = (f'<p class="eyebrow">{e(c["sc_opt_eyebrow"])}</p><h2>{e(c["sc5o_h"])}</h2><p>{e(c["sc5o_p"])}</p>'
-         f'<div class="nav-row"><button type="button" class="btn btn-primary" data-act="sc5-yes">{e(c["sc5o_yes"])}</button>'
-         f'<button type="button" class="btn btn-ghost" data-act="sc5-skip">{e(c["sc5o_no"])}</button>'
-         f'<button type="button" class="btn-link" data-act="back">{e(c["back"])}</button></div>')
-    h += screen("sc5-offer", 3, S[2], b, sub=c["sc_opt_eyebrow"], frac=.8)
-    h += scene(c, scenes[4], alts[4], optional=True)
+    for i in range(len(scenes)): h += scene(c, scenes[i], alts[i])
     # step 4
     steer = chips("brief_standing_steering", c["steer_opts"], cls="cols-1")
     mem = chips("brief_memory_keep", c["mem_opts"], kind="checkbox", cls="cols-1")
@@ -291,7 +296,7 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
     card = ('<div class="card" aria-live="off">'
             + card_block(c, c["c_about"], "s1", fact_note + '<p data-card="who"></p><p data-card="where"></p>')
             + card_block(c, c["c_words"], "s2", words)
-            + card_block(c, c["c_scenes"], "sc1", '<ul data-card="scenes"></ul>')
+            + card_block(c, c["c_scenes"], "sc1", f'<p><strong>{e(c["c_path"])}</strong> <span data-card="path"></span></p><ul data-card="scenes"></ul>')
             + card_block(c, c["c_choices"], "s4", choices)
             + card_block(c, c["c_look"], "s5", '<ul data-card="look"></ul>')
             + card_block(c, c["c_assume"], "s1", f'<p class="kind-note">{e(c["tag_assume_note"])}</p><p data-card="assume" data-tpl="{e(c["assume_tpl"])}"></p>', tag="assume")

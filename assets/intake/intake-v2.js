@@ -26,7 +26,11 @@
   var progNow = progress.querySelector(".now");
   var progText = progress.getAttribute("data-label"); // "Step {n} of 6"
   var savedEl = progress.querySelector(".saved");
-  var state = { screen: "welcome", order: {}, reviewing: false, sc5: "unset" };
+  var state = { screen: "welcome", order: {}, reviewing: false, path: "" };
+  // scene sets per path come from the build (one config list in build.py)
+  var PATHS = {}, PATH_LABELS = {};
+  try { PATHS = JSON.parse(form.getAttribute("data-msg-paths") || "{}"); PATH_LABELS = JSON.parse(form.getAttribute("data-msg-path-labels") || "{}"); } catch (x) {}
+  function active() { return (PATHS[state.path] || []).map(function (n) { return "sc" + n; }); }
   var sending = false;
 
   function t(el, key) { return el.getAttribute("data-msg-" + key) || form.getAttribute("data-msg-" + key) || ""; }
@@ -54,7 +58,7 @@
   var saveTimer = null, savedTimer = null;
   function save(flash) {
     try {
-      localStorage.setItem(KEY, JSON.stringify({ v: 1, screen: state.screen, order: state.order, sc5: state.sc5, data: collect(), ts: Date.now() }));
+      localStorage.setItem(KEY, JSON.stringify({ v: 1, screen: state.screen, order: state.order, path: state.path, data: collect(), ts: Date.now() }));
       if (!flash) return;
       try { sessionStorage.removeItem(SENT); } catch (x) {} // a real edit means a new intake has started
       savedEl.classList.add("on");
@@ -98,6 +102,7 @@
       bar.style.width = Math.round((done / 6) * 1000) / 10 + "%";
       var label = progText.replace("{n}", step) + " · " + target.getAttribute("data-step-name");
       var sub = target.getAttribute("data-sub");
+      if (step === 3 && PATH_LABELS[state.path]) label += " · " + PATH_LABELS[state.path];
       if (sub) label += " · " + sub;
       progNow.textContent = label;
       bar.parentNode.setAttribute("aria-valuenow", String(step));
@@ -117,39 +122,61 @@
     save();
   }
   function nextOf(id) {
+    var a = active(), k = a.indexOf(id);
+    if (k !== -1) return k + 1 < a.length ? a[k + 1] : "s4";
     switch (id) {
-      case "welcome": return "s1";
+      case "welcome": return "path";
+      case "path": return "s1";
       case "s1": return "s2";
       case "s2": return "s3";
-      case "s3": return "sc1";
-      case "sc1": return "sc2";
-      case "sc2": return "sc3";
-      case "sc3": return "sc4";
-      case "sc4": return "sc5-offer";
-      case "sc5-offer": return "s4";
-      case "sc5": return "s4";
+      case "s3": return a[0] || "path";
       case "s4": return "s5";
       case "s5": return "s6";
     }
     return "welcome";
   }
   function prevOf(id) {
+    var a = active(), k = a.indexOf(id);
+    if (k !== -1) return k > 0 ? a[k - 1] : "s3";
     switch (id) {
-      case "s1": return "welcome";
+      case "path": return "welcome";
+      case "s1": return "path";
       case "s2": return "s1";
       case "s3": return "s2";
-      case "sc1": return "s3";
-      case "sc2": return "sc1";
-      case "sc3": return "sc2";
-      case "sc4": return "sc3";
-      case "sc5-offer": return "sc4";
-      case "sc5": return "sc5-offer";
-      case "s4": return state.sc5 === "yes" ? "sc5" : "sc5-offer";
+      case "s4": return a[a.length - 1] || "s3";
       case "s5": return "s4";
       case "s6": return "s5";
     }
     return "welcome";
   }
+  /* ---------- path: labels follow it. Switching keeps every answer (switching back restores it);
+     only the current path's scenes go on the card and in the payload. ---------- */
+  function relabel() {
+    var a = active(), tpl = form.getAttribute("data-msg-scof") || "";
+    a.forEach(function (id, k) {
+      var sc = byId[id]; if (!sc) return;
+      var sub = tpl.replace("{n}", String(k + 1));
+      sc.setAttribute("data-sub", sub);
+      sc.setAttribute("data-frac", String(0.1 + 0.225 * (k + 1)));
+      var eb = sc.querySelector("[data-scof]"); if (eb) eb.textContent = sub;
+      var nb = sc.querySelector('[data-act="next"]');
+      if (nb) nb.textContent = form.getAttribute(k + 1 === a.length ? "data-msg-continue" : "data-msg-next-scene");
+    });
+    var ed = form.querySelector('.edit[data-goto^="sc"]'); if (ed && a[0]) ed.setAttribute("data-goto", a[0]);
+  }
+  function setPath(p) {
+    if (p === state.path) return;
+    state.path = p; relabel();
+  }
+  form.addEventListener("change", function (e) { if (e.target.name === "path" && e.target.checked) setPath(e.target.value); });
+  // what Send would carry: every field except scenes outside the current path
+  function inPath(name) { var m = /^brief_standing_scene(\d+)_/.exec(name); return !m || (PATHS[state.path] || []).indexOf(parseInt(m[1], 10)) !== -1; }
+  function payload() {
+    var fd = new FormData(form), out = new FormData();
+    fd.forEach(function (v, k) { if (inPath(k)) out.append(k, v); });
+    return out;
+  }
+  if (PREVIEW_STUB) window.__txaiIntakePayload = function () { var o = {}; payload().forEach(function (v, k) { o[k] = v; }); return o; };
 
   /* ---------- validation (inline, announced) ---------- */
   function setErr(holder, ctrl, msg) {
@@ -217,18 +244,11 @@
     if (act === "next") { e.preventDefault(); if (validate(screen)) show(state.reviewing && screen.id !== "s6" && b.hasAttribute("data-to-card") ? "s6" : nextOf(screen.id)); }
     else if (act === "back") { e.preventDefault(); show(prevOf(screen.id)); }
     else if (act === "card") { e.preventDefault(); if (validate(screen)) show("s6"); }
-    else if (act === "start") { e.preventDefault(); show("s1"); }
+    else if (act === "start") { e.preventDefault(); show("path"); }
     else if (act === "resume") { e.preventDefault(); show(state.resumeTo || "s1"); }
     else if (act === "restart") {
-      e.preventDefault(); clearSaved(); form.reset(); state.order = {}; state.reviewing = false; state.sc5 = "unset";
-      placeChoices(); document.getElementById("resume").hidden = true; show("s1");
-    }
-    else if (act === "sc5-yes") { e.preventDefault(); state.sc5 = "yes"; show("sc5"); }
-    else if (act === "sc5-skip") {
-      e.preventDefault(); state.sc5 = "no";
-      byId.sc5.querySelectorAll("input[type=radio]").forEach(function (r) { r.checked = false; });
-      var o = byId.sc5.querySelector("textarea"); if (o) o.value = "";
-      show(state.reviewing ? "s6" : "s4");
+      e.preventDefault(); clearSaved(); form.reset(); state.order = {}; state.reviewing = false; state.path = "";
+      placeChoices(); relabel(); document.getElementById("resume").hidden = true; show("path");
     }
     else if (act === "edit") { e.preventDefault(); show(b.getAttribute("data-goto")); }
     else if (act === "reveal") {
@@ -320,9 +340,10 @@
     put("loves", val("brief_memory_loves"), true);
     put("beside", val("brief_memory_beside"), true);
     var scenes = [];
-    form.querySelectorAll("[data-scene-holder]").forEach(function (h) {
-      var n = h.getAttribute("data-scene-holder");
-      if (n === "5" && state.sc5 !== "yes") return;
+    var vals = {}; try { vals = JSON.parse(form.getAttribute("data-msg-path-vals") || "{}"); } catch (x) {}
+    put("path", vals[state.path] || "");
+    active().forEach(function (id) {
+      var h = byId[id] && byId[id].querySelector("[data-scene-holder]"); if (!h) return;
       var title = h.getAttribute("data-title");
       var pick = h.querySelector("input:checked");
       var own = (h.querySelector("textarea") || {}).value || "";
@@ -359,7 +380,7 @@
     if (status) status.textContent = btn.getAttribute("data-sending");
     // Done/open: blank brief fields become open questions for the walk-through.
     var data = collect(), open = [];
-    Object.keys(data).forEach(function (k) { if (k.indexOf("brief_") === 0 && k !== "brief_open_blank" && (Array.isArray(data[k]) ? !data[k].length : !String(data[k]).trim())) open.push(k); });
+    Object.keys(data).forEach(function (k) { if (inPath(k) && k.indexOf("brief_") === 0 && k !== "brief_open_blank" && (Array.isArray(data[k]) ? !data[k].length : !String(data[k]).trim())) open.push(k); });
     form.elements.brief_open_blank.value = open.join(", ");
     form.elements.submitted_at.value = new Date().toISOString();
     if (PREVIEW_STUB || !ENDPOINT) {
@@ -367,7 +388,7 @@
       setTimeout(function () { clearSaved(); try { sessionStorage.setItem(SENT, "1"); } catch (x) {} location.assign(thanksUrl); }, reduce ? 50 : 500);
       return;
     }
-    fetch(ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+    fetch(ENDPOINT, { method: "POST", body: payload(), headers: { Accept: "application/json" } })
       .then(function (r) { if (!r.ok) throw new Error(String(r.status)); clearSaved(); try { sessionStorage.setItem(SENT, "1"); } catch (x) {} location.assign(thanksUrl); })
       .catch(function () {
         sending = false; btn.disabled = false; btn.removeAttribute("aria-disabled");
@@ -389,8 +410,8 @@
     sending = false;
     var btn = form.querySelector('button[type="submit"]');
     if (btn) { btn.disabled = false; btn.removeAttribute("aria-disabled"); btn.textContent = btn.getAttribute("data-label"); }
-    state = { screen: "welcome", order: {}, reviewing: false, sc5: "unset" };
-    placeChoices();
+    state = { screen: "welcome", order: {}, reviewing: false, path: "" };
+    placeChoices(); relabel();
     var rs = document.getElementById("resume"); if (rs) rs.hidden = true;
     screens.forEach(function (sc) { sc.hidden = sc.id !== "welcome"; });
     progress.hidden = true;
@@ -410,14 +431,15 @@
   var saved = wipeIfSent() ? null : load();
   if (saved && saved.data) {
     state.order = saved.order || {};
-    state.sc5 = saved.sc5 || "unset";
     apply(saved.data);
+    state.path = (saved.data && saved.data.path) || saved.path || "";
     // reopen "my own words" boxes that have text
     form.querySelectorAll(".own textarea").forEach(function (ta) {
       if (ta.value.trim()) { var box = ta.closest(".own"); box.hidden = false; var tg = form.querySelector('[aria-controls="' + box.id + '"]'); if (tg) tg.setAttribute("aria-expanded", "true"); }
     });
   }
   placeChoices();
+  relabel();
   var hashId = location.hash.replace("#", "");
   if (saved && saved.screen && saved.screen !== "welcome") {
     state.resumeTo = saved.screen;

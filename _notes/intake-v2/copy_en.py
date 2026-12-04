@@ -338,3 +338,46 @@ C["withdraw_pre"] = "Changed your mind? To withdraw your intake or have it delet
 C["paths_link"] = "See the paths and what happens next"
 # ---- Esther, AI disclosure (April H2), 2026-12-04 5:10 PM, verbatim ----
 C["ai_note"] = "A quick word first: Eve is AI, a trained integration, not a person. She'll walk you through this, and a real person on our team reads every card."
+
+# ---- Evita hedge 2026-12-04 5:24 PM (via Eve) ----
+assert "will bring it up again" in C["card_fixed"][1]
+C["card_fixed"][1] = C["card_fixed"][1].replace("will bring it up again", "is built to bring it up again")
+
+# ---- Paths: Esther, 2026-12-04_Intake_v2_Paths_Wording_EN_v2.html (texano-brain 69c8318), verbatim. ----
+C.update({
+ "path_h": "What would you like help with?",
+ "path_p": "This picks which four scenes you'll see. You can go back and change it.",
+ "path_opts": [("work", "For my work"), ("life", "For my life"), ("both", "Both")],
+ "path_err": "Please pick one.",
+ "c_path": "Scenes from:",
+ "c_path_val": {"work": "Your work", "life": "Your life", "both": "Your work and your life"},
+})
+for _k in ("sc5o_h", "sc5o_p", "sc5o_yes", "sc5o_no"): C.pop(_k, None)  # retired: family trip is a regular scene
+SCENES += [
+ {"n":6,"title":"A hard message at home","setup":"The kitchen sink has leaked for three weeks. Your message to the person who owns the place, a landlord or a relative, is kind, but it never asks when it'll be fixed. You asked your companion if it's ready to send.",
+  "img":"2026-12-04_Intake_Scene06_HardMessage_Phone_v1_Kit","pos":"45% 55%",
+  "alt":"Hands in a navy sweater hold a softly glowing phone at a kitchen table at night, beside a gold-mended mug and a bowl of lemons.",
+  "opts":[("A","Kind, but there's no ask. Add one line with a day.","Not yet. It's kind, but it never asks for anything, so they may read it as news, not a request. Add one plain line near the top, like “Could someone look at it by Friday?” Then send it."),
+          ("B","Warm start, missing ask. Here's why, and a version.","The warmth will land, and with someone you'll see again, that matters. What's missing is the ask. A message that only describes a problem can sit unanswered, because nothing in it says what you need or by when. Here's a version that keeps your opening and adds one line: “Could you have someone look at it by Friday? Let me know what day works.” You know them, so it's your call."),
+          ("C","Keep the warmth first. Make the ask clear.","This is a hard one to send, and you've kept it kind. The gist: it never asks when the sink will be fixed, so it may read as a mention, not a request. There's no rush tonight. I'd keep your first lines and add one clear ask: “Could you let me know when someone can come look at it?” If they push back, I'll help you write the next one.")]},
+ {"n":7,"title":"A plan for the group","setup":"You're organizing a shared meal for 40 at your faith or community group on Saturday. Your plan covers food and setup, but nobody is down for cleanup, and the hall has to be empty by 3. You asked your companion to look it over.",
+  "img":"2026-12-04_Intake_Scene07_HouseholdPlan_Phone_v1_Kit","pos":"50% 60%",
+  "alt":"A hand with a gold pencil fills in a blank sign-up sheet beside a calendar marked with gold dots, wildflowers, bread and a gold-mended mug.",
+  "opts":[("A","One gap: cleanup. Ask two people today.","The food and setup are covered. One gap: nobody is down for cleanup, and the hall has to be empty by 3. Ask two people today, by name."),
+          ("B","Strong plan, one gap. Here's why, and three ways through.","You've covered the parts people notice: food, tables, who brings what. Cleanup is the gap. Cleanup can fall to whoever stays last. With the hall due back at 3, that matters. A few ways through: ask two people by name, add a cleanup line to the sign-up sheet, or end the meal a little early so everyone clears together. It's your call, and I'll help with whichever you pick."),
+          ("C","Good plan. Cleanup's open; settle it before Saturday.","This is a good plan, and people will feel cared for. The one thing open is cleanup, with the hall due back by 3. No need to fix it tonight, but I'd settle it before Saturday so it doesn't all land on you. Who would you feel easy asking?")]},
+]
+
+# ---- Scene 6/7 art: ONE config spot. Swap pairs by changing SCENE_ART_PAIR to "first". ----
+# "esther" = HardMessageHome + GroupPlan (drawn to Esther's text; Esther's pick, 5:30 PM). Alt = Esther's EN, overriding Kit's note.
+# "first"  = HardMessage + HouseholdPlan (Kit's first pair; stays in the art folder, files also in assets/intake/).
+SCENE_ART_PAIR = "esther"
+SCENE_ART = {
+ "esther": {6: ("2026-12-04_Intake_Scene06_HardMessageHome_Phone_v1_Kit", "45% 60%", "Hands holding a phone with an unsent message by a dripping kitchen faucet."),
+            7: ("2026-12-04_Intake_Scene07_GroupPlan_Phone_v1_Kit", "50% 55%", "Hands setting out covered dishes beside a sign-up sheet with one empty row, a clock near three.")},
+ "first":  {6: ("2026-12-04_Intake_Scene06_HardMessage_Phone_v1_Kit", "45% 55%", "Hands in a navy sweater hold a softly glowing phone at a kitchen table at night, beside a gold-mended mug and a bowl of lemons."),
+            7: ("2026-12-04_Intake_Scene07_HouseholdPlan_Phone_v1_Kit", "50% 60%", "A hand with a gold pencil fills in a blank sign-up sheet beside a calendar marked with gold dots, wildflowers, bread and a gold-mended mug.")},
+}
+for _s in SCENES:
+    if _s["n"] in SCENE_ART[SCENE_ART_PAIR]:
+        _s["img"], _s["pos"], _s["alt"] = SCENE_ART[SCENE_ART_PAIR][_s["n"]]
