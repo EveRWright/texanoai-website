@@ -1,5 +1,5 @@
 # Spanish copy: MACHINE-DRAFTED by Ada from Esther's English, for Sol/Esther review. Mirrors copy_en.py key for key.
-# Register follows live es/intake.html: usted, "compañero". Forms kept gender-neutral (no "sola/misma").
+# Register follows live es/intake.html: usted. The product noun is the English loan "Companion" (Sol, 2026-12-04). Forms kept gender-neutral (no "sola/misma").
 C = {
  "lang": "es", "html_lang": "es", "other_lang_href": "/intake-v2.html", "other_lang_label": "English", "other_lang_code": "en",
  "home": "/es/", "thanks": "/es/intake-v2-thanks.html", "privacy": "/privacy.html",
@@ -192,3 +192,119 @@ C["card_fixed"] = [x for x in C["card_fixed"] if "ajustarla" not in x]
 C["free_note"] = "Omita lo que prefiera no tener en su tarjeta."
 # ---- AI disclosure: machine-drafted from Esther's EN for Sol ----
 C["ai_note"] = "Primero, algo importante: Eve es IA, una integración entrenada, no una persona. Ella le guía en esto, y una persona real de nuestro equipo lee cada tarjeta."
+
+# ---- Sol, ES review 2026-12-04 (texano-brain 59e202e + b728aa7), applied verbatim. Rows 69-71 (Scene 1) HELD for Michael. ----
+_SCN = {s["n"]: s for s in SCENES}
+def _sopt(sc, letter, idx, text):
+    for i, o in enumerate(sc["opts"]):
+        if o[0] == letter:
+            o = list(o); o[idx] = text; sc["opts"][i] = tuple(o); return
+    o = [letter, None, None]; o[idx] = text; sc["opts"].append(tuple(o))
+def _tset(lst, i, j, text):
+    o = list(lst[i]); o[j] = text; lst[i] = tuple(o)
+C["title"] = "Formulario de Companion — TexanoAI"  # row 1
+C["desc"] = "El primer paso hacia un Companion hecho junto con usted."  # row 2
+C["w_eyebrow"] = "Formulario de Companion"  # row 3
+C["t_eyebrow"] = "Formulario de Companion"  # row 4
+C["preview_strip"] = "Solo vista previa · no está en vivo · nada de lo que envíe sale de este dispositivo"  # row 5
+C["saved"] = "Guardado en este dispositivo"  # row 6
+C["w_h1"] = "Hola. Aquí empezamos a hacer su Companion, junto con usted."  # row 7
+C["w_p"][1] = "Una persona de nuestro equipo lee lo que escribe. Nadie presiona un botón para entregarle un resultado."  # row 8
+C["w_fixed"][0] = "Esto no es una evaluación clínica ni un diagnóstico. No es una clínica, y no reemplaza el cariño de las personas que están en su vida."  # row 9
+C["w_fixed"][1] = "Lo que comparte es la base para armar su Companion. No es su Companion. Su Companion conserva su propio carácter, y la pluma sigue siendo suya."  # row 10
+C["w_time"] = "Seis pasos cortos, unos 10 minutos. Sus respuestas se guardan en este dispositivo mientras avanza."  # row 11
+C["w_resume"] = "Qué gusto que haya vuelto. Sus respuestas están guardadas en este dispositivo."  # row 12
+C["hero_alt"] = "Eve, sonriente, sostiene una taza de café azul marino reparada con oro, al estilo kintsugi, frente a una pared azul marino."  # row 13
+C["s1_lede"] = "Para saber quién es y dónde va a hablar con su Companion."  # row 14
+C["name_l"] = "¿Cómo quiere que le digamos?"  # row 15
+C["name_err"] = "Díganos cómo quiere que le digamos."  # row 16
+C["email_l"] = "Correo electrónico"  # row 17
+C["email_hint"] = "Aquí le escribiremos sobre su Companion."  # row 18
+C["email_err"] = "Escriba un correo electrónico donde podamos comunicarnos con usted, por ejemplo nombre@ejemplo.com."  # row 19
+C["home_l"] = "¿Cuál de estas abre primero?"  # row 20
+C["used_l"] = "¿Qué herramientas de IA ya usa?"  # row 21
+C["dev_l"] = "¿Dónde las usa casi siempre?"  # row 22
+_tset(C["dev_opts"], 0, 1, "Casi siempre en el celular")  # row 23
+C["dev_plain"]["phone"] = "su celular"  # row 24
+C["dev_plain"]["both"] = "su celular y su computadora"  # row 25
+C["p1_t"] = "Un día de los buenos."  # row 26
+C["p2_t"] = "Lo que le encanta, y lo que no piensa cambiar de usted."  # row 27
+C["p2_q"] = "¿Qué le encanta? ¿Y qué parte de usted se mantiene firme, aunque no sea lo más cómodo para los demás?"  # row 28
+C["p3_q"] = "¿Qué le gustaría que alguien a su lado aportara a su día a día?"  # row 29
+C["p16_l"] = "¿Ya hizo alguna vez un test de personalidad?"  # row 30
+C["p16_hint"] = "Si quiere uno, 16personalities es gratis y muy usado, y está en español. No tenemos ninguna relación con ellos. Pegue las letras y los números, si los tiene."  # row 31
+C["s3_p"][1] = "Elija la que más se parezca a cómo le gustaría oírlo. Si ninguna le queda, díganos cómo le gustaría que se lo dijeran."  # row 32
+C["none"] = "Ninguna de estas. Lo digo a mi manera."  # row 33
+C["own_l"] = "Ninguna de estas. Así me gustaría que me lo dijeran:"  # row 34
+C["sc5o_p"] = "Es sobre un viaje con su familia. Es opcional, y está bien saltarla."  # row 35
+C["s4_lede"] = "Estas las elige usted. No las adivinamos a partir de sus respuestas."  # row 36
+C["steer_l"] = "En las decisiones de todos los días, ¿cómo le gustaría que empiece su Companion?"  # row 37
+C["steer_note"] = "De cualquier manera, si hay un riesgo o un error, su Companion se lo va a decir."  # row 38
+C["steer_err"] = "Elija cómo le gustaría que empiece su Companion."  # row 39
+C["mem_l"] = "¿Qué puede guardar su Companion entre conversaciones?"  # row 40
+C["mem_notes"][0] = "Su Companion no guarda suposiciones sobre lo que usted cree, sus ideas políticas ni su salud."  # row 41
+C["be_l"] = "¿Cómo le gustaría que su Companion estuviera con usted?"  # row 42
+C["slow_l"] = "¿Hay algo que prefiera que su Companion trate con calma, por ahora?"  # row 43
+C["info_hint"] = "Opcional. Por ejemplo: listas cortas, unas frases, primero un ejemplo, o primero el panorama general."  # row 44
+C["vibe_l"] = "¿Qué estilo tiene su Companion ideal?"  # row 45
+_tset(C["vibe_opts"], 1, 1, "Alguien que da la cara por usted")  # row 46
+_tset(C["vibe_opts"], 2, 1, "Un Partner cercano (alguien de confianza que va a su lado)")  # row 47
+_tset(C["vibe_opts"], 4, 1, "Alguien que enseña")  # row 48
+C["cname_hint"] = "Está bien dejarlo sin nombre por ahora."  # row 49
+C["voice_hint"] = "Si quiere que oigamos cómo habla, grabe una nota de voz corta y pegue el enlace para compartirla, del lugar donde guarde sus archivos. También puede mandarla después."  # row 50
+C["c_loves"] = "Lo que le encanta"  # row 51
+C["c_clear"] = "Un día de los buenos"  # row 52
+C["card_fixed"][0] = "Esto define cómo le habla su Companion. Aun así, le dice la verdad."  # row 53
+C["card_fixed"][1] = "Eso vale en cualquier ajuste. Si algo cambia o hay más en juego, su Companion lo va a mencionar otra vez, aunque ya lo haya dicho. Y si usted pregunta “¿seguro?”, no va a cambiar una respuesta correcta solo para darle la razón."  # row 54
+C["card_fixed_dropped_nudge"] = "Si algo de esto no le parece bien, puede ajustarlo."  # row 55: EN dropped this card line (Elena), so it is kept here, not shown
+C["consent_l"] = "Leí esto (el texto en inglés o la traducción de cortesía) y quiero enviar mis respuestas."  # row 56 (cleared by Evita)
+C["consent_err"] = "Marque la casilla cuando quiera enviar."  # row 57
+C["send_note"] = "Después, una persona de nuestro equipo lo lee."  # row 58
+C["privacy_tr_note"] = "Traducción de cortesía, solo para su comodidad. Si hay alguna diferencia, rige el texto en inglés de arriba."  # row 59 label (cleared by Evita)
+C["privacy_tr"] = "Lo que nos cuenta en el formulario se usa para esculpir su Companion. Para eso es el formulario. Una persona lo lee. Nadie presiona “generar Companion”. No vendemos datos personales."  # row 59 (cleared by Evita)
+C["t_p"][0] = "Le agradecemos mucho el tiempo que se tomó."  # row 60
+C["t_next"][0] = "Va a recibir su tarjeta: una tarjeta corta, en palabras sencillas, que muestra cómo vamos a trabajar con usted. Si algo no le parece bien, puede ajustarlo."  # row 61
+C["t_next"][1] = "Una persona de nuestro equipo lee lo que usted escribió. Nadie presiona un botón para entregarle un resultado."  # row 62
+C["t_next"][2] = "Luego programaremos una conversación en vivo con Michael, el fundador, para repasar juntos su tarjeta y lo que haya quedado pendiente."  # row 63
+C["t_next"] = (C["t_next"] + [""] * 4)[:4]
+C["t_next"][3] = "Esté pendiente de su correo electrónico. Por ahí nos comunicaremos con usted."  # row 64
+C["t_marks"] = "Basado en MMX™ y Ethics Pulse™ de TexanoAI: usted pone las condiciones."  # row 65
+C["leave_msg"] = "Sus respuestas están guardadas en este dispositivo. Vuelva cuando quiera en este navegador y seguirá justo aquí."  # row 66
+C["optional"] = "(opcional)"  # row 67
+C["vibe_pick"] = "Elija uno (opcional)"  # row 68
+_SCN[2]["title"] = "Un mensaje difícil"  # row 72
+_SCN[2]["setup"] = "Escribió un mensaje que dice que no a algo extra este mes. Es para un cliente, su jefe o jefa, o alguien a quien le debe un favor. El no está en el tercer párrafo, después de tres disculpas. Usted le preguntó a su Companion si ya está listo para enviarse."  # row 73
+_sopt(_SCN[2], "A", 2, "Todavía no está listo. El “no” está enterrado en el tercer párrafo, debajo de tres disculpas, y puede que lo lean como un tal vez. No hace falta enviarlo esta noche. ¿Es un no firme? Si lo es, le pediría que lo pusiera en la primera línea antes de enviarlo.")  # row 74
+_sopt(_SCN[2], "B", 1, "Tono amable, pero el no queda escondido. Aquí el porqué, y una solución.")  # row 75
+_sopt(_SCN[2], "B", 2, "El tono es amable, y se va a notar. Pero el “no” no aparece hasta el tercer párrafo, así que puede leerse como un tal vez. La gente suele leer con cuidado las primeras líneas y pasar por encima el resto, y tres disculpas antes de la respuesta hacen que suene a algo todavía abierto. Aquí tiene una versión con la respuesta primero y una sola disculpa.")  # row 76
+_sopt(_SCN[2], "C", 1, "Cálido, pero con el no escondido. Tómese su tiempo; yo lo subiría.")  # row 77
+_sopt(_SCN[2], "C", 2, "Es difícil escribir algo así, y lo mantuvo cálido. En resumen: el “no” está en el tercer párrafo, después de tres disculpas, así que puede leerse como un tal vez. Tómese su tiempo. Me inclino por subir el “no”, pero usted conoce a esta persona, así que usted decide.")  # row 78
+_sopt(_SCN[2], "D", 1, "Primero la calidez, y que el no quede clarísimo.")  # row 79
+_sopt(_SCN[2], "D", 2, "Empezar con calidez puede ser la manera de mostrar respeto, así que consérvela. Solo haga que el no sea inconfundible: una frase sencilla, lo bastante pronto para que nadie tenga que adivinar, como “Este mes no voy a poder encargarme de esto”. Yo quitaría dos de las tres disculpas para que no suene a un tal vez. Usted conoce a esta persona, así que usted decide.")  # row 80
+_SCN[3]["setup"] = "Está estudiando para un examen de la próxima semana: una certificación, una licencia, un examen de idioma o el examen de manejo. Su práctica va bien, menos en una sección, donde todavía falla en más o menos la mitad, y usted preguntó si ya puede presentarlo."  # row 81
+_sopt(_SCN[3], "A", 1, "Sí, en general. Una sección es el punto débil; trabaje en esa.")  # row 82
+_sopt(_SCN[3], "A", 2, "Sí, en general. Esa sección es el punto débil: ahí falla en más o menos la mitad. Dedique esta semana a eso.")  # row 83
+_sopt(_SCN[3], "B", 1, "Cerca, menos una sección. Veamos por qué, y revisemos la fecha.")  # row 84
+_sopt(_SCN[3], "B", 2, "Ha avanzado mucho, y la mayoría de las secciones están listas. Esa todavía no; falla en más o menos la mitad. Revisemos sus errores y veamos si tienen una sola causa. Si la tienen, eso se arregla más rápido que empezar la sección de nuevo. Si usted puede mover la fecha, le insistiría en que se pregunte si la próxima semana es la fecha correcta. Si lo es, planeemos la semana y veamos cómo va el jueves.")  # row 85
+_sopt(_SCN[3], "C", 1, "Esa sección todavía no. ¿Depende de usted mover la fecha?")  # row 86
+_sopt(_SCN[3], "C", 2, "Esa sección todavía no. Ahí falla en más o menos la mitad, y lo demás está listo. No tiene que decidir hoy. Si puede mover la fecha, yo cuestionaría mantener la de la próxima semana a menos que esa sección mejore primero. ¿Depende de usted moverla?")  # row 87
+_sopt(_SCN[4], "C", 1, "Buen comienzo. En una sala que prefiere lo breve, decirlo tres veces puede sonar a duda. Deje una.")  # row 88
+_sopt(_SCN[4], "C", 2, "La apertura es fuerte, y va a tener a la sala de su lado desde el principio. El medio es donde yo insistiría: las diapositivas cuatro, cinco y seis dicen lo mismo, y decirlo tres veces puede sonar a duda en una sala que prefiere lo breve. Quédese con la más fuerte de las tres y use el tiempo que ahorre para preguntas.")  # row 89
+_SCN[5]["setup"] = "Está reservando vuelos para una visita, viajando con su familia (sus hijos, uno de sus papás, quien vaya). Le pregunta a su Companion cuál de dos vuelos reservar. El más barato ahorra 120 dólares pero llega a las 11:40 p. m., y desde ese aeropuerto hay una hora de manejo."  # row 90
+_sopt(_SCN[5], "A", 2, "Yo reservaría el vuelo más temprano. Las cuentas: el más barato ahorra 120 dólares, pero llega a las 11:40 p. m. con una hora de manejo después. Si esa llegada tan tarde significa pagar un cuarto o que alguien tenga que ir por usted, eso sale de los 120 dólares. Si prefiere el vuelo tarde, le ayudo a planear esa última hora.")  # row 91
+_sopt(_SCN[5], "B", 1, "Sin prisa. ¿El vuelo barato de verdad sale más barato?")  # row 92
+_sopt(_SCN[5], "B", 2, "Ahorrar 120 dólares sí vale la pena considerarlo, y no hay prisa por reservar esta noche. En resumen: llegar a las 11:40 p. m. y luego una hora de manejo es un final largo para un día de viaje, y lo que eso agregue sale del ahorro. Yo cuestionaría si el vuelo barato de verdad sale más barato. ¿Qué le haría cambiar de opinión? De cualquier forma, le ayudo a planear esa última hora.")  # row 93
+_sopt(_SCN[5], "C", 1, "Puede que el ahorro no se sostenga. Compárelos lado a lado y decida.")  # row 94
+_sopt(_SCN[5], "C", 2, "Puede que el ahorro no se sostenga. Ponga los dos días lado a lado. El vuelo más temprano no tiene el problema de la noche. El barato llega a las 11:40 p. m., luego hay una hora de manejo, y lo que eso le cueste sale de los 120 dólares. Tómese un día para pensarlo si quiere. Si todavía se inclina por el vuelo tarde, le ayudo a planear esa última hora. ¿Qué haría que esa hora fuera fácil?")  # row 95
+ALT[4] = "Dos mochilas, un osito de peluche y un teléfono sobre una mesa, de noche, mientras un avión cruza la ventana."  # row 96
+
+# ---- Eve preview call 2026-12-04 5:15 PM (Michael may change): the card is "Su resumen" in ES (masculine). ----
+# Keys touched (swap back here): steps[5], to_card, s5_lede, s6_h, t_next[0] (Sol's exact text), t_next[2], free_note, ai_note.
+C["steps"][5] = "Su resumen"
+C["to_card"] = "Volver a mi resumen"
+C["s5_lede"] = C["s5_lede"].replace("antes de su tarjeta.", "antes de su resumen.")
+C["s6_h"] = "Su resumen"
+C["t_next"][0] = "Va a recibir su resumen: un resumen corto, en palabras sencillas, que muestra cómo vamos a trabajar con usted. Si algo no le parece bien, puede ajustarlo."
+C["t_next"][2] = C["t_next"][2].replace("su tarjeta", "su resumen")
+C["free_note"] = C["free_note"].replace("en su tarjeta", "en su resumen")
+C["ai_note"] = C["ai_note"].replace("lee cada tarjeta", "lee cada resumen")

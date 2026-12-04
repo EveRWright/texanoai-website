@@ -47,7 +47,7 @@ How the letters map to anything else lives only in Esther's internal file. It is
 10. The preview strip text.
 
 ## Spanish (all machine-drafted by Ada, for Sol/Esther review)
-- Register follows live es/intake.html: usted, "compañero". Feminine-only forms from the live page ("sola", "misma", "juntas") are avoided. "Leí esto y quiero enviar..." replaces "estoy listo/a".
+- Register follows live es/intake.html: usted. The product noun is the English loan "Companion" (Sol, 2026-12-04), never "compañero"; "Partner" stays an English loan too. Feminine-only forms from the live page ("sola", "misma", "juntas") are avoided. "Leí esto y quiero enviar..." replaces "estoy listo/a".
 - There is no es/privacy.html, so the consent quote stays in English (`lang="en"`), exactly as on privacy.html, with a flagged Spanish rendering below it.
 - Choices to check: "Ninguna. Lo digo a mi manera."; the vibe options ("Una amistad constante", "Una voz que le defiende con fuerza", "Quien enseña"); "Hecho / Suposición / Proyección"; "“¿seguro?”" for "are you sure?"; and "Hecho sobre MMX™ y Ethics Pulse™ de TexanoAI: usted pone las condiciones."
 - Scene replies were translated in full. Each one keeps the same point and the same order of moves as the English.
@@ -75,3 +75,14 @@ How the letters map to anything else lives only in Esther's internal file. It is
 - `paths_link` "See the builds and what comes next" → /companion.html#house
 - The scene counter in the progress line reuses the existing "Scene {n} of 4" / "Optional scene".
 - Elena: `free_note` "Skip anything you'd rather not have on your card." (her wording); `mem_opts[0]` drops "This is the starting choice." (it would be untrue now).
+
+## Round 4: Sol's Spanish (texano-brain 59e202e + b728aa7)
+- Rows 1–68 and 72–96 are applied verbatim as an override block at the end of `copy_es.py`. Rows 69–71 (Scene 1) are HELD for Michael's Scene 1 decision.
+- Spanish Scene 2 now has option D (four options, like English). The Spanish thanks page has four `t_next` lines.
+- New key `privacy_tr_note` (the courtesy-translation label) is a paragraph above `privacy_tr`. Rows 56 (`consent_l`) and 59 (`privacy_tr_note` + `privacy_tr`) are in the preview but NOT CLEARED pending Evita.
+- Row 55 (`card_fixed[2]`, the nudge line) is kept as `card_fixed_dropped_nudge`, not shown, because English dropped that card line (Elena).
+- Evita CLEARED rows 56 (`consent_l`) and 59 (`privacy_tr_note` + `privacy_tr`) as written.
+- **Eve's preview calls (Michael may change):**
+  - Usted throughout. The scan found no tú forms, so nothing changed.
+  - The card is "Su resumen" in Spanish. Keys touched, all in the last block of `copy_es.py`, so it can be swapped back in one place: `steps[5]` "Su resumen", `to_card` "Volver a mi resumen", `s5_lede` "…antes de su resumen.", `s6_h` "Su resumen", `t_next[0]` (Sol's exact text), `t_next[2]` "…su resumen…", `free_note` "…en su resumen.", `ai_note` "…lee cada resumen."
+  - Left alone on purpose: "tarjeta rechazada" (a payment card in Scene 1) and "tarjetas de diapositivas" (slide cards in the Scene 4 alt text).

@@ -8,7 +8,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import copy_en, copy_es
 
-V = "20261204c"  # one cache-bust key for the intake CSS/JS/art
+V = "20261204d"  # one cache-bust key for the intake CSS/JS/art
 ART = "/assets/intake/"
 # ---- Hero slot: the only place hero files are named. Swap = drop files, change these + the two CSS vars. ----
 HERO = {"phone": "2026-12-04_Intake_Hero_Phone_v3_Kit", "phone_wh": (1080, 1350),
@@ -297,7 +297,7 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
             + card_block(c, c["c_assume"], "s1", f'<p class="kind-note">{e(c["tag_assume_note"])}</p><p data-card="assume" data-tpl="{e(c["assume_tpl"])}"></p>', tag="assume")
             + card_block(c, c["c_project"], None, f'<p class="kind-note">{e(c["tag_project_note"])}</p>' + "".join(f"<p>{e(x)}</p>" for x in c["card_fixed"]), tag="project")
             + '</div>')
-    tr = f'<p class="note">{e(c["privacy_tr"])}</p>' if "privacy_tr" in c else ""
+    tr = (f'<p class="note privacy-tr-note"><strong>{e(c["privacy_tr_note"])}</strong></p>' if "privacy_tr_note" in c else "") + (f'<p class="note">{e(c["privacy_tr"])}</p>' if "privacy_tr" in c else "")
     qlang = ' lang="en"' if c["lang"] != "en" else ""
     b = (f'{summary()}<p class="eyebrow">{e(S[5])}</p><h2>{e(c["s6_h"])}</h2><p class="lede">{e(c["s6_lede"])}</p>{card}'
          + "".join(f'<p class="fixed-line">{e(x)}</p>' for x in c["w_fixed"])
