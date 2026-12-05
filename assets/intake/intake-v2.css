@@ -196,3 +196,7 @@ blockquote.privacy cite{display:block;margin-top:6px;font:600 14px var(--ui);fon
 .mmx{margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--line, rgba(243,234,216,.18))}
 .mmx .eyebrow{margin-bottom:.35rem}
 .card [data-card=mmx]{margin-top:.6rem}
+
+/* Sticky progress bar: keep focused or tapped form controls clear of it. */
+:root{--intake-sticky:112px} /* bar ~101px plus a little; used as scroll-margin on controls */
+.intake :is(.chip, .field, fieldset, input, textarea, select, legend, label, .btn, .own, .err-summary){scroll-margin-top:var(--intake-sticky)}
