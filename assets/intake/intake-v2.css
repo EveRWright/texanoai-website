@@ -191,3 +191,8 @@ blockquote.privacy cite{display:block;margin-top:6px;font:600 14px var(--ui);fon
 .req-key .req{margin:0 2px 0 0}
 .withdraw a{display:inline-flex;align-items:center;min-height:44px}
 .ai-note{background:var(--raised);border:1px solid var(--gold);border-radius:var(--r);padding:14px 16px;margin:0 0 18px;font:600 17px/1.5 var(--ui);color:var(--fg)}
+
+/* In-house MMX / Ethics Pulse block (s2). */
+.mmx{margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--line, rgba(243,234,216,.18))}
+.mmx .eyebrow{margin-bottom:.35rem}
+.card [data-card=mmx]{margin-top:.6rem}

@@ -339,6 +339,20 @@
     put("clear_day", val("brief_memory_clear_day"), true);
     put("loves", val("brief_memory_loves"), true);
     put("beside", val("brief_memory_beside"), true);
+    var mmx = [];
+    function addMmx(name, key, quote) {
+      var text = quote ? val(name) : labelFor(name);
+      if (text) mmx.push({ lead: form.getAttribute("data-msg-" + key) + ":", text: quote ? "“" + text + "”" : text });
+    }
+    addMmx("brief_mmx_motivation", "mmx-mot");
+    addMmx("brief_mmx_identity", "mmx-id");
+    addMmx("brief_mmx_context", "mmx-ctx");
+    addMmx("brief_mmx_time", "mmx-time");
+    addMmx("brief_mmx_note", "mmx-note", true);
+    addMmx("brief_pulse_guess", "pulse");
+    putList("mmx", mmx);
+    var mmxUl = form.querySelector('[data-card="mmx"]');
+    if (mmxUl) mmxUl.hidden = !mmx.length;
     var scenes = [];
     var vals = {}; try { vals = JSON.parse(form.getAttribute("data-msg-path-vals") || "{}"); } catch (x) {}
     put("path", vals[state.path] || "");
@@ -383,6 +397,8 @@
     Object.keys(data).forEach(function (k) { if (inPath(k) && k.indexOf("brief_") === 0 && k !== "brief_open_blank" && (Array.isArray(data[k]) ? !data[k].length : !String(data[k]).trim())) open.push(k); });
     form.elements.brief_open_blank.value = open.join(", ");
     form.elements.submitted_at.value = new Date().toISOString();
+    // retired: keep the field in the payload, always empty (no off-site personality test)
+    if (form.elements.brief_memory_personality_16p) form.elements.brief_memory_personality_16p.value = "";
     if (PREVIEW_STUB || !ENDPOINT) {
       try { sessionStorage.setItem("txai_intake_v2_preview_sends", String(1 + parseInt(sessionStorage.getItem("txai_intake_v2_preview_sends") || "0", 10))); } catch (x) {}
       setTimeout(function () { clearSaved(); try { sessionStorage.setItem(SENT, "1"); } catch (x) {} location.assign(thanksUrl); }, reduce ? 50 : 500);

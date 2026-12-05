@@ -8,7 +8,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import copy_en, copy_es
 
-V = "20261204e"  # one cache-bust key for the intake CSS/JS/art
+V = "20261205a"  # one cache-bust key for the intake CSS/JS/art
 ART = "/assets/intake/"
 # Scene sets per path: Esther's PATH_SCENES (69c8318), the one config list. Values are SCENES "n" ids.
 PATH_SCENES = {"work": [1, 2, 4, 3], "life": [6, 3, 7, 5], "both": [1, 6, 4, 5]}
@@ -190,6 +190,8 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
     S = c["steps"]
     msgs = {"summary": c["summary"], "empty": c["empty"], "also": c["also"], "own": c["own_note"], "name": c["card_name"],
             "vibe": c["card_vibe"], "look": c["card_look"], "voice": c["card_voice"], "voice-yes": c["card_voice_yes"], "sendfail": c["sendfail"],
+            "mmx-mot": c["c_mmx_mot"], "mmx-id": c["c_mmx_id"], "mmx-ctx": c["c_mmx_ctx"],
+            "mmx-time": c["c_mmx_time"], "mmx-note": c["c_mmx_note"], "pulse": c["c_pulse"],
             "scof": c["sc_of"], "next-scene": c["next_scene"], "continue": c["continue"],
             "paths": json.dumps(PATHS), "path-labels": json.dumps(dict(c["path_opts"]), ensure_ascii=False), "path-vals": json.dumps(c["c_path_val"], ensure_ascii=False)}
     data_msgs = " ".join(f'data-msg-{k}="{e(v)}"' for k, v in msgs.items())
@@ -250,7 +252,15 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
     b = (f'<p class="eyebrow">{e(S[1])}</p><h2>{e(c["s2_h"])}</h2><p class="lede">{e(c["s2_lede"])}</p><p class="note free-note">{e(c["free_note"])}</p>'
          + prompt("brief_memory_clear_day", c["p1_t"], c["p1_q"]) + prompt("brief_memory_loves", c["p2_t"], c["p2_q"]) + prompt("brief_memory_beside", c["p3_t"], c["p3_q"])
          + field_text(c, "brief_memory_topics", c["topics_l"], attrs='autocapitalize="sentences"')
-         + field_text(c, "brief_memory_personality_16p", c["p16_l"], hint=c["p16_hint"], kind="text", attrs='autocomplete="off" autocapitalize="characters" spellcheck="false"')
+         + '<input type="hidden" name="brief_memory_personality_16p" value="" />'
+         + f'<div class="mmx"><p class="eyebrow">{e(c["mmx_h"])}</p><p class="lede">{e(c["mmx_p"])}</p>'
+         + group(c, "brief_mmx_motivation", c["mmx_mot_l"], chips("brief_mmx_motivation", c["mmx_mot_opts"], cls="cols-1"))
+         + group(c, "brief_mmx_identity", c["mmx_id_l"], chips("brief_mmx_identity", c["mmx_id_opts"], cls="cols-1"))
+         + group(c, "brief_mmx_context", c["mmx_ctx_l"], chips("brief_mmx_context", c["mmx_ctx_opts"], cls="cols-1"))
+         + group(c, "brief_mmx_time", c["mmx_time_l"], chips("brief_mmx_time", c["mmx_time_opts"], cls="cols-1"))
+         + field_text(c, "brief_mmx_note", c["mmx_note_l"], attrs='autocapitalize="sentences"')
+         + group(c, "brief_pulse_guess", c["pulse_l"], chips("brief_pulse_guess", c["pulse_opts"], cls="cols-1"))
+         + '</div>'
          + nav(c))
     h += screen("s2", 2, S[1], b)
     # step 3 intro + scenes
@@ -286,7 +296,8 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
     # step 6 card
     words = (f'<p><strong>{e(c["c_clear"])}:</strong> <span data-card="clear_day"></span></p>'
              f'<p><strong>{e(c["c_loves"])}:</strong> <span data-card="loves"></span></p>'
-             f'<p><strong>{e(c["c_beside"])}:</strong> <span data-card="beside"></span></p>')
+             f'<p><strong>{e(c["c_beside"])}:</strong> <span data-card="beside"></span></p>'
+             f'<ul data-card="mmx"></ul>')
     choices = (f'<p><strong>{e(c["c_steer"])}</strong> <span data-card="steering"></span></p>'
                f'<p><strong>{e(c["c_mem"])}</strong></p><ul data-card="memory"></ul>'
                f'<p><strong>{e(c["c_be"])}</strong> <span data-card="be_with"></span></p>'

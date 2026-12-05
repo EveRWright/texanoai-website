@@ -384,3 +384,48 @@ SCENE_ART = {
 for _s in SCENES:
     if _s["n"] in SCENE_ART[SCENE_ART_PAIR]:
         _s["img"], _s["pos"], _s["alt"] = SCENE_ART[SCENE_ART_PAIR][_s["n"]]
+
+# ---- In-house MMX / Ethics Pulse step (Michael via Eve, 2026-12-05). Replaces the 16personalities pointer.
+# Draft EN (Esther owns final words). Optional; nothing is scored. No letters or types.
+C.update({
+ "mmx_h": "A few things about you",
+ "mmx_p": "Optional, and nothing here is scored. Built on TexanoAI's MMX™ and Ethics Pulse™.",
+ "mmx_mot_l": "On a hard day, what gets you moving?",
+ "mmx_mot_opts": [
+   ("someone", "Someone I'm doing it for"),
+   ("promise", "A promise I made"),
+   ("clear_it", "Getting it off my plate"),
+   ("the_work", "The work itself"),
+   ("other", "Something else"),
+ ],
+ "mmx_id_l": "What about you stays true, even when it costs you?",
+ "mmx_id_opts": [
+   ("how_i_treat", "How I treat people"),
+   ("the_work", "The work I stand behind"),
+   ("what_i_believe", "What I believe"),
+   ("people", "My family or community"),
+   ("other", "Something else"),
+ ],
+ "mmx_ctx_l": "Where do you most want a hand?",
+ "mmx_ctx_opts": [("work", "Work"), ("home", "Home"), ("both", "Both")],
+ "mmx_time_l": "When do you most need it?",
+ "mmx_time_opts": [
+   ("mornings", "Mornings"),
+   ("deadlines", "Deadlines"),
+   ("late", "Late at night"),
+   ("other", "Other"),
+ ],
+ "mmx_note_l": "Anything you'd add, in your own words",
+ "pulse_l": "If your companion is guessing about you, how should it mark that?",
+ "pulse_opts": [
+   ("say", "Say when it's guessing"),
+   ("ask", "Ask first"),
+   ("both", "Both"),
+ ],
+ "c_mmx_mot": "What gets you moving",
+ "c_mmx_id": "What stays true",
+ "c_mmx_ctx": "Where you want a hand",
+ "c_mmx_time": "When you need it",
+ "c_mmx_note": "A little more",
+ "c_pulse": "When it's guessing",
+})

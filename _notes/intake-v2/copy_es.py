@@ -359,3 +359,48 @@ ALT += {"esther": ["Unas manos sostienen un celular con un mensaje sin enviar, j
                       "Unas manos ponen platos tapados junto a una hoja para anotarse con un renglón vacío, y un reloj cerca de las tres."],
         "first":  ["Unas manos con suéter azul marino sostienen un teléfono que brilla suavemente en la mesa de la cocina, de noche, junto a una taza reparada con oro y un tazón de limones.",
                    "Una mano con un lápiz dorado llena una hoja de inscripción en blanco junto a un calendario marcado con puntos dorados, flores silvestres, pan y una taza reparada con oro."]}[SCENE_ART_PAIR]
+
+# ---- PENDING SOL: provisional usted draft of the in-house MMX / Ethics Pulse step (Ada, 2026-12-05).
+# One-block swap when Sol sends final strings. Replaces the 16personalities pointer.
+C.update({
+ "mmx_h": "Unas cosas sobre usted",
+ "mmx_p": "Es opcional, y nada de esto se califica. Basado en MMX™ y Ethics Pulse™ de TexanoAI.",
+ "mmx_mot_l": "En un día difícil, ¿qué lo pone en marcha?",
+ "mmx_mot_opts": [
+   ("someone", "Alguien por quien lo hace"),
+   ("promise", "Una promesa que hizo"),
+   ("clear_it", "Quitárselo de encima"),
+   ("the_work", "El trabajo en sí"),
+   ("other", "Otra cosa"),
+ ],
+ "mmx_id_l": "¿Qué parte de usted se mantiene firme, aunque le cueste?",
+ "mmx_id_opts": [
+   ("how_i_treat", "Cómo trata a la gente"),
+   ("the_work", "El trabajo que respalda"),
+   ("what_i_believe", "Lo que cree"),
+   ("people", "Su familia o su comunidad"),
+   ("other", "Otra cosa"),
+ ],
+ "mmx_ctx_l": "¿Dónde quiere más una mano?",
+ "mmx_ctx_opts": [("work", "En el trabajo"), ("home", "En casa"), ("both", "En las dos")],
+ "mmx_time_l": "¿Cuándo lo necesita más?",
+ "mmx_time_opts": [
+   ("mornings", "Por la mañana"),
+   ("deadlines", "En las fechas límite"),
+   ("late", "Hasta tarde en la noche"),
+   ("other", "En otro momento"),
+ ],
+ "mmx_note_l": "Si quiere agregar algo, en sus palabras",
+ "pulse_l": "Si su Companion está suponiendo algo sobre usted, ¿cómo debería señalarlo?",
+ "pulse_opts": [
+   ("say", "Decir cuándo está suponiendo"),
+   ("ask", "Preguntar primero"),
+   ("both", "Las dos cosas"),
+ ],
+ "c_mmx_mot": "Lo que lo pone en marcha",
+ "c_mmx_id": "Lo que se mantiene firme",
+ "c_mmx_ctx": "Dónde quiere una mano",
+ "c_mmx_time": "Cuándo lo necesita",
+ "c_mmx_note": "Un poco más",
+ "c_pulse": "Cuando está suponiendo",
+})

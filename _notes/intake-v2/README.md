@@ -98,3 +98,5 @@ How the letters map to anything else lives only in Esther's internal file. It is
 - **ES status:** Sol has done the path keys, SCENES 6-7, `c_path` and `c_path_val`. The ES alt text for scenes 6-7 is Sol's final wording (24360b7), verbatim.
 - **Sol's addendum c4c7493:** applied verbatim. Evita cleared all six EVITA strings. Evita's hedge is applied to `card_fixed[1]` in EN and ES.
 - **Scene 1 ES rows 69-71:** applied. Option B is unchanged in both languages.
+
+- **2026-12-05:** The 16personalities pointer on s2 is retired. In its place is an optional in-house MMX™ / Ethics Pulse™ step (no score, no types). The field `brief_memory_personality_16p` stays in the payload and is always sent empty. ES strings for the new step are a provisional usted draft marked PENDING SOL in `copy_es.py`. The s5 voice-note field is unchanged; a blank value already advances.
