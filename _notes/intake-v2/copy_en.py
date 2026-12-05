@@ -416,6 +416,7 @@ C.update({
    ("other", "Other"),
  ],
  "mmx_note_l": "Anything you'd add, in your own words",
+ "mmx_note_hint": "This will show on your card, word for word.",
  "pulse_l": "If your companion is guessing about you, how should it mark that?",
  "pulse_opts": [
    ("say", "Say when it's guessing"),

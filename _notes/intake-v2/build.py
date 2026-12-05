@@ -8,7 +8,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import copy_en, copy_es
 
-V = "20261205c"  # one cache-bust key for the intake CSS/JS/art
+V = "20261205d"  # one cache-bust key for the intake CSS/JS/art
 ART = "/assets/intake/"
 # Scene sets per path: Esther's PATH_SCENES (69c8318), the one config list. Values are SCENES "n" ids.
 PATH_SCENES = {"work": [1, 2, 4, 3], "life": [6, 3, 7, 5], "both": [1, 6, 4, 5]}
@@ -258,7 +258,7 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
          + group(c, "brief_mmx_identity", c["mmx_id_l"], chips("brief_mmx_identity", c["mmx_id_opts"], cls="cols-1"))
          + group(c, "brief_mmx_context", c["mmx_ctx_l"], chips("brief_mmx_context", c["mmx_ctx_opts"], cls="cols-1"))
          + group(c, "brief_mmx_time", c["mmx_time_l"], chips("brief_mmx_time", c["mmx_time_opts"], cls="cols-1"))
-         + field_text(c, "brief_mmx_note", c["mmx_note_l"], attrs='autocapitalize="sentences"')
+         + field_text(c, "brief_mmx_note", c["mmx_note_l"], hint=c["mmx_note_hint"], attrs='autocapitalize="sentences" maxlength="500"')
          + group(c, "brief_pulse_guess", c["pulse_l"], chips("brief_pulse_guess", c["pulse_opts"], cls="cols-1"))
          + '</div>'
          + nav(c))

@@ -404,3 +404,7 @@ C.update({
  "c_pulse": "Cuando está suponiendo",
  "c_mmx_floor": "Estas respuestas las eligió usted. No son una evaluación nuestra.",
 })
+
+# Evita, 2026-12-05: hedge "también" in card_fixed[1], verbatim.
+C["card_fixed"][1] = "Eso vale en cualquier ajuste. Si algo cambia o hay más en juego, su Companion está hecho para volver a mencionarlo, aunque ya lo haya dicho. Y si usted pregunta “¿seguro?”, está hecho también para no cambiar una respuesta correcta solo para darle la razón."
+C["mmx_note_hint"] = "Esto aparecerá en su resumen, tal cual lo escriba."
