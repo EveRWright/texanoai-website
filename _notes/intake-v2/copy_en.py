@@ -428,4 +428,5 @@ C.update({
  "c_mmx_time": "When you need it",
  "c_mmx_note": "A little more",
  "c_pulse": "When it's guessing",
+ "c_mmx_floor": "These are your own picks, not a reading of you.",
 })

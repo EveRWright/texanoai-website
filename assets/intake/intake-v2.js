@@ -174,8 +174,10 @@
   function payload() {
     var fd = new FormData(form), out = new FormData();
     fd.forEach(function (v, k) { if (inPath(k)) out.append(k, v); });
-    // skipped Ethics Pulse guess: send "both" (every guess is marked either way). Do not tick the control or show it on the card.
-    if (!String(out.get("brief_pulse_guess") || "").trim()) out.set("brief_pulse_guess", "both");
+    // optional MMX / Ethics Pulse: a skip is sent empty, never a default (unchecked radios are otherwise omitted)
+    ["brief_mmx_motivation","brief_mmx_identity","brief_mmx_context","brief_mmx_time","brief_mmx_note","brief_pulse_guess"].forEach(function (k) {
+      if (!String(out.get(k) || "").trim()) out.set(k, "");
+    });
     return out;
   }
   if (PREVIEW_STUB) window.__txaiIntakePayload = function () { var o = {}; payload().forEach(function (v, k) { o[k] = v; }); return o; };
@@ -353,9 +355,14 @@
     addMmx("brief_mmx_note", "mmx-note", true);
     addMmx("brief_pulse_guess", "pulse");
     var mmxUl = form.querySelector('[data-card="mmx"]');
+    var mmxFloor = form.querySelector('[data-card="mmx-floor"]');
     if (mmxUl) {
       if (mmx.length) { putList("mmx", mmx); mmxUl.hidden = false; }
       else { mmxUl.textContent = ""; mmxUl.hidden = true; }
+    }
+    if (mmxFloor) {
+      mmxFloor.hidden = !mmx.length;
+      if (mmx.length) mmxFloor.textContent = form.getAttribute("data-msg-mmx-floor") || "";
     }
     var scenes = [];
     var vals = {}; try { vals = JSON.parse(form.getAttribute("data-msg-path-vals") || "{}"); } catch (x) {}

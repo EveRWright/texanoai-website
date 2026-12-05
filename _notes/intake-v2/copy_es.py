@@ -402,4 +402,5 @@ C.update({
  "c_mmx_time": "Cuándo le hace más falta",
  "c_mmx_note": "Un poco más",
  "c_pulse": "Cuando está suponiendo",
+ "c_mmx_floor": "Estas respuestas las eligió usted. No son una evaluación nuestra.",
 })

@@ -100,3 +100,6 @@ How the letters map to anything else lives only in Esther's internal file. It is
 - **Scene 1 ES rows 69-71:** applied. Option B is unchanged in both languages.
 
 - **2026-12-05:** The 16personalities pointer on s2 is retired. In its place is an optional in-house MMX™ / Ethics Pulse™ step (no score, no types). The field `brief_memory_personality_16p` stays in the payload and is always sent empty. ES strings for the new step are Sol's final wording (texano-brain 220d879). The s5 voice-note field is unchanged; a blank value already advances.
+
+- **Skipped MMX / Ethics Pulse fields:** `brief_mmx_motivation`, `brief_mmx_identity`, `brief_mmx_context`, `brief_mmx_time`, `brief_mmx_note`, and `brief_pulse_guess` are sent empty (`""`) when the person skips them. Never send a default as if they picked it. An empty `brief_pulse_guess` means not answered. The companion default (applied on the build side, never shown as their pick) is "say when it's guessing AND ask first."
+- **Card floor (`c_mmx_floor`):** Amara's line, shown under the MMX/Ethics Pulse picks only when at least one pick or the note is on the card. EN: "These are your own picks, not a reading of you." ES (Sol, final): "Estas respuestas las eligió usted. No son una evaluación nuestra."
