@@ -6,7 +6,7 @@ C = {
  "title": "Formulario de compañero — TexanoAI",
  "desc": "El primer paso hacia un compañero hecho con usted.",
  "skip": "Ir al formulario",
- "preview_strip": "Solo vista previa · no está en vivo · nada de lo que envíe sale de este aparato",
+ "preview_strip": "Solo vista previa · no es el sitio en vivo · enviar sí puede entregar su resumen a nuestro equipo",  # PENDING SOL: factual correction once Send can deliver
  "logo_label": "Inicio de TexanoAI",
  "step_label": "Paso {n} de 6", "saved": "Guardado en este aparato",
  "steps": ["Sobre usted", "En sus palabras", "Escenas", "Decisiones", "Nombre y aspecto", "Su tarjeta"],
@@ -29,7 +29,7 @@ C = {
  "w_start": "Empezar",
  "w_resume": "Qué bueno verle de nuevo. Sus respuestas están guardadas en este aparato.",
  "w_resume_go": "Seguir donde me quedé", "w_restart": "Empezar de nuevo",
- "hero_alt": "Eve, sonriente, sostiene una taza de café azul marino reparada con kintsugi dorado, frente a una pared azul marino.",
+ "hero_alt": "Eve, de unos 25 años, de traje azul marino, se vuelve hacia quien la mira con una sonrisa cálida, frente a una pared azul marino reparada con una veta de oro, al estilo kintsugi.",  # PENDING SOL: machine draft for OptB v2; Kit note had EN only
  "s1_h": "Lo básico",
  "s1_lede": "Para saber quién es y dónde va a hablar con su compañero.",
  "name_l": "¿Cómo le llamamos?", "name_err": "Díganos cómo llamarle.",
@@ -47,8 +47,6 @@ C = {
  "p2_t": "Lo que ama, y lo que no va a limar.", "p2_q": "¿Qué ama? ¿Y qué de usted se queda, aunque no sea lo más fácil para los demás?",
  "p3_t": "Lo que quiere a su lado.", "p3_q": "¿Qué quisiera que alguien a su lado le trajera a sus días?",
  "topics_l": "¿De qué cosas siempre le emociona hablar?",
- "p16_l": "¿Ha hecho un test de personalidad?",
- "p16_hint": "Si quiere uno, 16personalities es gratis y conocido, y está en español. No somos ellos. Pegue las letras y los números, si los tiene.",
  "s3_h": "Unas escenas cortas",
  "s3_p": [
    "Antes de empezar: cada respuesta de abajo le dice la verdad. Solo cambia la manera de decirla. Algunas dicen lo importante en la primera frase, y otras preparan el terreno un poco antes. Algunas son rápidas y otras se toman su tiempo. Algunas son breves y otras muestran el panorama completo. Algunas le llevan la contraria, y otras lo dicen una vez y le ayudan con lo que usted eligió.",
@@ -108,7 +106,7 @@ C = {
  "consent_l": "Leí esto y quiero enviar mis respuestas.",
  "consent_err": "Marque la casilla para enviar.",
  "send": "Enviar", "sending": "Enviando…", "send_note": "Aquí empieza la escultura.",
- "preview_note": "Vista previa: este botón no envía nada. Lleva a la página de gracias.",
+ "preview_note": "Esta vista previa sí puede enviar su resumen a nuestro equipo. Si es una prueba, ponga EVE_SMOKE en el nombre.",  # PENDING SOL: factual correction once Send can deliver
  "foot1": "© 2026 TexanoAI. MMX™ y Ethics Pulse™ son marcas de TexanoAI.",
  "foot2": "Fundada por Michael J. Long.",
  "foot_privacy": "Privacidad",
@@ -203,7 +201,7 @@ C["title"] = "Formulario de Companion — TexanoAI"  # row 1
 C["desc"] = "El primer paso hacia un Companion hecho junto con usted."  # row 2
 C["w_eyebrow"] = "Formulario de Companion"  # row 3
 C["t_eyebrow"] = "Formulario de Companion"  # row 4
-C["preview_strip"] = "Solo vista previa · no está en vivo · nada de lo que envíe sale de este dispositivo"  # row 5
+C["preview_strip"] = "Solo vista previa · no es el sitio en vivo · enviar sí puede entregar su resumen a nuestro equipo"  # PENDING SOL: factual correction once Send can deliver (was row 5)
 C["saved"] = "Guardado en este dispositivo"  # row 6
 C["w_h1"] = "Hola. Aquí empezamos a hacer su Companion, junto con usted."  # row 7
 C["w_p"][1] = "Una persona de nuestro equipo lee lo que escribe. Nadie presiona un botón para entregarle un resultado."  # row 8
@@ -211,7 +209,7 @@ C["w_fixed"][0] = "Esto no es una evaluación clínica ni un diagnóstico. No es
 C["w_fixed"][1] = "Lo que comparte es la base para armar su Companion. No es su Companion. Su Companion conserva su propio carácter, y la pluma sigue siendo suya."  # row 10
 C["w_time"] = "Seis pasos cortos, unos 10 minutos. Sus respuestas se guardan en este dispositivo mientras avanza."  # row 11
 C["w_resume"] = "Qué gusto que haya vuelto. Sus respuestas están guardadas en este dispositivo."  # row 12
-C["hero_alt"] = "Eve, sonriente, sostiene una taza de café azul marino reparada con oro, al estilo kintsugi, frente a una pared azul marino."  # row 13
+C["hero_alt"] = "Eve, de unos 25 años, de traje azul marino, se vuelve hacia quien la mira con una sonrisa cálida, frente a una pared azul marino reparada con una veta de oro, al estilo kintsugi."  # PENDING SOL: machine draft for OptB v2 hero (row 13 cup alt no longer matches the art)
 C["s1_lede"] = "Para saber quién es y dónde va a hablar con su Companion."  # row 14
 C["name_l"] = "¿Cómo quiere que le digamos?"  # row 15
 C["name_err"] = "Díganos cómo quiere que le digamos."  # row 16
@@ -228,8 +226,6 @@ C["p1_t"] = "Un día de los buenos."  # row 26
 C["p2_t"] = "Lo que le encanta, y lo que no piensa cambiar de usted."  # row 27
 C["p2_q"] = "¿Qué le encanta? ¿Y qué parte de usted se mantiene firme, aunque no sea lo más cómodo para los demás?"  # row 28
 C["p3_q"] = "¿Qué le gustaría que alguien a su lado aportara a su día a día?"  # row 29
-C["p16_l"] = "¿Ya hizo alguna vez un test de personalidad?"  # row 30
-C["p16_hint"] = "Si quiere uno, 16personalities es gratis y muy usado, y está en español. No tenemos ninguna relación con ellos. Pegue las letras y los números, si los tiene."  # row 31
 C["s3_p"][1] = "Elija la que más se parezca a cómo le gustaría oírlo. Si ninguna le queda, díganos cómo le gustaría que se lo dijeran."  # row 32
 C["none"] = "Ninguna de estas. Lo digo a mi manera."  # row 33
 C["own_l"] = "Ninguna de estas. Así me gustaría que me lo dijeran:"  # row 34
@@ -404,3 +400,7 @@ C.update({
 # Evita, 2026-12-05: hedge "también" in card_fixed[1], verbatim.
 C["card_fixed"][1] = "Eso vale en cualquier ajuste. Si algo cambia o hay más en juego, su Companion está hecho para volver a mencionarlo, aunque ya lo haya dicho. Y si usted pregunta “¿seguro?”, está hecho también para no cambiar una respuesta correcta solo para darle la razón."
 C["mmx_note_hint"] = "Esto aparecerá en su resumen, tal cual lo escriba."
+
+# Live es/intake.html wording, restored optional on s1 (Michael via Eve, 2026-12-05 10:36 PM CT).
+C["region_l"] = "País / ciudad"
+C["region_hint"] = ""  # live uses "(si quiere)"; v2 already marks the field optional

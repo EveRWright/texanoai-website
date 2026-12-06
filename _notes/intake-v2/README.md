@@ -5,7 +5,7 @@
 - Pages: `intake-v2.html`, `es/intake-v2.html`, `intake-v2-thanks.html`, `es/intake-v2-thanks.html`. All are noindex,nofollow, linked from nowhere, and not in the sitemap.
 - Assets: `assets/intake/intake-v2.css`, `assets/intake/intake-v2.js`, and Kit's art (copied byte for byte; hashes below).
 - Rebuild: `python3 _notes/intake-v2/build.py`. The words live in `copy_en.py` and `copy_es.py`; both pages come from one template, so the field names and steps are identical in both languages.
-- Sending: `PREVIEW_STUB = true` in `intake-v2.js`. Nothing leaves the device. **Going live is a separate yes.** When it comes, set `PREVIEW_STUB = false` and `ENDPOINT = "https://formsubmit.co/ajax/<hashed alias>"`, and add `_subject`/`_template` hidden fields if wanted. Any manual test send must use the name `EVE_SMOKE`.
+- Sending (2026-12-05, 10:36 PM CT): `PREVIEW_STUB = false`. `ENDPOINT` is the AJAX form of the same FormSubmit mailbox as live `intake.html`, with the same hidden fields (`_subject`, `_cc`, `_template`, `_captcha`, `_next`). `_next` is set at send time to this origin's preview thanks page. **Risk: the preview URL can now really submit.** A dry-run or any manual test send waits on Michael's yes and must use the name `EVE_SMOKE`. Automated tests must intercept POSTs so none actually leave. A first live delivery may still need FormSubmit's one-time activation.
 
 ## Field map → build brief sections
 
@@ -18,7 +18,6 @@
 | Skills | `brief_skills_learning` | 4 | "how you take in information best" |
 | Memory core | `brief_memory_clear_day`, `brief_memory_loves`, `brief_memory_beside` | 2 | Esther's three prompts |
 | Memory core | `brief_memory_topics` | 2 | "always excited to talk about" |
-| Memory core | `brief_memory_personality_16p` | 2 | Optional, free text |
 | Memory core | `brief_memory_keep` (checkboxes) | 4 | how_said (on by default) / goals / projects |
 | Standing instructions | `brief_standing_scene{1..5}_pick` | 3 | Value is the filing letter A/B/C, which carries no meaning by itself |
 | Standing instructions | `brief_standing_scene{1..5}_order` | 3 | The order shown to this person, e.g. `B,C,A` (shuffled per person, kept on resume) |
@@ -99,7 +98,15 @@ How the letters map to anything else lives only in Esther's internal file. It is
 - **Sol's addendum c4c7493:** applied verbatim. Evita cleared all six EVITA strings. Evita's hedge is applied to `card_fixed[1]` in EN and ES.
 - **Scene 1 ES rows 69-71:** applied. Option B is unchanged in both languages.
 
-- **2026-12-05:** The 16personalities pointer on s2 is retired. In its place is an optional in-house MMX™ / Ethics Pulse™ step (no score, no types). The field `brief_memory_personality_16p` stays in the payload and is always sent empty. ES strings for the new step are Sol's final wording (texano-brain 220d879). The s5 voice-note field (`brief_look_voice_link`) was removed on Dec 5 (Michael via Eve, 10:08 PM CT): not on the page, not in the payload, not on the card.
+- **2026-12-05:** The 16personalities pointer on s2 is retired. In its place is an optional in-house MMX™ / Ethics Pulse™ step (no score, no types). The retired field `brief_memory_personality_16p` was removed on Dec 5 (Michael via Eve, 10:28 PM CT): not on the page, not in the payload. ES strings for the new step are Sol's final wording (texano-brain 220d879). The s5 voice-note field (`brief_look_voice_link`) was removed on Dec 5 (Michael via Eve, 10:08 PM CT): not on the page, not in the payload, not on the card.
 
 - **Skipped MMX / Ethics Pulse fields:** `brief_mmx_motivation`, `brief_mmx_identity`, `brief_mmx_context`, `brief_mmx_time`, `brief_mmx_note`, and `brief_pulse_guess` are sent empty (`""`) when the person skips them. Never send a default as if they picked it. An empty `brief_pulse_guess` means not answered. The companion default (applied on the build side, never shown as their pick) is "say when it's guessing AND ask first."
 - **Card floor (`c_mmx_floor`):** Amara's line, shown under the MMX/Ethics Pulse picks only when at least one pick or the note is on the card. EN: "These are your own picks, not a reading of you." ES (Sol, final): "Estas respuestas las eligió usted. No son una evaluación nuestra."
+
+- **2026-12-05 10:28 PM CT hero:** Welcome hero swapped to Kit's Option B v2 (kintsugi wall, half-turn). Files: `2026-12-05_Intake_Hero_OptB_Phone_v2_Kit` (1080x1350, object-position 55% 55%) and `...OptB_Wide_v2_Kit` (1920x1080, 70% 40%). sha256 checked against Kit's note. The previous photo hero (`2026-12-04_Intake_Hero_Phone_v3_Kit` / `...Wide_v1_Kit`) stays in `assets/intake/`, unused. Swap back = change the `HERO` names in `build.py` and the two CSS vars, then rebuild. EN alt is Kit's verbatim. ES alt is a machine draft in Sol's register, pending Sol (Kit's note had no ES alt).
+
+- **2026-12-05 10:36 PM CT gaps:**
+  - `intake_ref` is a hidden field filled from `?ref=` only (trim, max 64, `[A-Za-z0-9_-]` only; empty if absent). It is in the payload and is not stored in localStorage; language switch keeps the query string.
+  - Optional `region` is restored on s1 with live wording (EN: "Where are you these days?" / "city or just the state"; ES: "País / ciudad" from live `es/intake.html`). Skip sends empty. Shown on the card only when filled. `ai_comfort_now` is held: the live EN hint promises a later re-ask that v2 does not have, and live ES has no equivalent field (see the gaps list).
+  - `preview_note` and the preview strip were updated so they no longer say a send stays on the device or that Send does nothing. EN and ES are Ada's factual lines, flagged for Esther and Sol.
+

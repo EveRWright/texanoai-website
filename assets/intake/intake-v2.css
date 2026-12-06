@@ -6,7 +6,7 @@
 @font-face{font-family:"Cinzel";font-style:normal;font-weight:600 700;font-display:swap;src:url(/assets/intake/fonts/cinzel-latin.woff2) format("woff2")}
 :root{
   /* Hero slot: swap = drop new files + change these two values */
-  --hero-pos-phone:50% 60%;--hero-pos-wide:70% 35%;
+  --hero-pos-phone:55% 55%;--hero-pos-wide:70% 40%;
   --bg:#0E1628;--surface:#162038;--raised:#1E2A48;--gold:#D4AF37;--gold-soft:#E4C86A;
   --fg:#F5F7FA;--muted:#D5DCE6;--ink:#16120C;--err:#FF9B8A;--ok:#9FD8B0;
   --display:"Cinzel",Georgia,serif;--read:"Source Serif 4",Georgia,"Times New Roman",serif;--ui:"Source Sans 3",Helvetica,Arial,sans-serif;

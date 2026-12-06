@@ -8,14 +8,14 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import copy_en, copy_es
 
-V = "20261205e"  # one cache-bust key for the intake CSS/JS/art
+V = "20261205g"  # one cache-bust key for the intake CSS/JS/art
 ART = "/assets/intake/"
 # Scene sets per path: Esther's PATH_SCENES (69c8318), the one config list. Values are SCENES "n" ids.
 PATH_SCENES = {"work": [1, 2, 4, 3], "life": [6, 3, 7, 5], "both": [1, 6, 4, 5]}
 PATHS = PATH_SCENES
 # ---- Hero slot: the only place hero files are named. Swap = drop files, change these + the two CSS vars. ----
-HERO = {"phone": "2026-12-04_Intake_Hero_Phone_v3_Kit", "phone_wh": (1080, 1350),
-        "wide": "2026-12-04_Intake_Hero_Wide_v1_Kit", "wide_wh": (1920, 1080)}
+HERO = {"phone": "2026-12-05_Intake_Hero_OptB_Phone_v2_Kit", "phone_wh": (1080, 1350),
+        "wide": "2026-12-05_Intake_Hero_OptB_Wide_v2_Kit", "wide_wh": (1920, 1080)}
 
 def e(s): return html.escape(s, quote=True)
 
@@ -193,7 +193,7 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
             "mmx-mot": c["c_mmx_mot"], "mmx-id": c["c_mmx_id"], "mmx-ctx": c["c_mmx_ctx"],
             "mmx-time": c["c_mmx_time"], "mmx-note": c["c_mmx_note"], "pulse": c["c_pulse"], "mmx-floor": c["c_mmx_floor"],
             "scof": c["sc_of"], "next-scene": c["next_scene"], "continue": c["continue"],
-            "paths": json.dumps(PATHS), "path-labels": json.dumps(dict(c["path_opts"]), ensure_ascii=False), "path-vals": json.dumps(c["c_path_val"], ensure_ascii=False)}
+            "paths": json.dumps(PATHS), "path-labels": json.dumps(dict(c["path_opts"]), ensure_ascii=False), "path-vals": json.dumps(c["c_path_val"], ensure_ascii=False), "region": c["region_l"]}
     data_msgs = " ".join(f'data-msg-{k}="{e(v)}"' for k, v in msgs.items())
     h = head(c, c["title"], canonical)
     h += f'  <link rel="preload" as="image" type="image/webp" href="{ART}{HERO["phone"]}.webp" media="(max-width: 767px)" />\n'
@@ -213,10 +213,16 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
     </div>
   </div>
 '''
-    h += f'  <form id="intake" class="intake" data-lang="{c["lang"]}" data-thanks="{c["thanks"]}" {data_msgs} novalidate>\n'
+    h += f'  <form id="intake" class="intake" data-lang="{c["lang"]}" data-thanks="{c["thanks"]}" action="https://formsubmit.co/intake@texanoai.com" method="POST" {data_msgs} novalidate>\n'
     # meta fields
     h += ('    <input type="hidden" name="form_version" value="intake-v2-preview" />\n'
           f'    <input type="hidden" name="lang" value="{c["lang"]}" />\n'
+          '    <input type="hidden" name="_subject" value="TexanoAI Companion Intake" />\n'
+          '    <input type="hidden" name="_cc" value="michael@texanoai.com,eve@texanoai.com" />\n'
+          '    <input type="hidden" name="_template" value="table" />\n'
+          '    <input type="hidden" name="_captcha" value="false" />\n'
+          f'    <input type="hidden" name="_next" value="" data-thanks-path="{c["thanks"]}" />\n'
+          '    <input type="hidden" name="intake_ref" id="intake_ref" value="" />\n'
           '    <input type="hidden" name="brief_open_blank" value="" />\n'
           '    <input type="hidden" name="submitted_at" value="" />\n'
           '    <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />\n')
@@ -239,6 +245,7 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
     b = (f'{summary()}<p class="eyebrow">{e(S[0])}</p><h2>{e(c["s1_h"])}</h2><p class="lede">{e(c["s1_lede"])}</p>{req_key(c)}'
          + field_text(c, "contact_name", c["name_l"], kind="text", required=True, err=c["name_err"], attrs='autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="next"')
          + field_text(c, "contact_email", c["email_l"], hint=c["email_hint"], kind="email", required=True, err=c["email_err"], attrs='autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next"')
+         + field_text(c, "region", c["region_l"], hint=c.get("region_hint") or None, kind="text", attrs='maxlength="120" autocapitalize="words" spellcheck="false" enterkeyhint="next"')
          + f'<div class="field" data-check="check" data-msg-required="{e(c["age_err"])}"><div class="chips cols-1"><label class="chip"><input type="checkbox" name="age_18_plus" value="yes" required aria-required="true" aria-describedby="f_age_e" /><span class="mk" aria-hidden="true"></span><span class="lbl">{e(c["age_l"])}</span>{star(c)}</label></div><span class="err" id="f_age_e" aria-live="polite"></span></div>'
          + group(c, "brief_skills_home_tool", c["home_l"], chips("brief_skills_home_tool", c["home_opts"], plain=c["tool_plain"]), err=c["home_err"])
          + group(c, "brief_skills_tools_used", c["used_l"], chips("brief_skills_tools_used", c["used_opts"], kind="checkbox"))
@@ -252,7 +259,6 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
     b = (f'<p class="eyebrow">{e(S[1])}</p><h2>{e(c["s2_h"])}</h2><p class="lede">{e(c["s2_lede"])}</p><p class="note free-note">{e(c["free_note"])}</p>'
          + prompt("brief_memory_clear_day", c["p1_t"], c["p1_q"]) + prompt("brief_memory_loves", c["p2_t"], c["p2_q"]) + prompt("brief_memory_beside", c["p3_t"], c["p3_q"])
          + field_text(c, "brief_memory_topics", c["topics_l"], attrs='autocapitalize="sentences"')
-         + '<input type="hidden" name="brief_memory_personality_16p" value="" />'
          + f'<div class="mmx"><p class="eyebrow">{e(c["mmx_h"])}</p><p class="lede">{e(c["mmx_p"])}</p>'
          + group(c, "brief_mmx_motivation", c["mmx_mot_l"], chips("brief_mmx_motivation", c["mmx_mot_opts"], cls="cols-1"))
          + group(c, "brief_mmx_identity", c["mmx_id_l"], chips("brief_mmx_identity", c["mmx_id_opts"], cls="cols-1"))
@@ -304,7 +310,7 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
                f'<p><strong>{e(c["c_slow"])}</strong> <span data-card="slow"></span></p>')
     fact_note = f'<p class="kind-note">{e(c["tag_fact_note"])}</p>'
     card = ('<div class="card" aria-live="off">'
-            + card_block(c, c["c_about"], "s1", fact_note + '<p data-card="who"></p><p data-card="where"></p>')
+            + card_block(c, c["c_about"], "s1", fact_note + '<p data-card="who"></p><p data-card="region" hidden></p><p data-card="where"></p>')
             + card_block(c, c["c_words"], "s2", words)
             + card_block(c, c["c_scenes"], "sc1", f'<p><strong>{e(c["c_path"])}</strong> <span data-card="path"></span></p><ul data-card="scenes"></ul>')
             + card_block(c, c["c_choices"], "s4", choices)

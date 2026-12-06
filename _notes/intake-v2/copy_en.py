@@ -5,7 +5,7 @@ C = {
  "title": "Companion intake — TexanoAI",
  "desc": "The first step toward a companion built with you.",
  "skip": "Skip to the form",
- "preview_strip": "Preview only · not live · nothing you send leaves this device",
+ "preview_strip": "Preview only · not the live site · sending can deliver your card to our team",
  "logo_label": "TexanoAI home",
  "step_label": "Step {n} of 6", "saved": "Saved on this device",
  "steps": ["About you", "In your words", "Scenes", "Choices", "Name and look", "Your card"],
@@ -29,7 +29,7 @@ C = {
  "w_start": "Start",
  "w_resume": "Welcome back. Your answers are saved on this device.",
  "w_resume_go": "Pick up where I left off", "w_restart": "Start over",
- "hero_alt": "Eve, smiling, holds a navy coffee cup mended with gold kintsugi against a deep navy wall.",
+ "hero_alt": "Eve, about 25, stands in a navy suit and turns toward the viewer with a warm smile, against a navy wall mended with a gold kintsugi seam.",
  # step 1
  "s1_h": "A few basics",
  "s1_lede": "So we know who you are and where you'll talk with your companion.",
@@ -49,8 +49,6 @@ C = {
  "p2_t": "What you love, and what you won't sand down.", "p2_q": "What do you love? And what about you stays, even when it isn't the easy thing for other people?",
  "p3_t": "What you want beside you.", "p3_q": "What would you want someone beside you to bring to your days?",
  "topics_l": "What are a few things you're always excited to talk about?",
- "p16_l": "Have you taken a personality test?",
- "p16_hint": "If you want one, 16personalities is free and common. We are not them. Paste the letters and any numbers.",
  # step 3 intro
  "s3_h": "A few short scenes",
  "s3_p": [
@@ -113,7 +111,7 @@ C = {
  "consent_l": "I've read this, and I'm ready to send my answers.",
  "consent_err": "Please tick the box to send.",
  "send": "Send this", "sending": "Sending…", "send_note": "This starts the sculpture.",
- "preview_note": "Preview: this button doesn't send anything. It goes to the thanks page.",
+ "preview_note": "This preview can send your card to our team. For a test send, put EVE_SMOKE in the name field.",
  # footer
  "foot1": "© 2026 TexanoAI. MMX™ and Ethics Pulse™ are TexanoAI marks.",
  "foot2": "Founded by Michael J. Long.",
@@ -247,14 +245,14 @@ C.update({
  "privacy_link": "Read the full privacy page",
  "consent_l": "I've read this, and I'm ready to send my answers.",
  "sending": "Sending…",
- "preview_note": "Preview: this button doesn't send anything. It goes to the thanks page.",
+ "preview_note": "This preview can send your card to our team. For a test send, put EVE_SMOKE in the name field.",
  "send_note": "A person on our team reads it next.",
  "t_h1": "Thank you. We have your answers.",
  "t_next_h": "What happens next",
  "t_marks": "Built on TexanoAI's MMX™ and Ethics Pulse™: you set the terms.",
  "t_home": "Back to the home page",
  "t_preview": "Preview: nothing was sent.",
- "preview_strip": "Preview only · not live · nothing you send leaves this device",
+ "preview_strip": "Preview only · not the live site · sending can deliver your card to our team",
  "foot1": "© 2026 TexanoAI. MMX™ and Ethics Pulse™ are TexanoAI marks.",
  "steps": [
   "About you",
@@ -379,7 +377,7 @@ for _s in SCENES:
     if _s["n"] in SCENE_ART[SCENE_ART_PAIR]:
         _s["img"], _s["pos"], _s["alt"] = SCENE_ART[SCENE_ART_PAIR][_s["n"]]
 
-# ---- In-house MMX / Ethics Pulse step (Michael via Eve, 2026-12-05). Replaces the 16personalities pointer.
+# ---- In-house MMX / Ethics Pulse step (Michael via Eve, 2026-12-05). Replaces the old off-site personality-test pointer.
 # Draft EN (Esther owns final words). Optional; nothing is scored. No letters or types.
 C.update({
  "mmx_h": "A few things about you",
@@ -425,3 +423,7 @@ C.update({
  "c_pulse": "When it's guessing",
  "c_mmx_floor": "These are your own picks, not a reading of you.",
 })
+
+# Live intake.html wording, restored optional on s1 (Michael via Eve, 2026-12-05 10:36 PM CT).
+C["region_l"] = "Where are you these days?"
+C["region_hint"] = "city or just the state"

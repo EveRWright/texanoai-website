@@ -5,12 +5,13 @@
   if (!form) return;
 
   /* ---- Sending ----
-     PREVIEW_STUB = true: nothing leaves the device. "Send" walks to the thanks page.
-     Go-live (separate yes): set PREVIEW_STUB = false and ENDPOINT to the FormSubmit alias,
-     e.g. "https://formsubmit.co/ajax/<alias>". Never point a preview at a live endpoint.
-     Any manual test send must carry the label EVE_SMOKE in the name field. */
-  var PREVIEW_STUB = true;
-  var ENDPOINT = "";
+     ENDPOINT is the AJAX form of the same FormSubmit mailbox live intake.html posts to.
+     Hidden fields (_subject, _cc, _template, _captcha, _next) match that live form; _next
+     is set at send time to this origin's preview thanks page. PREVIEW_STUB is false, so
+     Send can really deliver. A dry-run wait on Michael's yes must use EVE_SMOKE in the name.
+     Automated tests must intercept POSTs so nothing actually leaves. */
+  var PREVIEW_STUB = false;
+  var ENDPOINT = "https://formsubmit.co/ajax/intake@texanoai.com";
 
   var lang = form.getAttribute("data-lang") || "en";
   var thanksUrl = form.getAttribute("data-thanks");
@@ -36,10 +37,21 @@
   function t(el, key) { return el.getAttribute("data-msg-" + key) || form.getAttribute("data-msg-" + key) || ""; }
 
   /* ---------- storage ---------- */
+  function sanitizeRef(raw) {
+    var s = String(raw || "").trim().replace(/[^A-Za-z0-9_-]/g, "");
+    return s.length > 64 ? s.slice(0, 64) : s;
+  }
+  function applyRef() {
+    var el = form.elements.intake_ref;
+    if (!el) return;
+    var raw = "";
+    try { raw = new URLSearchParams(location.search).get("ref") || ""; } catch (x) {}
+    el.value = sanitizeRef(raw);
+  }
   function collect() {
     var data = {};
     Array.prototype.forEach.call(form.elements, function (el) {
-      if (!el.name || el.type === "submit" || el.type === "button" || el.name.charAt(0) === "_") return;
+      if (!el.name || el.type === "submit" || el.type === "button" || el.name.charAt(0) === "_" || el.name === "intake_ref") return;
       if (el.type === "radio") { if (el.checked) data[el.name] = el.value; else if (!(el.name in data)) data[el.name] = ""; return; }
       if (el.type === "checkbox") { data[el.name] = data[el.name] || []; if (el.checked) data[el.name].push(el.value); return; }
       data[el.name] = el.value;
@@ -175,12 +187,12 @@
     var fd = new FormData(form), out = new FormData();
     fd.forEach(function (v, k) { if (inPath(k)) out.append(k, v); });
     // optional MMX / Ethics Pulse: a skip is sent empty, never a default (unchecked radios are otherwise omitted)
-    ["brief_mmx_motivation","brief_mmx_identity","brief_mmx_context","brief_mmx_time","brief_mmx_note","brief_pulse_guess"].forEach(function (k) {
+    ["brief_mmx_motivation","brief_mmx_identity","brief_mmx_context","brief_mmx_time","brief_mmx_note","brief_pulse_guess","region","intake_ref"].forEach(function (k) {
       if (!String(out.get(k) || "").trim()) out.set(k, "");
     });
     return out;
   }
-  if (PREVIEW_STUB) window.__txaiIntakePayload = function () { var o = {}; payload().forEach(function (v, k) { o[k] = v; }); return o; };
+  window.__txaiIntakePayload = function () { var o = {}; payload().forEach(function (v, k) { o[k] = v; }); return o; };
 
   /* ---------- validation (inline, announced) ---------- */
   function setErr(holder, ctrl, msg) {
@@ -330,6 +342,14 @@
   function buildCard() {
     var who = [val("contact_name"), val("contact_email")].filter(Boolean).join(" · ");
     put("who", who);
+    var region = val("region"), regEl = form.querySelector('[data-card="region"]');
+    if (regEl) {
+      if (region) {
+        var lead = form.getAttribute("data-msg-region") || "";
+        put("region", lead ? (lead + " " + region) : region, true);
+        regEl.hidden = false;
+      } else { regEl.textContent = ""; regEl.hidden = true; }
+    }
     var tool = labelFor("brief_skills_home_tool"), dev = labelFor("brief_skills_device"), also = labelsFor("brief_skills_tools_used");
     put("where", [tool, dev, also.length ? form.getAttribute("data-msg-also") + " " + also.join(", ") : ""].filter(Boolean).join(" · "));
     var assume = form.querySelector('[data-card="assume"]');
@@ -407,15 +427,22 @@
     Object.keys(data).forEach(function (k) { if (inPath(k) && k.indexOf("brief_") === 0 && k !== "brief_open_blank" && (Array.isArray(data[k]) ? !data[k].length : !String(data[k]).trim())) open.push(k); });
     form.elements.brief_open_blank.value = open.join(", ");
     form.elements.submitted_at.value = new Date().toISOString();
-    // retired: keep the field in the payload, always empty (no off-site personality test)
-    if (form.elements.brief_memory_personality_16p) form.elements.brief_memory_personality_16p.value = "";
-    if (PREVIEW_STUB || !ENDPOINT) {
+    applyRef();
+    var nextEl = form.elements._next;
+    if (nextEl) {
+      var nextPath = nextEl.getAttribute("data-thanks-path") || thanksUrl || "";
+      try { nextEl.value = new URL(nextPath, location.origin).href; } catch (x) { nextEl.value = nextPath; }
+    }
+    function goThanks() {
       try { sessionStorage.setItem("txai_intake_v2_preview_sends", String(1 + parseInt(sessionStorage.getItem("txai_intake_v2_preview_sends") || "0", 10))); } catch (x) {}
-      setTimeout(function () { clearSaved(); try { sessionStorage.setItem(SENT, "1"); } catch (x) {} location.assign(thanksUrl); }, reduce ? 50 : 500);
+      clearSaved(); try { sessionStorage.setItem(SENT, "1"); } catch (x) {} location.assign(thanksUrl);
+    }
+    if (PREVIEW_STUB || !ENDPOINT) {
+      setTimeout(goThanks, reduce ? 50 : 500);
       return;
     }
     fetch(ENDPOINT, { method: "POST", body: payload(), headers: { Accept: "application/json" } })
-      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); clearSaved(); try { sessionStorage.setItem(SENT, "1"); } catch (x) {} location.assign(thanksUrl); })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); goThanks(); })
       .catch(function () {
         sending = false; btn.disabled = false; btn.removeAttribute("aria-disabled");
         btn.textContent = btn.getAttribute("data-label");
@@ -443,11 +470,21 @@
     progress.hidden = true;
     try { history.replaceState({ s: "welcome" }, "", location.pathname + location.search); } catch (x) {}
     try { localStorage.removeItem(KEY); } catch (x) {}
+    applyRef();
     return true;
   }
   window.addEventListener("pageshow", function () { wipeIfSent(); });
   // carry answers across a language switch, and keep them if the tab closes mid-typing
-  document.querySelectorAll("a.lang").forEach(function (a) { a.addEventListener("click", function () { if (state.screen !== "welcome") save(); }); });
+  document.querySelectorAll("a.lang").forEach(function (a) {
+    a.addEventListener("click", function () {
+      if (state.screen !== "welcome") save();
+      try {
+        var u = new URL(a.getAttribute("href"), location.href);
+        u.search = location.search;
+        a.setAttribute("href", u.pathname + u.search + u.hash);
+      } catch (x) {}
+    });
+  });
   window.addEventListener("pagehide", function () { try { if (sessionStorage.getItem(SENT) !== "1" && state.screen !== "welcome") save(); } catch (x) {} });
 
   /* ---------- start ---------- */
@@ -464,6 +501,7 @@
       if (ta.value.trim()) { var box = ta.closest(".own"); box.hidden = false; var tg = form.querySelector('[aria-controls="' + box.id + '"]'); if (tg) tg.setAttribute("aria-expanded", "true"); }
     });
   }
+  applyRef();
   placeChoices();
   relabel();
   var hashId = location.hash.replace("#", "");
