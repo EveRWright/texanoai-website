@@ -8,7 +8,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import copy_en, copy_es
 
-V = "20261205d"  # one cache-bust key for the intake CSS/JS/art
+V = "20261205e"  # one cache-bust key for the intake CSS/JS/art
 ART = "/assets/intake/"
 # Scene sets per path: Esther's PATH_SCENES (69c8318), the one config list. Values are SCENES "n" ids.
 PATH_SCENES = {"work": [1, 2, 4, 3], "life": [6, 3, 7, 5], "both": [1, 6, 4, 5]}
@@ -189,7 +189,7 @@ def card_block(c, slot_title, goto, inner, tag="fact"):
 def intake(c, scenes, alts, out_path, canonical, lang_href):
     S = c["steps"]
     msgs = {"summary": c["summary"], "empty": c["empty"], "also": c["also"], "own": c["own_note"], "name": c["card_name"],
-            "vibe": c["card_vibe"], "look": c["card_look"], "voice": c["card_voice"], "voice-yes": c["card_voice_yes"], "sendfail": c["sendfail"],
+            "vibe": c["card_vibe"], "look": c["card_look"], "sendfail": c["sendfail"],
             "mmx-mot": c["c_mmx_mot"], "mmx-id": c["c_mmx_id"], "mmx-ctx": c["c_mmx_ctx"],
             "mmx-time": c["c_mmx_time"], "mmx-note": c["c_mmx_note"], "pulse": c["c_pulse"], "mmx-floor": c["c_mmx_floor"],
             "scof": c["sc_of"], "next-scene": c["next_scene"], "continue": c["continue"],
@@ -289,7 +289,6 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
          + field_text(c, "brief_look_name", c["cname_l"], hint=c["cname_hint"], kind="text", attrs='autocomplete="off" autocapitalize="words" enterkeyhint="next"')
          + f'<div class="field"><label for="f_brief_look_vibe">{e(c["vibe_l"])}<span class="opt">{e(c["optional"])}</span></label><select id="f_brief_look_vibe" name="brief_look_vibe"><option value="">{e(c["vibe_pick"])}</option>{vibe}</select></div>'
          + field_text(c, "brief_look_picture", c["look_l"], hint=c["look_hint"], attrs='autocapitalize="sentences"')
-         + field_text(c, "brief_look_voice_link", c["voice_l"], hint=c["voice_hint"], kind="url", err=c["voice_err"], attrs='inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://" enterkeyhint="next"')
          + field_text(c, "brief_open_notes", c["notes_l"], attrs='autocapitalize="sentences"')
          + nav(c))
     h += screen("s5", 5, S[4], b)

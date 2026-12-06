@@ -387,7 +387,6 @@
     var vibeSel = form.elements.brief_look_vibe;
     if (vibeSel && vibeSel.value) look.push({ lead: form.getAttribute("data-msg-vibe"), text: vibeSel.options[vibeSel.selectedIndex].text });
     if (val("brief_look_picture")) look.push({ lead: form.getAttribute("data-msg-look"), text: val("brief_look_picture") });
-    if (val("brief_look_voice_link")) look.push({ lead: form.getAttribute("data-msg-voice"), text: form.getAttribute("data-msg-voice-yes") });
     putList("look", look);
   }
 

@@ -25,7 +25,7 @@
 | Standing instructions | `brief_standing_scene{1..5}_own` | 3 | "None of these" own words |
 | Standing instructions | `brief_standing_steering` (radio, required) | 4 | ask_first / recommend |
 | Standing instructions | `brief_standing_be_with_me` | 4 | |
-| Look | `brief_look_name`, `brief_look_vibe`, `brief_look_picture`, `brief_look_voice_link` | 5 | The voice note is a link only (FormSubmit can't take audio) |
+| Look | `brief_look_name`, `brief_look_vibe`, `brief_look_picture` | 5 | |
 | Off-page list | `brief_offpage_take_slow` | 4 | Plus the fixed memory exclusions (beliefs, politics, health) |
 | Done/open | `brief_open_notes` | 5 | "Anything else" |
 | Done/open | `brief_open_blank` | auto | Names of the brief fields left blank, filled at send time |
@@ -40,7 +40,7 @@ How the letters map to anything else lives only in Esther's internal file. It is
 3. Step 1 heading, lede and email hint; every error message; the error summary line.
 4. Scene intro button "Start the scenes"; the Scene 5 offer screen (heading, line, Try it / Skip it).
 5. **Scene 5 short lines** (v3 has none): "Book the earlier flight. Here's the math." / "No rush. Is the cheaper flight really cheaper?" / "The savings mostly aren't real. Side by side, then decide." Scene 5 uses Esther's full v2 setup because there is no short setup.
-6. Step 5 lede; "No name yet is fine."; the look question "How do you picture them?" and its hint (including "Please don't name or describe a real person."); the voice-note label, hint and error.
+6. Step 5 lede; "No name yet is fine."; the look question "How do you picture them?" and its hint (including "Please don't name or describe a real person.").
 7. Card: heading lede; section titles; the Fact / Assumption / Projection labels and their one-line notes; "Where we'll start" plus its template line; "What this shapes"; "Left blank for now."; "(in your words)".
 8. Consent: "From our privacy page:"; "Read the full privacy page"; checkbox "I've read this, and I'm ready to send my answers."; "Sending…"; the preview note.
 9. Thanks page: heading; "What happens next" lines about the live walk-through with Michael and the build sculpted with Michael and Eve; "Watch your email..."; "Back to the home page". The marks line is Michael's own wording.
@@ -99,7 +99,7 @@ How the letters map to anything else lives only in Esther's internal file. It is
 - **Sol's addendum c4c7493:** applied verbatim. Evita cleared all six EVITA strings. Evita's hedge is applied to `card_fixed[1]` in EN and ES.
 - **Scene 1 ES rows 69-71:** applied. Option B is unchanged in both languages.
 
-- **2026-12-05:** The 16personalities pointer on s2 is retired. In its place is an optional in-house MMX™ / Ethics Pulse™ step (no score, no types). The field `brief_memory_personality_16p` stays in the payload and is always sent empty. ES strings for the new step are Sol's final wording (texano-brain 220d879). The s5 voice-note field is unchanged; a blank value already advances.
+- **2026-12-05:** The 16personalities pointer on s2 is retired. In its place is an optional in-house MMX™ / Ethics Pulse™ step (no score, no types). The field `brief_memory_personality_16p` stays in the payload and is always sent empty. ES strings for the new step are Sol's final wording (texano-brain 220d879). The s5 voice-note field (`brief_look_voice_link`) was removed on Dec 5 (Michael via Eve, 10:08 PM CT): not on the page, not in the payload, not on the card.
 
 - **Skipped MMX / Ethics Pulse fields:** `brief_mmx_motivation`, `brief_mmx_identity`, `brief_mmx_context`, `brief_mmx_time`, `brief_mmx_note`, and `brief_pulse_guess` are sent empty (`""`) when the person skips them. Never send a default as if they picked it. An empty `brief_pulse_guess` means not answered. The companion default (applied on the build side, never shown as their pick) is "say when it's guessing AND ask first."
 - **Card floor (`c_mmx_floor`):** Amara's line, shown under the MMX/Ethics Pulse picks only when at least one pick or the note is on the card. EN: "These are your own picks, not a reading of you." ES (Sol, final): "Estas respuestas las eligió usted. No son una evaluación nuestra."

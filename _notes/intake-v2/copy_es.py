@@ -13,7 +13,7 @@ C = {
  "back": "Atrás", "next": "Siguiente", "to_card": "Volver a mi tarjeta", "optional": "(si quiere)",
  "summary": "Hay algunas cosas que revisar antes de seguir.",
  "empty": "En blanco por ahora.", "also": "También usa:", "own_note": "(en sus palabras)",
- "card_name": "Nombre:", "card_vibe": "Estilo:", "card_look": "Aspecto:", "card_voice": "Nota de voz:", "card_voice_yes": "Enlace agregado.",
+ "card_name": "Nombre:", "card_vibe": "Estilo:", "card_look": "Aspecto:",
  "sendfail": "No se pudo enviar. Sus respuestas siguen aquí. Inténtelo otra vez.",
  "w_eyebrow": "Formulario de compañero",
  "w_h1": "Hola. Aquí empezamos, con usted, a hacer su compañero.",
@@ -88,9 +88,6 @@ C = {
  "vibe_opts": [("steady_friend","Una amistad constante"),("fierce_advocate","Una voz que le defiende con fuerza"),("close_partner","Una pareja cercana"),("muse","Una musa"),("teacher","Quien enseña"),("work_help","Ayuda con el trabajo"),("dragon","Un dragón"),("something_else","Otra cosa")],
  "look_l": "¿Cómo se lo imagina?",
  "look_hint": "Un estilo, un ambiente, colores, un animal, un lugar. Por favor no nombre ni describa a una persona real.",
- "voice_l": "Una nota de voz",
- "voice_hint": "Si quiere que oigamos cómo habla, grabe una nota de voz corta y pegue un enlace para compartirla (Google Drive, Dropbox o iCloud). También puede mandarla después.",
- "voice_err": "Ese enlace parece incompleto. Debe empezar con https://",
  "notes_l": "¿Algo más que debamos saber antes de empezar?",
  "s6_h": "Su tarjeta",
  "s6_lede": "Esto es lo que nos contó, en palabras sencillas. Toque Editar para cambiar algo.",
@@ -251,7 +248,6 @@ _tset(C["vibe_opts"], 1, 1, "Alguien que da la cara por usted")  # row 46
 _tset(C["vibe_opts"], 2, 1, "Un Partner cercano (alguien de confianza que va a su lado)")  # row 47
 _tset(C["vibe_opts"], 4, 1, "Alguien que enseña")  # row 48
 C["cname_hint"] = "Está bien dejarlo sin nombre por ahora."  # row 49
-C["voice_hint"] = "Si quiere que oigamos cómo habla, grabe una nota de voz corta y pegue el enlace para compartirla, del lugar donde guarde sus archivos. También puede mandarla después."  # row 50
 C["c_loves"] = "Lo que le encanta"  # row 51
 C["c_clear"] = "Un día de los buenos"  # row 52
 C["card_fixed"][0] = "Esto define cómo le habla su Companion. Aun así, le dice la verdad."  # row 53
