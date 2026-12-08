@@ -193,13 +193,28 @@ h2:first-child { margin-top: 0; }
   nav.site-nav {
     display: none;
     position: fixed; top: 0; right: 0; height: 100%; width: min(320px, 86vw);
+    height: 100vh; height: 100dvh; /* tap-fix 2026-12-03: dvh so the panel ends at the visible bottom on phones */
     flex-direction: column; gap: 0; padding: 88px 24px 32px;
+    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
     background: #1E2A48; border-left: 1px solid rgba(212,175,55,0.4);
     z-index: 60; box-shadow: -16px 0 40px rgba(0,0,0,0.45);
     color: #E6E0D4;
     pointer-events: auto;
+    /* tap-fix 2026-12-03: the panel scrolls itself, so every item is reachable on short or landscape screens */
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
   }
+  nav.site-nav > * { flex-shrink: 0; }
   body.nav-open nav.site-nav { display: flex; }
+  /* tap-fix 2026-12-03: page behind the open menu does not scroll (class set by assets/nav-guides.js) */
+  html.nav-lock, html.nav-lock body { overflow: hidden; }
+  .nav-backdrop { touch-action: none; }
+  /* close button injected by assets/nav-guides.js while the panel is open (panel covers the hamburger) */
+  .nav-close {
+    position: fixed; top: 14px; right: 14px; z-index: 61;
+    width: 44px; height: 44px; padding: 0;
+    border: 1px solid rgba(212,175,55,0.45); border-radius: 3px; background: transparent;
+    color: var(--gold-soft); font: 400 30px/1 var(--ui); cursor: pointer;
+  }
   body.nav-open header { z-index: 55; }
   nav.site-nav a,
   nav.site-nav a:link,
