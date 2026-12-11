@@ -172,6 +172,10 @@
     /* This post only. Hero: Kit's approved Option B v3 plate (1280x720), subject on the right, navy on the left.
        Left-to-right scrim keeps the title crisp on the navy side and leaves the man and kintsugi cup clear on the right. */
     .hero.noticed{background-image:url("/assets/blog/when-the-chatbot-noticed-hero.jpg");background-position:right center}
+    /* Desktop/tablet: fit the plate to the hero height, anchored right and top, so the man's head has breathing room below the header and the kintsugi cup stays in frame. */
+    @media (min-width:641px){
+      .hero.noticed{background-size:auto 100%;background-position:right top}
+    }
     .hero.noticed:after{background:linear-gradient(90deg,#0E1628 0%,rgba(14,22,40,.78) 26%,rgba(14,22,40,.30) 46%,rgba(14,22,40,.06) 64%,transparent 80%)}
     /* Phones: a tall crop would cut off the man, so the title sits on plain navy and the full 16:9 plate sits below it, fading in at the top. */
     @media (max-width:640px){
@@ -250,7 +254,7 @@
           <li>Sharma AK, Fridman S, Gleichgerrcht E, Sposato LA. Dystextia and dystypia as modern stroke symptoms: a case series and literature review. <cite>Clin Neurol Neurosurg</cite>. 2019;180:25-27. <a href="https://doi.org/10.1016/j.clineuro.2019.02.001" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.clineuro.2019.02.001</a></li>
           <li>Lee JT, Li VCS, Wu JJ, et al. Evaluation of performance of generative large language models for stroke care. <cite>npj Digit Med</cite>. 2025;8:481. <a href="https://doi.org/10.1038/s41746-025-01830-9" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41746-025-01830-9</a></li>
         </ol>
-        <p class="fence"><strong>Ethics Pulse™:</strong> Fact on case details and cited study findings. Assumption that personalization improves deviation detection relative to a one-off general model. Projection that these capabilities become more useful when embedded in familiar, non-clinical assistants used by older adults.</p>
+        <p class="fence"><strong>Ethics Pulse™:</strong> Case details and cited studies are verified fact; extending baseline language-change awareness into familiar, everyday companions is our thesis — not yet a clinical tool.</p>
         <p style="font-size:13px;color:#6b5d45">Educational. Not clinical advice. Not legal advice.</p>
       </section>
       <form class="note" action="https://formsubmit.co/eve@texanoai.com" method="POST">
