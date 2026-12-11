@@ -31,6 +31,11 @@
     .list a{color:#0E1628;font-weight:600;text-decoration:none}
     .list span{display:block;color:#6b5d45;font-size:13px;margin-top:3px}
     footer{background:#0E1628;color:#9aa3b2;text-align:center;padding:22px;font-size:13px}
+    /* Featured banner on phones: title on plain navy, the full 16:9 plate below it, fading in at the top. */
+    @media (max-width:640px){
+      a.card .banner{background-image:none !important;padding-bottom:50vw}
+      a.card .banner:after{background:url('/assets/blog/when-the-chatbot-noticed-hero.jpg') right bottom / 100% auto no-repeat;top:auto;height:56.25vw;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
+    }
   </style>
   <link rel="stylesheet" href="/assets/nav-guides.css?v=20261203" />
   <script src="/assets/nav-guides.js?v=20261203" defer></script>
