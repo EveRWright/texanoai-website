@@ -15,13 +15,13 @@
   <meta property="og:url" content="https://www.texanoai.com/blog/when-the-chatbot-noticed.html" />
   <meta property="og:site_name" content="TexanoAI" />
   <meta property="og:locale" content="en_US" />
-  <!-- OG IMAGE DROP-IN: fallback site card (1200x630). When Kit's approved 1200x630 image lands at /assets/blog/when-the-chatbot-noticed-og.jpg, replace the URL in og:image, og:image:secure_url, twitter:image and the JSON-LD "image" below with https://www.texanoai.com/assets/blog/when-the-chatbot-noticed-og.jpg and update the alt text. -->
-  <meta property="og:image" content="https://www.texanoai.com/assets/og-share.jpg" />
-  <meta property="og:image:secure_url" content="https://www.texanoai.com/assets/og-share.jpg" />
+  <!-- Share image: Kit's approved Option B v3 OG crop, 1200x630. -->
+  <meta property="og:image" content="https://www.texanoai.com/assets/blog/when-the-chatbot-noticed-og.jpg" />
+  <meta property="og:image:secure_url" content="https://www.texanoai.com/assets/blog/when-the-chatbot-noticed-og.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="TexanoAI — a governor for how AI is engaged" />
+  <meta property="og:image:alt" content="An older man with grey hair in a navy sweater sits at a dark wooden desk at night, typing on a laptop, with a dark cup marked by gold kintsugi seams beside him." />
   <meta property="article:published_time" content="2026-12-11" />
   <meta property="article:modified_time" content="2026-12-11" />
   <meta property="article:author" content="Michael J. Long" />
@@ -35,11 +35,11 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="When the Chatbot Noticed: Language Changes, Stroke Signs, and Familiar AI Tools" />
   <meta name="twitter:description" content="A 60-year-old man in Jerusalem asked ChatGPT to fix a computer problem. As his messages broke, it told him to call emergency services. Doctors diagnosed a TIA." />
-  <meta name="twitter:image" content="https://www.texanoai.com/assets/og-share.jpg" />
-  <meta name="twitter:image:alt" content="TexanoAI — a governor for how AI is engaged" />
+  <meta name="twitter:image" content="https://www.texanoai.com/assets/blog/when-the-chatbot-noticed-og.jpg" />
+  <meta name="twitter:image:alt" content="An older man with grey hair in a navy sweater sits at a dark wooden desk at night, typing on a laptop, with a dark cup marked by gold kintsugi seams beside him." />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="essay.css?v=ship-18" />
-  <!-- JSON-LD IMAGE DROP-IN: "image".url is the fallback site card. Swap it to https://www.texanoai.com/assets/blog/when-the-chatbot-noticed-og.jpg when Kit's approved 1200x630 image lands. -->
+  <!-- Share image: Kit's approved Option B v3 OG crop, 1200x630. -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -69,7 +69,7 @@
   },
   "image": {
     "@type": "ImageObject",
-    "url": "https://www.texanoai.com/assets/og-share.jpg",
+    "url": "https://www.texanoai.com/assets/blog/when-the-chatbot-noticed-og.jpg",
     "width": 1200,
     "height": 630
   },
@@ -169,16 +169,14 @@
 }
   </script>
   <style>
-    /* This post only. No art yet: the hero stays plain navy until Kit's plate lands.
-       HERO IMAGE DROP-IN (16:9, 1920x1080 master; the 1200x630 crop is the OG card):
-       put the approved file at /assets/blog/when-the-chatbot-noticed-hero.jpg, then uncomment the three .hero.noticed rules below.
-    .hero.noticed{background-image:url("/assets/blog/when-the-chatbot-noticed-hero.jpg");background-position:center center;min-height:min(56vh,520px)}
-    .hero.noticed:after{background:rgba(14,22,40,.58)}
-    @media (max-width:640px){.hero.noticed{background-position:center 38%}}
-    */
-    .hero.plain{min-height:0}
-    .hero-figure{margin:0 0 22px}
-    .hero-figure .slot{aspect-ratio:16/9;width:100%;background:#0E1628;border:1px solid rgba(212,175,55,.35);border-radius:6px}
+    /* This post only. Hero: Kit's approved Option B v3 plate (1280x720), subject on the right, navy on the left.
+       Left-to-right scrim keeps the title crisp on the navy side and leaves the man and kintsugi cup clear on the right. */
+    .hero.noticed{background-image:url("/assets/blog/when-the-chatbot-noticed-hero.jpg");background-position:right center}
+    .hero.noticed:after{background:linear-gradient(90deg,#0E1628 0%,rgba(14,22,40,.78) 26%,rgba(14,22,40,.30) 46%,rgba(14,22,40,.06) 64%,transparent 80%)}
+    @media (max-width:640px){
+      .hero.noticed{background-position:100% center}
+      .hero.noticed:after{background:linear-gradient(180deg,rgba(14,22,40,.92) 0%,rgba(14,22,40,.80) 55%,rgba(14,22,40,.55) 100%)}
+    }
     cite{font-style:italic}
     article > header{margin:0}
     .sources li{overflow-wrap:anywhere}
@@ -206,7 +204,7 @@
     </nav>
     </div>
   </div>
-  <div class="hero plain">
+  <div class="hero noticed">
     <div class="hero-inner">
       <p class="eye">Essay · <time datetime="2026-12-11">11 December 2026</time> · Michael J. Long</p>
       <p class="hero-title">When the Chatbot Noticed: Language Changes, Stroke Signs, and Familiar AI Tools</p>
@@ -214,11 +212,6 @@
   </div>
   <div class="wrap">
     <p class="crumb"><a href="/">Home</a> · <a href="/blog/">Blog</a> · When the Chatbot Noticed: Language Changes, Stroke Signs, and Familiar AI Tools</p>
-    <!-- HERO FIGURE DROP-IN (16:9): when the approved image lands at /assets/blog/when-the-chatbot-noticed-hero.jpg, uncomment this figure and set the alt text Kit/Esther approve. Commented out now so the preview makes no image request.
-    <figure class="hero-figure">
-      <img src="/assets/blog/when-the-chatbot-noticed-hero.jpg" width="1920" height="1080" alt="" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px" />
-    </figure>
-    -->
     <div class="share" data-share data-url="https://www.texanoai.com/blog/when-the-chatbot-noticed.html" data-title="When the Chatbot Noticed: Language Changes, Stroke Signs, and Familiar AI Tools — Michael J. Long · TexanoAI" aria-label="Share this essay">
       <span>Share</span>
       <a data-share-x target="_blank" rel="noopener">X</a>
