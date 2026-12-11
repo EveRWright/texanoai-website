@@ -31,6 +31,10 @@
     .list a{color:#0E1628;font-weight:600;text-decoration:none}
     .list span{display:block;color:#6b5d45;font-size:13px;margin-top:3px}
     footer{background:#0E1628;color:#9aa3b2;text-align:center;padding:22px;font-size:13px}
+    /* Featured banner on wider screens: fit the plate to the banner height, anchored right, so the man and the kintsugi cup stay in frame. */
+    @media (min-width:641px){
+      a.card .banner{background-size:auto 100% !important;background-position:right center !important}
+    }
     /* Featured banner on phones: title on plain navy, the full 16:9 plate below it, fading in at the top. */
     @media (max-width:640px){
       a.card .banner{background-image:none !important;padding-bottom:50vw}
