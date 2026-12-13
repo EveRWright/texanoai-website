@@ -119,3 +119,12 @@ Enola's Hour 2 brief (texano-brain 5fc5f52), Michael's 12:12 AM CST go-ahead via
 - Anti-spam Option A: keep AJAX + _honey; no send under 8 s on the page; at least 3 real step moves and 3 real input events; consent box must be ticked by a real click/tap/key. A blocked send shows a friendly line and keeps answers.
 - Device storage: txai_intake_v2 expires after 14 days; Clear answers from this device on Step 6; Print or save a copy of my card (window.print, card only, no network).
 - Held: Registry webhook / FormSubmit-to-brief converter (Musk Step 5), Elena D1/D3/D6/D7 (brief_skills_learning kept; no timing telemetry), privacy.html, SKILL.md.
+
+## Stage 1 gate (Decision 3, ruled YES 2026-12-13 1:09 AM CST)
+- `stage1_gate.py`: pure stdlib, no I/O. `evaluate(submission)` runs G1-G10 from Aiyana's landing schema. Status is
+  `intake_received` only when all ten pass; otherwise `incomplete` with `route_to_aiyana: False`, `private_store_only: True`,
+  `queue_path: None` and the failed gate ids with reasons. `stage2_check()` allows Stage 2 only on Ethics Pulse `pass` or a named override.
+- Carrier is Option A only: on a full pass it emits the validated Zone A JSON and the target
+  `Brain/Queue/Intake_ZoneA/<intake_id>.json` (`commit_owner`: Eve or Enola). Option B (second mailbox) is rejected in code and tests.
+- Tests: `python3 -m unittest _notes/intake-v2/test_stage1_gate.py -v` from the repo root. Set `ZONEA_SCHEMA` (and have `jsonschema`) to also check against Aiyana's JSON file.
+- The form HTML and JS needed no change for the gate; the build output is untouched.
