@@ -36,7 +36,19 @@
   /* ---- Option A anti-spam (Eve-approved, Hour 2): keep AJAX + _honey; plus a dwell timer, a human-interaction gate,
      and a final check that the consent box was ticked by a real click/tap or key. No captcha, no third party. ---- */
   var T0 = Date.now(), MIN_DWELL_MS = 8000, human = { moves: 0, inputs: 0, consent: false };
-  ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function (e) { if (e.isTrusted) human.inputs++; }, { passive: true, capture: true }); });
+  ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function (e) { if (e.isTrusted) { human.inputs++; saveHuman(); } }, { passive: true, capture: true }); });
+  /* Hour 3 (Corin): the interaction counts survive a reload, Save and leave, and an EN/ES switch.
+     They live in their own localStorage key, not in the answers, so no new field is ever sent. */
+  var HKEY = "txai_intake_v2_h";
+  function saveHuman() { try { localStorage.setItem(HKEY, JSON.stringify({ m: human.moves, i: human.inputs, c: human.consent, ts: Date.now() })); } catch (x) {} }
+  function loadHuman() {
+    try {
+      var h = JSON.parse(localStorage.getItem(HKEY) || "null");
+      if (!h || !h.ts || Date.now() - h.ts > TTL_MS) return null;
+      return h;
+    } catch (x) { return null; }
+  }
+  function clearHuman() { try { localStorage.removeItem(HKEY); } catch (x) {} }
   function humanOk() { return Date.now() - T0 >= MIN_DWELL_MS && human.moves >= 3 && human.inputs >= 3 && human.consent; }
   var TTL_MS = 14 * 24 * 60 * 60 * 1000; // saved answers expire after 14 days
 
@@ -284,7 +296,7 @@
       var ok2 = kind === "check" ? e.target.checked : !!holder.querySelector("input:checked");
       if (ok2 && (holder.getAttribute("aria-invalid") === "true" || holder.querySelector('[aria-invalid="true"]'))) setErr(holder, kind === "radio" || kind === "scene" ? holder : e.target, "");
     }
-    if (e.target.name === "consent_privacy") human.consent = !!(e.target.checked && e.isTrusted !== false && human.inputs > 0);
+    if (e.target.name === "consent_privacy") { human.consent = !!(e.target.checked && e.isTrusted !== false && human.inputs > 0); saveHuman(); }
     // MMX: at most two picks; "Something else" opens its own small box
     var fs = e.target.closest("fieldset[data-max]");
     if (fs && e.target.type === "checkbox") {
@@ -322,14 +334,14 @@
     if (!b || !(form.contains(b) || progress.contains(b))) return;
     var act = b.getAttribute("data-act");
     var screen = b.closest(".screen");
-    if (e.isTrusted && (act === "next" || act === "start" || act === "back" || act === "edit" || act === "card" || act === "resume")) human.moves++;
+    if (e.isTrusted && (act === "next" || act === "start" || act === "back" || act === "edit" || act === "card" || act === "resume")) { human.moves++; saveHuman(); }
     if (act === "next") { e.preventDefault(); if (validate(screen)) show(state.reviewing && screen.id !== "s6" && b.hasAttribute("data-to-card") ? "s6" : nextOf(screen.id)); }
     else if (act === "back") { e.preventDefault(); show(prevOf(screen.id)); }
     else if (act === "card") { e.preventDefault(); if (validate(screen)) show("s6"); }
     else if (act === "start") { e.preventDefault(); show("path"); }
     else if (act === "resume") { e.preventDefault(); show(state.resumeTo || "s1"); }
     else if (act === "restart") {
-      e.preventDefault(); clearSaved(); form.reset(); state.order = {}; state.reviewing = false; state.path = "";
+      e.preventDefault(); clearSaved(); clearHuman(); form.reset(); state.order = {}; state.reviewing = false; state.path = "";
       placeChoices(); relabel(); document.getElementById("resume").hidden = true; show("path");
     }
     else if (act === "edit") { e.preventDefault(); show(b.getAttribute("data-goto")); }
@@ -337,7 +349,7 @@
     else if (act === "clear") {
       e.preventDefault();
       if (!window.confirm(form.getAttribute("data-msg-clear-confirm") || "")) return;
-      clearSaved(); form.reset(); state.order = {}; state.reviewing = false; state.path = "";
+      clearSaved(); clearHuman(); form.reset(); state.order = {}; state.reviewing = false; state.path = "";
       form.querySelectorAll(".own").forEach(function (x) { x.hidden = true; });
       placeChoices(); relabel(); syncOther(); syncNone();
       document.getElementById("resume").hidden = true; show("welcome"); try { localStorage.removeItem(KEY); } catch (x) {}
@@ -519,7 +531,7 @@
     }
     function goThanks() {
       try { sessionStorage.setItem("txai_intake_v2_preview_sends", String(1 + parseInt(sessionStorage.getItem("txai_intake_v2_preview_sends") || "0", 10))); } catch (x) {}
-      clearSaved(); try { sessionStorage.setItem(SENT, "1"); } catch (x) {} location.assign(thanksUrl);
+      clearSaved(); clearHuman(); try { sessionStorage.setItem(SENT, "1"); } catch (x) {} location.assign(thanksUrl);
     }
     if (PREVIEW_STUB || !ENDPOINT) {
       setTimeout(goThanks, reduce ? 50 : 500);
@@ -576,6 +588,17 @@
   try { history.scrollRestoration = "manual"; } catch (e) {}
   window.addEventListener("load", function () { if (window.scrollY < 200) window.scrollTo(0, 0); });
   var saved = wipeIfSent() ? null : load();
+  if (!saved) clearHuman();
+  else {
+    var hh = loadHuman();
+    if (hh) {
+      human.moves = hh.m || 0; human.inputs = hh.i || 0;
+      var cd = saved.data && saved.data.consent_privacy;
+      human.consent = !!hh.c && Array.isArray(cd) && cd.indexOf("yes") !== -1; // only if that same visit ticked it for real
+    }
+    // a returning visitor who was past the welcome already moved through the steps on this device
+    if (saved.screen && saved.screen !== "welcome") { human.moves = Math.max(human.moves, 3); human.inputs = Math.max(human.inputs, 3); }
+  }
   if (saved && saved.data) {
     state.order = saved.order || {};
     apply(saved.data);

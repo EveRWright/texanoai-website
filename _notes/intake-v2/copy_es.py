@@ -518,3 +518,28 @@ _rep(_S[7], "B", "pedírselo a dos personas por su nombre, agregar una línea de
 assert "Su mensaje a la persona dueña del lugar, sea su casero o un familiar, es amable," in _S[6]["setup"]
 _S[6]["setup"] = _S[6]["setup"].replace("Su mensaje a la persona dueña del lugar, sea su casero o un familiar, es amable,", "Usted le escribió a la persona dueña del lugar, sea su casero o un familiar. Su mensaje es amable,")
 
+
+# ==== Sol Hour 3 ES sign-off (2026-12-13): 7 fixes, signed off. ====
+C["pick2"] = "Elija hasta dos opciones, o déjela en blanco."
+C["pick1"] = "Elija una opción, o déjela en blanco."
+C["mmx_q"]["brief_mmx_context"] = (C["mmx_q"]["brief_mmx_context"][0], [(v, "En ambos" if v == "both" else l) for v, l in C["mmx_q"]["brief_mmx_context"][1]])
+C["mmx_q"]["brief_mmx_time"] = ("¿En qué momento del día siente más el peso del reloj?", C["mmx_q"]["brief_mmx_time"][1])
+C["vibe_pick"] = "Elija una opción (opcional)"
+C["next_lines"][2] = C["next_lines"][2].replace("Nada queda fijo.", "Nada es definitivo.")
+assert "Nada es definitivo." in C["next_lines"][2]
+_t3, _d3 = C["t_steps"][2]
+assert "Si algo no suena a usted, lo ajustamos en ese momento." in _d3
+C["t_steps"][2] = (_t3, _d3.replace("Si algo no suena a usted, lo ajustamos en ese momento.", "Si algo no refleja cómo es usted, lo ajustamos en ese momento."))
+_t2, _d2 = C["t_steps"][1]
+assert "dentro de [RESPONSE_WINDOW" in _d2
+C["t_steps"][1] = (_t2, _d2.replace("dentro de [RESPONSE_WINDOW", "en un plazo de [RESPONSE_WINDOW"))
+
+# ==== Visual patch (2026-12-13, Michael via Eve): unmistakable page identity. ES is Ada's draft for Sol. ====
+C["w_eyebrow"] = "TexanoAI · Primer paso de su Companion"
+C["w_ctx"] = "Su primer paso hacia su Companion: seis pasos cortos, unos 10 minutos. Sus respuestas forman su resumen, que nuestro equipo usa para diseñar su Companion de TexanoAI junto con usted."
+
+# ==== Hour 3 QA (Enola, 2026-12-13): ES eyebrow/title per Esther's Partner-in-lede catch; #s2 chip-first. Placeholders are Ada's draft for Sol. ====
+C["w_eyebrow"] = "TexanoAI · Primer paso"
+C["title"] = "Empiece con TexanoAI — Primer paso"
+C["s2a_ph"] = ["Unas palabras sobre ese día…", "Unas palabras sobre lo que le encanta…", "Unas palabras sobre lo que le gustaría tener a su lado…", "Algunas cosas de las que le gusta hablar…"]
+C["t_eyebrow"] = "TexanoAI · Primer paso"  # match the welcome eyebrow (Enola Hour 3 / Esther Partner-in-lede catch)

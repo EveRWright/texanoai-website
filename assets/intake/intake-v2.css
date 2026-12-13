@@ -262,3 +262,56 @@ blockquote.privacy cite{display:block;margin-top:6px;font:600 14px var(--ui);fon
 .mmx-q .hint{font-size:14px;margin:-2px 0 6px}
 .chips.compact .chip{min-height:44px;padding:6px 10px}
 @media (max-width:420px){.mmx-q{margin-bottom:12px}.chips.compact{gap:6px}.chips.compact .chip{font-size:14px}}
+
+/* ---- Visual patch (2026-12-13, Michael via Eve): preview banner in the texanoai.com brand; welcome identity line ---- */
+.preview-strip{background:var(--bg);color:var(--fg);border-bottom:1px solid rgba(212,175,55,.55);box-shadow:inset 0 -3px 0 rgba(212,175,55,.12);
+  font:700 12.5px/1.35 var(--ui);letter-spacing:.08em;padding:7px 12px}
+.hero .hero-ctx{margin:6px 0 0;max-width:34ch;font:500 15px/1.4 var(--ui);color:var(--fg);text-shadow:0 1px 8px rgba(14,22,40,.85)}
+@media (min-width:768px){.hero .hero-ctx{font-size:16px;max-width:30ch}}
+@media (max-width:767px){.hero .hero-title{font-size:clamp(24px,6.4vw,32px)}}
+
+/* ---- Full brand reset to the live texanoai.com homepage language (2026-12-13, Michael via Eve) ----
+   Same tokens as assets/site.css: --bg #0E1628, --gold #D4AF37, --gold-soft #E4C86A; Source Serif 4 / Source Sans 3 / Cinzel.
+   Kit hero framing (--hero-pos-*, 48% panel, scrims) is unchanged. */
+body{background:var(--bg);color:var(--fg)}
+.top{border-bottom:1px solid rgba(212,175,55,.32)}
+.eyebrow{color:var(--gold-soft);font-weight:600;letter-spacing:.18em}
+.btn{font-weight:600;font-size:15px;padding:13px 22px}
+.btn-ghost{border-color:rgba(212,175,55,.45);color:var(--gold-soft)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.lang{border-color:rgba(212,175,55,.45)}
+input[type=text],input[type=email],input[type=url],textarea,select{background:#0B1222;border-color:rgba(213,220,230,.5);color:var(--fg)}
+input::placeholder,textarea::placeholder{color:#A9B4C6}
+.chip,.choice{background:var(--surface);border-color:rgba(212,175,55,.4)}
+.chip:hover,.choice:hover{border-color:var(--gold-soft)}
+.chip:has(input:checked),.choice:has(input:checked){background:#2A2A22;border-color:var(--gold)}
+.ai-note,.fixed-line,.next-strip,blockquote.privacy,.resume,.leave-panel{background:var(--surface)}
+/* Step 6 summary card: parchment -> midnight navy with gold hairlines (screen only; print stays white below) */
+.card{background:var(--surface);color:var(--fg);border:1px solid rgba(212,175,55,.45);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.card h3{color:var(--gold-soft)}
+.card p,.card li{color:var(--fg)}
+.card .empty{color:#B8C2D1}
+.card .edit{color:var(--gold-soft)}
+.card .edit:focus-visible{outline-color:var(--gold-soft)}
+.card-group{border-top-color:rgba(212,175,55,.25)}
+.kind-fact{background:rgba(212,175,55,.18);color:var(--gold-soft)}
+.kind-assume{background:rgba(31,111,235,.22);color:#B9D3FF}
+.kind-project{background:rgba(170,140,220,.2);color:#DCCDF2}
+.kind-note{color:var(--muted)}
+@media print{
+  .card{background:#fff;color:#000;border:1px solid #999;box-shadow:none}
+  .card h3,.card .edit{color:#7A6418}
+  .card p,.card li{color:#1B1810}
+  .card .empty,.kind-note{color:#5A4E38}
+  .card-group{border-top-color:#DCD2BC}
+  .kind-fact{background:#E6DDC4;color:#4E3F10}
+  .kind-assume{background:#DCE6F2;color:#1E3A5C}
+  .kind-project{background:#E9E0F0;color:#47305C}
+}
+@media (min-width:768px) and (max-height:860px){
+  #welcome{padding-top:10px}
+  #welcome .hero{aspect-ratio:auto;height:min(56.25vw,calc(100svh - 372px));min-height:280px}
+  #welcome .hero{margin-bottom:12px}
+  #welcome .ai-note{padding:10px 14px}
+  #welcome .start-row{margin-top:12px}
+}

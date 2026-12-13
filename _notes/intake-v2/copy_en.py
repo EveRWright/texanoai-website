@@ -440,10 +440,10 @@ def _rep(sc, letter, old, new):
     raise KeyError(letter)
 _S = {s["n"]: s for s in SCENES}
 C.update({
- "title": "Start with TexanoAI — Partner Intake",
+ "title": "Start with TexanoAI — Build Intake",
  "desc": "Begin your work with TexanoAI: a short, human-read intake that shapes a companion built around your terms.",
  "skip": "Skip to the form", "t_skip": "Skip to main content",
- "w_eyebrow": "TexanoAI · Partner Intake", "t_eyebrow": "TexanoAI · Partner Intake",
+ "w_eyebrow": "TexanoAI · Build Intake", "t_eyebrow": "TexanoAI · Build Intake",
  "w_h1": "We start with you as a partner, not a profile.",
  "w_p": ["Most AI is built to agree with you. We sculpt a companion that walks beside you honestly — shaped from your own words and a few short scenes. Nothing here is scored, and there is nothing to pass. It takes about 10 minutes."],
  "w_human": "Nobody presses a button and hands you a result.",
@@ -531,3 +531,15 @@ _rep(_S[7], "B", "ask two people by name, add a cleanup line to the sign-up shee
 assert "Your message to the person who owns the place, a landlord or a relative, is kind," in _S[6]["setup"]
 _S[6]["setup"] = _S[6]["setup"].replace("Your message to the person who owns the place, a landlord or a relative, is kind,", "You wrote to the person who owns the place, a landlord or a relative. Your message is kind,")
 
+
+# ==== Visual patch (2026-12-13, Michael via Eve): unmistakable page identity at the top of the welcome screen. ====
+C["w_eyebrow"] = "TexanoAI · Companion Intake"
+C["w_ctx"] = "Your Companion Intake: six short steps, about 10 minutes. Your answers become your intake card, which our team uses to design your TexanoAI companion with you."
+
+# ==== Hour 3 QA (Enola, 2026-12-13): #s2 chip-first; brief placeholders on the "In your words" prompts. ====
+C["s2a_ph"] = ["A few words about that day…", "A few words about what you love…", "A few words about what you'd want beside you…", "A few things you love talking about…"]
+
+# ==== Michael's naming lock (12:43 AM CST via Eve, 2026-12-13): "Build Intake" on title, hidden h1, hero eyebrow, thanks eyebrow. ====
+C["title"] = "Start with TexanoAI — Build Intake"
+C["w_eyebrow"] = "TexanoAI · Build Intake"
+C["t_eyebrow"] = "TexanoAI · Build Intake"

@@ -8,7 +8,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import copy_en, copy_es
 
-V = "20261213a"  # one cache-bust key for the intake CSS/JS/art
+V = "20261213c"  # one cache-bust key for the intake CSS/JS/art
 ART = "/assets/intake/"
 # Scene sets per path: Esther's PATH_SCENES (69c8318), the one config list. Values are SCENES "n" ids.
 PATH_SCENES = {"work": [1, 2, 4, 3], "life": [6, 3, 7, 5], "both": [1, 6, 4, 5]}
@@ -230,7 +230,7 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
     wp = "".join(f"<p>{e(x)}</p>" for x in c["w_p"])
     wf = "".join(f'<p class="fixed-line">{e(x)}</p>' for x in c["w_fixed"])
     h += f'''<section class="screen" id="welcome" data-step="0"><div class="wrap wide">
-<div class="hero">{hero(c)}<div class="hero-in"><p class="eyebrow" aria-hidden="true">{e(c["w_eyebrow"])}</p><h2 class="hero-title">{e(c["w_h1"])}</h2></div></div>
+<div class="hero">{hero(c)}<div class="hero-in"><p class="eyebrow">{e(c["w_eyebrow"])}</p><h2 class="hero-title">{e(c["w_h1"])}</h2><p class="hero-ctx">{e(c["w_ctx"])}</p></div></div>
 <div class="resume" id="resume" hidden><p>{e(c["w_resume"])}</p><div class="nav-row"><button type="button" class="btn btn-primary" data-act="resume">{e(c["w_resume_go"])}</button><button type="button" class="btn btn-ghost" data-act="restart">{e(c["w_restart"])}</button></div></div>
 <div class="narrow"><div class="ai-note beat beat-2"><p>{e(c["ai_note"])}</p></div>
 <div class="nav-row start-row"><button type="button" class="btn btn-primary" data-act="start">{e(c["w_start"])}</button></div>
@@ -254,6 +254,8 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
          + nav(c, back=True))
     h += screen("s1", 1, S[0], b)
     # step 2
+    def promptp(name, t, q, ph):
+        return prompt(name, t, q).replace('autocapitalize="sentences">', 'autocapitalize="sentences" placeholder="' + e(ph) + '">')
     def prompt(name, t, q):
         fid = "f_" + name
         return f'<div class="field"><label for="{fid}"><span class="q-title">{e(t)}</span>{e(q)}<span class="opt">{e(c["optional"])}</span></label><textarea id="{fid}" name="{name}" rows="5" autocapitalize="sentences"></textarea></div>'
@@ -270,15 +272,15 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
         maxa = "" if single else ' data-max="2"'
         return f'<fieldset class="mmx-q"{maxa}><legend>{e(q)}</legend>{hint}{inner}{other}</fieldset>'
     b = (f'<p class="eyebrow">{e(S[1])}</p><h2>{e(c["s2_h"])}</h2><p class="lede">{e(c["s2_lede"])}</p><p class="note free-note">{e(c["free_note"])}</p>'
-         + f'<div class="s2a"><p class="eyebrow">{e(c["s2a_eyebrow"])}</p>'
-         + prompt("brief_memory_clear_day", c["p1_t"], c["p1_q"]) + prompt("brief_memory_loves", c["p2_t"], c["p2_q"]) + prompt("brief_memory_beside", c["p3_t"], c["p3_q"])
-         + field_text(c, "brief_memory_topics", c["topics_l"], attrs='autocapitalize="sentences"') + '</div>'
          + f'<div class="mmx"><p class="eyebrow">{e(c["mmx_eyebrow"])}</p><h3 class="mmx-h">{e(c["mmx_h"])}</h3><p class="lede">{e(c["mmx_p"])}</p><p class="note mmx-gloss">{e(c["mmx_gloss"])}</p>'
          + f'<h4 class="part">{e(c["mmx_part_a"])}</h4>'
          + mmxq("brief_mmx_motivation") + mmxq("brief_mmx_identity") + mmxq("brief_mmx_context", True) + mmxq("brief_mmx_time")
          + f'<div class="breath" aria-hidden="true"></div><h4 class="part">{e(c["mmx_part_b"])}</h4>'
          + mmxq("brief_pulse_under_load", True) + mmxq("brief_pulse_assumption_check", True)
          + '</div>'
+         + f'<div class="s2a"><p class="eyebrow">{e(c["s2a_eyebrow"])}</p>'
+         + promptp("brief_memory_clear_day", c["p1_t"], c["p1_q"], c["s2a_ph"][0]) + promptp("brief_memory_loves", c["p2_t"], c["p2_q"], c["s2a_ph"][1]) + promptp("brief_memory_beside", c["p3_t"], c["p3_q"], c["s2a_ph"][2])
+         + field_text(c, "brief_memory_topics", c["topics_l"], attrs='autocapitalize="sentences" placeholder="' + e(c["s2a_ph"][3]) + '"') + '</div>'
          + nav(c))
     h += screen("s2", 2, S[1], b)
     # step 3 intro + scenes
