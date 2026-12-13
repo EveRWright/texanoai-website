@@ -29,7 +29,7 @@ C = {
  "w_start": "Start",
  "w_resume": "Welcome back. Your answers are saved on this device.",
  "w_resume_go": "Pick up where I left off", "w_restart": "Start over",
- "hero_alt": "Eve, about 25, stands in a navy suit and turns toward the viewer with a warm smile, against a navy wall mended with a gold kintsugi seam.",
+ "hero_alt": "A dark midnight-navy room. A small round ceramic vessel, mended with thin gold kintsugi seams, sits on a walnut desk at lower right in warm side light.",
  # step 1
  "s1_h": "A few basics",
  "s1_lede": "So we know who you are and where you'll talk with your companion.",
@@ -307,7 +307,7 @@ _SC[5]["alt"] = "Two backpacks, a teddy bear and a phone on a table at night whi
 C["t_marks"] = "Built on TexanoAI's MMX™ and Ethics Pulse™: your companion is shaped around what you tell us."
 C["mem_notes"] = [
  "We aim not to have your companion keep guesses about your beliefs, politics, or health.",
- "Your Memory Core is built for you to hold, not for us to farm. To ask about what's kept, write to eve@texanoai.com.",
+ "Your Living Memory is built for you to hold, not for us to farm. To ask about what's kept, write to eve@texanoai.com.",
 ]
 _old = "it won't change a right answer just to agree with you."
 assert _old in C["card_fixed"][1]
@@ -329,7 +329,6 @@ C["req_key"] = "Fields marked * are required."
 C["withdraw_pre"] = "Changed your mind? To withdraw your intake or have it deleted, email"
 C["paths_link"] = "See the paths and what happens next"
 # ---- Esther, AI disclosure (April H2), 2026-12-04 5:10 PM, verbatim ----
-C["ai_note"] = "A quick word first: Eve is AI, a trained integration, not a person. She'll walk you through this, and a real person on our team reads every card."
 
 # ---- Evita hedge 2026-12-04 5:24 PM (via Eve) ----
 assert "will bring it up again" in C["card_fixed"][1]

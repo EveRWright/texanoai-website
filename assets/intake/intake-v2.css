@@ -6,7 +6,7 @@
 @font-face{font-family:"Cinzel";font-style:normal;font-weight:600 700;font-display:swap;src:url(/assets/intake/fonts/cinzel-latin.woff2) format("woff2")}
 :root{
   /* Hero slot: swap = drop new files + change these two values */
-  --hero-pos-phone:55% 55%;--hero-pos-wide:70% 40%;
+  --hero-pos-phone:50% 50%;--hero-pos-wide:70% 50%;
   --bg:#0E1628;--surface:#162038;--raised:#1E2A48;--gold:#D4AF37;--gold-soft:#E4C86A;
   --fg:#F5F7FA;--muted:#D5DCE6;--ink:#16120C;--err:#FF9B8A;--ok:#9FD8B0;
   --display:"Cinzel",Georgia,serif;--read:"Source Serif 4",Georgia,"Times New Roman",serif;--ui:"Source Sans 3",Helvetica,Arial,sans-serif;
@@ -190,7 +190,6 @@ blockquote.privacy cite{display:block;margin-top:6px;font:600 14px var(--ui);fon
 .req-key{font:500 15px/1.4 var(--ui);color:var(--muted);margin:-6px 0 16px}
 .req-key .req{margin:0 2px 0 0}
 .withdraw a{display:inline-flex;align-items:center;min-height:44px}
-.ai-note{background:var(--raised);border:1px solid var(--gold);border-radius:var(--r);padding:14px 16px;margin:0 0 18px;font:600 17px/1.5 var(--ui);color:var(--fg)}
 
 /* In-house MMX / Ethics Pulse block (s2). */
 .mmx{margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--line, rgba(243,234,216,.18))}
@@ -211,9 +210,6 @@ blockquote.privacy cite{display:block;margin-top:6px;font:600 14px var(--ui);fon
 /* welcome: three beats, Start right after the AI note */
 #welcome .hero{margin-bottom:18px}
 #welcome .beat-1 p{margin:0 0 12px}
-#welcome .ai-note{margin:0 0 4px}
-#welcome .ai-note p{margin:0}
-#welcome .ai-note p+p{margin-top:6px;font-weight:500}
 #welcome .start-row{margin-top:16px;margin-bottom:8px}
 /* step 2: open prompts first, then a compact chip grid */
 .s2a .field{margin-bottom:16px}
@@ -285,7 +281,7 @@ input::placeholder,textarea::placeholder{color:#A9B4C6}
 .chip,.choice{background:var(--surface);border-color:rgba(212,175,55,.4)}
 .chip:hover,.choice:hover{border-color:var(--gold-soft)}
 .chip:has(input:checked),.choice:has(input:checked){background:#2A2A22;border-color:var(--gold)}
-.ai-note,.fixed-line,.next-strip,blockquote.privacy,.resume,.leave-panel{background:var(--surface)}
+.fixed-line,.next-strip,blockquote.privacy,.resume,.leave-panel{background:var(--surface)}
 /* Step 6 summary card: parchment -> midnight navy with gold hairlines (screen only; print stays white below) */
 .card{background:var(--surface);color:var(--fg);border:1px solid rgba(212,175,55,.45);box-shadow:0 12px 40px rgba(0,0,0,.35)}
 .card h3{color:var(--gold-soft)}
@@ -312,6 +308,16 @@ input::placeholder,textarea::placeholder{color:#A9B4C6}
   #welcome{padding-top:10px}
   #welcome .hero{aspect-ratio:auto;height:min(56.25vw,calc(100svh - 372px));min-height:280px}
   #welcome .hero{margin-bottom:12px}
-  #welcome .ai-note{padding:10px 14px}
   #welcome .start-row{margin-top:12px}
+}
+
+/* ---- Concept B hero (Michael's lock 2026-12-13 1:17 AM CST): Night Desk & Kintsugi Vessel ----
+   Wide: the copy sits in the left 48% navy negative space; vessel + walnut desk sit lower-right (no overlap).
+   Phone: copy first on midnight navy, then the vessel/desk strip below it, so there is zero text collision in EN and ES. */
+@media (max-width:767px){
+  #welcome .hero{aspect-ratio:auto;max-height:none;display:flex;flex-direction:column;background:#0E1628}
+  #welcome .hero .hero-in{position:static;order:1;background:none;padding:16px 18px 6px}
+  #welcome .hero picture{order:2;position:relative;height:auto;aspect-ratio:920/470}
+  #welcome .hero picture::before{content:"";position:absolute;left:0;right:0;top:0;height:48px;z-index:1;pointer-events:none;background:linear-gradient(180deg,#0E1628 0%,rgba(14,22,40,0) 100%)}
+  #welcome .hero img{height:100%}
 }

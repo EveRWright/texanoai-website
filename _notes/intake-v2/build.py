@@ -8,14 +8,16 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import copy_en, copy_es
 
-V = "20261213c"  # one cache-bust key for the intake CSS/JS/art
+V = "20261213d"  # one cache-bust key for the intake CSS/JS/art
 ART = "/assets/intake/"
 # Scene sets per path: Esther's PATH_SCENES (69c8318), the one config list. Values are SCENES "n" ids.
 PATH_SCENES = {"work": [1, 2, 4, 3], "life": [6, 3, 7, 5], "both": [1, 6, 4, 5]}
 PATHS = PATH_SCENES
 # ---- Hero slot: the only place hero files are named. Swap = drop files, change these + the two CSS vars. ----
-HERO = {"phone": "2026-12-05_Intake_Hero_OptB_Phone_v2_Kit", "phone_wh": (1080, 1350),
-        "wide": "2026-12-05_Intake_Hero_OptB_Wide_v2_Kit", "wide_wh": (1920, 1080)}
+# Concept B "Night Desk & Kintsugi Vessel" (Michael's lock 2026-12-13 1:17 AM CST). Phone art = crop of the same master (x 1000-1920, y 440-910)
+# stacked under the copy on phones (CSS) so the vessel and desk can never sit under the text.
+HERO = {"phone": "2026-12-13_intake_v2_hero_B_night_desk_vessel_phone", "phone_wh": (920, 470),
+        "wide": "2026-12-13_intake_v2_hero_B_night_desk_vessel", "wide_wh": (1920, 1080)}
 
 def e(s): return html.escape(s, quote=True)
 
@@ -232,7 +234,7 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
     h += f'''<section class="screen" id="welcome" data-step="0"><div class="wrap wide">
 <div class="hero">{hero(c)}<div class="hero-in"><p class="eyebrow">{e(c["w_eyebrow"])}</p><h2 class="hero-title">{e(c["w_h1"])}</h2><p class="hero-ctx">{e(c["w_ctx"])}</p></div></div>
 <div class="resume" id="resume" hidden><p>{e(c["w_resume"])}</p><div class="nav-row"><button type="button" class="btn btn-primary" data-act="resume">{e(c["w_resume_go"])}</button><button type="button" class="btn btn-ghost" data-act="restart">{e(c["w_restart"])}</button></div></div>
-<div class="narrow"><div class="ai-note beat beat-2"><p>{e(c["ai_note"])}</p></div>
+<div class="narrow">
 <div class="nav-row start-row"><button type="button" class="btn btn-primary" data-act="start">{e(c["w_start"])}</button></div>
 <div class="beat beat-1">{wp}<p>{e(c["w_human"])}</p></div><div class="beat beat-3">{wf}</div><p class="note">{e(c["w_time"])}</p></div>
 </div></section>

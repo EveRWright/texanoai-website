@@ -29,7 +29,7 @@ C = {
  "w_start": "Empezar",
  "w_resume": "Qué bueno verle de nuevo. Sus respuestas están guardadas en este aparato.",
  "w_resume_go": "Seguir donde me quedé", "w_restart": "Empezar de nuevo",
- "hero_alt": "Eve, de unos 25 años, de traje azul marino, se vuelve hacia quien la mira con una sonrisa cálida, frente a una pared azul marino reparada con una veta de oro, al estilo kintsugi.",
+ "hero_alt": "Un cuarto oscuro azul medianoche. Una pequeña vasija de cerámica, reparada con finas vetas doradas de kintsugi, descansa sobre un escritorio de nogal en la parte inferior derecha, bajo una cálida luz lateral.",  # draft ES (Sol quick check)
  "s1_h": "Lo básico",
  "s1_lede": "Para saber quién es y dónde va a hablar con su compañero.",
  "name_l": "¿Cómo le llamamos?", "name_err": "Díganos cómo llamarle.",
@@ -186,7 +186,6 @@ C["mem_opts"][0] = ("how_said", "Cómo le gusta que le digan las cosas (ritmo, f
 C["card_fixed"] = [x for x in C["card_fixed"] if "ajustarla" not in x]
 C["free_note"] = "Omita lo que prefiera no tener en su tarjeta."
 # ---- AI disclosure: machine-drafted from Esther's EN for Sol ----
-C["ai_note"] = "Primero, algo importante: Eve es IA, una integración entrenada, no una persona. Ella le guía en esto, y una persona real de nuestro equipo lee cada tarjeta."
 
 # ---- Sol, ES review 2026-12-04 (texano-brain 59e202e + b728aa7), applied verbatim. Rows 69-71 (Scene 1) HELD for Michael. ----
 _SCN = {s["n"]: s for s in SCENES}
@@ -209,7 +208,7 @@ C["w_fixed"][0] = "Esto no es una evaluación clínica ni un diagnóstico. No es
 C["w_fixed"][1] = "Lo que comparte es la base para armar su Companion. No es su Companion. Su Companion conserva su propio carácter, y la pluma sigue siendo suya."  # row 10
 C["w_time"] = "Seis pasos cortos, unos 10 minutos. Sus respuestas se guardan en este dispositivo mientras avanza."  # row 11
 C["w_resume"] = "Qué gusto que haya vuelto. Sus respuestas están guardadas en este dispositivo."  # row 12
-C["hero_alt"] = "Eve, de unos 25 años, de traje azul marino, se vuelve hacia quien la mira con una sonrisa cálida, frente a una pared azul marino reparada con una veta de oro, al estilo kintsugi."
+C["hero_alt"] = "Un cuarto oscuro azul medianoche. Una pequeña vasija de cerámica, reparada con finas vetas doradas de kintsugi, descansa sobre un escritorio de nogal en la parte inferior derecha, bajo una cálida luz lateral."  # draft ES (Sol quick check)
 C["s1_lede"] = "Para saber quién es y dónde va a hablar con su Companion."  # row 14
 C["name_l"] = "¿Cómo quiere que le digamos?"  # row 15
 C["name_err"] = "Díganos cómo quiere que le digamos."  # row 16
@@ -291,7 +290,7 @@ _sopt(_SCN[5], "C", 2, "Puede que el ahorro no se sostenga. Ponga los dos días 
 ALT[4] = "Dos mochilas, un osito de peluche y un teléfono sobre una mesa, de noche, mientras un avión cruza la ventana."  # row 96
 
 # ---- Eve preview call 2026-12-04 5:15 PM (Michael may change): the card is "Su resumen" in ES (masculine). ----
-# Keys touched (swap back here): steps[5], to_card, s5_lede, s6_h, t_next[0] (Sol's exact text), t_next[2], free_note, ai_note.
+# Keys touched (swap back here): steps[5], to_card, s5_lede, s6_h, t_next[0] (Sol's exact text), t_next[2], free_note.
 C["steps"][5] = "Su resumen"
 C["to_card"] = "Volver a mi resumen"
 C["s5_lede"] = C["s5_lede"].replace("antes de su tarjeta.", "antes de su resumen.")
@@ -299,15 +298,13 @@ C["s6_h"] = "Su resumen"
 C["t_next"][0] = "Va a recibir su resumen: un resumen corto, en palabras sencillas, que muestra cómo vamos a trabajar con usted. Si algo no le parece bien, puede ajustarlo."
 C["t_next"][2] = C["t_next"][2].replace("su tarjeta", "su resumen")
 C["free_note"] = C["free_note"].replace("en su tarjeta", "en su resumen")
-C["ai_note"] = C["ai_note"].replace("lee cada tarjeta", "lee cada resumen")
 
 # ---- Sol, ES addendum 2026-12-04 (texano-brain c4c7493), verbatim. Evita cleared the six EVITA rows (5:24 PM via Eve). ----
 C["t_marks"] = "Basado en MMX™ y Ethics Pulse™ de TexanoAI: su Companion toma forma a partir de lo que usted nos cuenta."
 C["mem_notes"][0] = "Procuramos que su Companion no guarde suposiciones sobre sus creencias, sus ideas políticas ni su salud."
-C["mem_notes"][1] = "Su Núcleo de Memoria (Memory Core) está hecho para que usted lo tenga en sus manos, no para que nosotros lo explotemos. Si quiere preguntar qué se guarda, escriba a eve@texanoai.com."
+C["mem_notes"][1] = "Su Living Memory está hecha para que usted la tenga en sus manos, no para que nosotros la explotemos. Si quiere preguntar qué se guarda, escriba a eve@texanoai.com."
 C["card_fixed"][0] = "Esto define cómo le habla su Companion. Aun así, le dice la verdad."
 C["card_fixed"][1] = "Eso vale en cualquier ajuste. Si algo cambia o hay más en juego, su Companion lo va a mencionar otra vez, aunque ya lo haya dicho. Y si usted pregunta “¿seguro?”, está hecho para no cambiar una respuesta correcta solo para darle la razón."
-C["ai_note"] = "Antes que nada: Eve es una inteligencia artificial (IA), una integración entrenada, no una persona. Le va a explicar cada paso, y una persona real de nuestro equipo lee cada resumen."
 C["free_note"] = "Puede saltarse lo que prefiera no tener en su resumen."
 C["withdraw_pre"] = "¿Cambió de opinión? Para retirar su formulario o pedir que lo borremos, escriba a"
 C["withdraw_subject"] = "Retirar o borrar mi formulario (Intake withdrawal / delete)"
@@ -420,7 +417,7 @@ C.update({
  # Sol final (2026-12-13)
  "preview_strip": "Solo vista previa · no es el sitio en vivo · al enviar, su resumen puede llegar a nuestro equipo",
  "preview_note": "Esta vista previa puede enviar su resumen a nuestro equipo. Si está haciendo una prueba, escriba EVE_SMOKE en el campo de nombre.",
- "hero_alt": "Eve, de unos 25 años y de traje azul marino, se gira hacia quien la mira con una sonrisa cálida, frente a una pared azul marino reparada con una veta dorada de kintsugi.",
+ "hero_alt": "Un cuarto oscuro azul medianoche. Una pequeña vasija de cerámica, reparada con finas vetas doradas de kintsugi, descansa sobre un escritorio de nogal en la parte inferior derecha, bajo una cálida luz lateral.",  # draft ES (Sol quick check)
  "title": "Primer paso: su Companion — TexanoAI",
  "w_eyebrow": "Primer paso · Companion", "t_eyebrow": "Primer paso · Companion",
  # Sol f697499 (CONFIRMED)
