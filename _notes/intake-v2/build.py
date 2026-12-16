@@ -8,7 +8,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import copy_en, copy_es
 
-V = "20261213d"  # one cache-bust key for the intake CSS/JS/art
+V = "20261216a"  # one cache-bust key for the intake CSS/JS/art
 ART = "/assets/intake/"
 # Scene sets per path: Esther's PATH_SCENES (69c8318), the one config list. Values are SCENES "n" ids.
 PATH_SCENES = {"work": [1, 2, 4, 3], "life": [6, 3, 7, 5], "both": [1, 6, 4, 5]}
@@ -227,15 +227,15 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
           '    <input type="hidden" name="intake_ref" id="intake_ref" value="" />\n'
           '    <input type="hidden" name="brief_open_blank" value="" />\n'
           '    <input type="hidden" name="submitted_at" value="" />\n'
-          '    <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />\n')
+          )
     # welcome
     wp = "".join(f"<p>{e(x)}</p>" for x in c["w_p"])
     wf = "".join(f'<p class="fixed-line">{e(x)}</p>' for x in c["w_fixed"])
     h += f'''<section class="screen" id="welcome" data-step="0"><div class="wrap wide">
 <div class="hero">{hero(c)}<div class="hero-in"><p class="eyebrow">{e(c["w_eyebrow"])}</p><h2 class="hero-title">{e(c["w_h1"])}</h2><p class="hero-ctx">{e(c["w_ctx"])}</p></div></div>
 <div class="resume" id="resume" hidden><p>{e(c["w_resume"])}</p><div class="nav-row"><button type="button" class="btn btn-primary" data-act="resume">{e(c["w_resume_go"])}</button><button type="button" class="btn btn-ghost" data-act="restart">{e(c["w_restart"])}</button></div></div>
-<div class="narrow">
 <div class="nav-row start-row"><button type="button" class="btn btn-primary" data-act="start">{e(c["w_start"])}</button></div>
+<div class="narrow">
 <div class="beat beat-1">{wp}<p>{e(c["w_human"])}</p></div><div class="beat beat-3">{wf}</div><p class="note">{e(c["w_time"])}</p></div>
 </div></section>
 '''
@@ -348,7 +348,7 @@ def intake(c, scenes, alts, out_path, canonical, lang_href):
          + f'<p class="send-status" id="send-status" role="status" aria-live="polite" tabindex="-1"></p><p class="preview-note">{e(c["preview_note"])}</p>'
          + f'<p class="clear-row"><button type="button" class="btn-link" data-act="clear">{e(c["clear_btn"])}</button></p>')
     h += screen("s6", 6, S[5], b)
-    h += '  </form>\n  </main>\n' + footer(c) + f'  <script src="/assets/intake/intake-v2.js?v={V}" defer></script>\n</body>\n</html>\n'
+    h += '    <div class=\"sr-only\" aria-hidden=\"true\"><input type=\"text\" name=\"_honey\" tabindex=\"-1\" autocomplete=\"off\" readonly /></div>\n  </form>\n  </main>\n' + footer(c) + f'  <script src="/assets/intake/intake-v2.js?v={V}" defer></script>\n</body>\n</html>\n'
     write(out_path, h)
 
 def thanks(c, out_path, canonical, lang_href):

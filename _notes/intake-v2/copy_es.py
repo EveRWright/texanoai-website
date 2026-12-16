@@ -540,3 +540,6 @@ C["w_eyebrow"] = "TexanoAI · Primer paso"
 C["title"] = "Empiece con TexanoAI — Primer paso"
 C["s2a_ph"] = ["Unas palabras sobre ese día…", "Unas palabras sobre lo que le encanta…", "Unas palabras sobre lo que le gustaría tener a su lado…", "Algunas cosas de las que le gusta hablar…"]
 C["t_eyebrow"] = "TexanoAI · Primer paso"  # match the welcome eyebrow (Enola Hour 3 / Esther Partner-in-lede catch)
+
+# ==== Start button label: the ONE place per language to change it (Michael has not picked the final wording yet; current text kept). ====
+C["w_start"] = "Empezar mi resumen"

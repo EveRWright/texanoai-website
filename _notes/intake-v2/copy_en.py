@@ -542,3 +542,6 @@ C["s2a_ph"] = ["A few words about that day…", "A few words about what you love
 C["title"] = "Start with TexanoAI — Build Intake"
 C["w_eyebrow"] = "TexanoAI · Build Intake"
 C["t_eyebrow"] = "TexanoAI · Build Intake"
+
+# ==== Start button label: the ONE place per language to change it (Michael has not picked the final wording yet; current text kept). ====
+C["w_start"] = "Start my card"

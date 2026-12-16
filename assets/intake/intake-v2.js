@@ -50,6 +50,14 @@
   }
   function clearHuman() { try { localStorage.removeItem(HKEY); } catch (x) {} }
   function humanOk() { return Date.now() - T0 >= MIN_DWELL_MS && human.moves >= 3 && human.inputs >= 3 && human.consent; }
+  function humanStrong() { return human.moves >= 3 && human.inputs >= 3; }
+  // Consent counts as a real tick when the box is checked and this visit had real interaction. The earlier rule also
+  // needed the change event's isTrusted flag and a saved flag, which could leave a visibly checked box "not consented"
+  // after a reload or a restored session, and the send was then refused.
+  function syncConsent() {
+    var c = form.elements.consent_privacy;
+    if (c && c.checked && (human.inputs > 0 || human.moves > 0)) human.consent = true;
+  }
   var TTL_MS = 14 * 24 * 60 * 60 * 1000; // saved answers expire after 14 days
 
   function t(el, key) { return el.getAttribute("data-msg-" + key) || form.getAttribute("data-msg-" + key) || ""; }
@@ -296,7 +304,7 @@
       var ok2 = kind === "check" ? e.target.checked : !!holder.querySelector("input:checked");
       if (ok2 && (holder.getAttribute("aria-invalid") === "true" || holder.querySelector('[aria-invalid="true"]'))) setErr(holder, kind === "radio" || kind === "scene" ? holder : e.target, "");
     }
-    if (e.target.name === "consent_privacy") { human.consent = !!(e.target.checked && e.isTrusted !== false && human.inputs > 0); saveHuman(); }
+    if (e.target.name === "consent_privacy") { human.consent = !!e.target.checked && (e.isTrusted !== false || human.inputs > 0 || human.moves > 0); saveHuman(); }
     // MMX: at most two picks; "Something else" opens its own small box
     var fs = e.target.closest("fieldset[data-max]");
     if (fs && e.target.type === "checkbox") {
@@ -510,8 +518,13 @@
       status.textContent = msg; status.classList.add("is-error"); status.setAttribute("role", "alert");
       status.setAttribute("tabindex", "-1"); try { status.focus(); } catch (x) {}
     }
-    if (form.elements._honey && form.elements._honey.value) return; // bots fill the hidden field; people never see it
-    if (!humanOk()) { fail(form.getAttribute("data-msg-spam-wait")); return; }
+    // Anti-spam never fails silently (Safari submit bug, 2026-12-16): every blocked send shows a message.
+    // The honeypot no longer blocks on its own: Safari autofill can fill a hidden text field, and the old silent
+    // return then dropped a real person's send with no message, no POST and no thank-you page.
+    // A filled honeypot still counts as a bot signal: the send goes ahead only if the human-interaction gate passed.
+    syncConsent();
+    var honeyFilled = !!(form.elements._honey && form.elements._honey.value);
+    if (!humanOk() || (honeyFilled && !humanStrong())) { fail(form.getAttribute("data-msg-spam-wait")); return; }
     if (status) { status.classList.remove("is-error"); status.setAttribute("role", "status"); }
     sending = true;
     var btn = form.querySelector('button[type="submit"]');
@@ -537,9 +550,22 @@
       setTimeout(goThanks, reduce ? 50 : 500);
       return;
     }
-    fetch(ENDPOINT, { method: "POST", body: payload(), headers: { Accept: "application/json" } })
-      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); goThanks(); })
+    // Safari can leave a fetch pending forever on a stalled connection; give up after 20 s and show the error.
+    var ctl = (typeof AbortController === "function") ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+    fetch(ENDPOINT, { method: "POST", body: payload(), headers: { Accept: "application/json" }, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        clearTimeout(timer);
+        if (!r.ok) throw new Error(String(r.status));
+        // FormSubmit answers JSON {success:"true"|"false"}. A 200 with success "false" is a failed send: stay and say so.
+        return r.text().then(function (txt) {
+          var j = null; try { j = JSON.parse(txt); } catch (x) {}
+          if (j && (j.success === "false" || j.success === false)) throw new Error("formsubmit: " + String(j.message || "not accepted"));
+        });
+      })
+      .then(function () { goThanks(); })
       .catch(function () {
+        clearTimeout(timer);
         sending = false; btn.disabled = false; btn.removeAttribute("aria-disabled");
         btn.textContent = btn.getAttribute("data-label");
         fail(form.getAttribute("data-msg-sendfail"));

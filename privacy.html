@@ -4,6 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Privacy — TexanoAI</title>
+  <!-- DRAFT for Michael's approval (draft branch only, 2026-12-16). Not for live. -->
+  <meta name="robots" content="noindex,nofollow" />
   <meta name="description" content="We don’t sell your information. Intake is used to sculpt your companion. TexanoAI privacy." />
   <meta name="theme-color" content="#0E1628" />
   <link rel="canonical" href="https://www.texanoai.com/privacy.html" />
@@ -55,6 +57,8 @@
       <h1>Privacy</h1>
     </section>
     <div class="prose">
+    <!-- DRAFT banner: preview only. Remove before any live publish. -->
+    <p class="note" style="border:1px solid #D4AF37;padding:10px 14px;margin:16px 0"><strong>Draft for review.</strong> This revised privacy page describes the Build Intake preview. It is not published on the live site.</p>
       <p>TexanoAI treats personal data as belonging to the human — not as fuel for engagement optimization.</p>
       <p>We don’t sell your information. We don’t use it to remarket to you.</p>
       <p>What you tell us in intake is used to sculpt your companion. That’s the point of the form. A human reads it. Nobody hits “generate companion.”</p>
@@ -65,6 +69,28 @@
         <li>This is not therapy. You have to be 18.</li>
         <li>Questions: <a href="mailto:contact@texanoai.com">contact@texanoai.com</a></li>
       </ul>
+      <!-- ===== DRAFT section: Build Intake (intake v2). Every statement below is taken from the intake v2 code on this branch
+           (intake-v2.html, assets/intake/intake-v2.js) unless marked "assumption". ===== -->
+      <h2>Build Intake (preview)</h2>
+      <p>The Build Intake form asks for the following. Fields marked required on the form are your name, your email address, the 18-or-older confirmation, and the consent box before sending.</p>
+      <ul>
+        <li>Your name, your email address, and, if you choose, your state or country.</li>
+        <li>What you would like help with (work, life, or both), the AI tool and device you use, and other tools you use.</li>
+        <li>Your answers to optional questions about what moves you, what matters to you, and how you would like a companion to respond in short scenes. Some answers are short written notes in your own words.</li>
+        <li>A preferred name, style, and picture notes for your companion, if you choose to share them.</li>
+        <li>Your confirmation that you are 18 or older, and your consent to send your answers.</li>
+        <li>Technical details added when you send: the form version, the language, the time you sent it, which optional questions were left blank, and an invitation reference if your link included one.</li>
+      </ul>
+      <p>Before you send, your answers are saved only in your own browser on your device, so you can leave and come back. They expire after 14 days, and you can clear them at any time with “Clear answers from this device.” Nothing is sent to us until you press Send.</p>
+      <p>When you press Send, the form sends your answers through FormSubmit, a form-delivery service, which delivers them by email to the TexanoAI intake inbox, with copies to the team inboxes that receive intake. FormSubmit handles the delivery on our behalf.</p>
+      <!-- assumption: FormSubmit's own retention, storage location, and terms are not verified here. Confirm with FormSubmit's published terms before publishing. -->
+      <!-- assumption: the receiving inboxes are intake@ plus the two copied addresses in the form's hidden _cc field (michael@ and eve@ at texanoai.com). Confirm which inboxes are in active use before publishing. -->
+      <p>A hidden anti-spam field and simple checks in your browser (time on the page and normal interaction) help keep automated submissions out. They do not track you across sites.</p>
+      <!-- assumption: "do not track you across sites" describes the intake form's own code only; the site also loads Plausible analytics, which is described elsewhere if at all. Confirm wording. -->
+      <p>A person on our team reads every card. We use your answers to shape your companion with you. We do not sell your information.</p>
+      <p>Questions about your intake: <a href="mailto:contact@texanoai.com">contact@texanoai.com</a>.</p>
+      <!-- assumption: retention period for received intake emails, and how deletion requests are handled, are not stated anywhere in the code or the current page. Not invented here. Needs Michael's decision. -->
+      <!-- ===== end DRAFT section ===== -->
       <p class="note">This is how we work. We can tighten the legal form as the company grows. It is not a substitute for advice about your own situation.</p>
     </div>
     <footer>
