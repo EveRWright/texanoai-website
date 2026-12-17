@@ -40,12 +40,6 @@
       a.card .banner{background-image:none !important;padding-bottom:50vw}
       a.card .banner:after{background:url('/assets/blog/when-the-chatbot-noticed-hero.jpg') right bottom / 100% auto no-repeat;top:auto;height:56.25vw;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
     }
-    /* DRAFT: until Kit's mast lands, keep the new featured banner plain navy on phones.
-       (Class selector, because the Netlify preview serves pretty URLs and drops .html from hrefs.) The Dec 11 phone rule above paints when-the-chatbot-noticed-hero.jpg under a.card .banner. Remove/replace when the new plate is tuned. */
-    @media (max-width:640px){
-      a.card.featured-redbutton .banner{padding-bottom:0}
-      a.card.featured-redbutton .banner:after{background:#0E1628;top:0;height:auto;-webkit-mask-image:none;mask-image:none}
-    }
   </style>
   <link rel="stylesheet" href="/assets/nav-guides.css?v=20261203" />
   <script src="/assets/nav-guides.js?v=20261203" defer></script>
@@ -74,34 +68,20 @@
     <p class="eyebrow">TexanoAI™ · writing</p>
     <h1>Essays</h1>
     <p style="max-width:62ch;line-height:1.65;color:#3d3428">Share the URL. Follow the <a href="feed.xml" style="color:#8a7020">RSS feed</a>. Notes go to a human mailbox — not a live comment thread.</p>
-    <!-- DRAFT OPTION, PENDING MICHAEL: newest post takes the /blog/ featured banner (Dec 4 and Dec 11 pattern).
-         IMAGE SLOT (Kit): featured banner uses the post masthead /assets/blog/the-new-red-button-mast.jpg (1920x1080). Plain navy until it lands.
-         The Dec 11 plate-specific crop rules above (a.card .banner ...) stay until the new plate's crop is tuned.
-         If Michael keeps "When the Chatbot Noticed" featured, restore the original card below. -->
-    <a class="card featured-redbutton" href="the-new-red-button.html">
-      <div class="banner" style="background-image:none">
+    <!-- DEFAULT until Michael decides (Eve follow-up, 17 Dec 2026): the new post is NOT featured. Dec 11 featured banner restored from the held copy. -->
+    <a class="card" href="when-the-chatbot-noticed.html">
+      <div class="banner" style="background-image:url('/assets/blog/when-the-chatbot-noticed-hero.jpg');background-position:right center">
         <div class="txt">
-          <p class="eyebrow" style="color:#E4C86A">Featured · 17 December 2026</p>
-          <h2>The New Red Button: What the Miami G20 Missed About Human Control</h2>
-          <p>Description placeholder: from the stamped draft or Esther.</p>
+          <p class="eyebrow" style="color:#E4C86A">Featured · 11 December 2026</p>
+          <h2>When the Chatbot Noticed: Language Changes, Stroke Signs, and Familiar AI Tools</h2>
+          <p>A 60-year-old man in Jerusalem opened ChatGPT to fix a computer problem. The conversation was not about health.</p>
         </div>
       </div>
     </a>
-    <!-- HELD (draft option, pending Michael): the previous featured card, "When the Chatbot Noticed", kept here intact.
-         Restore it in place of the card above only if Michael keeps the Dec 11 post featured.
-        <a class="card" href="when-the-chatbot-noticed.html">
-          <div class="banner" style="background-image:url('/assets/blog/when-the-chatbot-noticed-hero.jpg');background-position:right center">
-            <div class="txt">
-              <p class="eyebrow" style="color:#E4C86A">Featured · 11 December 2026</p>
-              <h2>When the Chatbot Noticed: Language Changes, Stroke Signs, and Familiar AI Tools</h2>
-              <p>A 60-year-old man in Jerusalem opened ChatGPT to fix a computer problem. The conversation was not about health.</p>
-            </div>
-          </div>
-        </a>
-    -->
     <ul class="list">
       <!-- DRAFT: new post list entry (Dec 11 pattern). Date assumes 17 December 2026. -->
-      <li><a href="the-new-red-button.html">The New Red Button: What the Miami G20 Missed About Human Control</a><span>Michael J. Long · 17 December 2026</span></li>
+      <li><a href="the-new-red-button.html">The New Red Button: What the Miami G20 Missed About Human Control</a><span>Michael J. Long · 17 December 2026</span><!-- DRAFT excerpt from the meta file -->
+        <span class="excerpt">The old red button was a physical switch under a human hand. The new one is a decision: whether a system is allowed to act without that hand still able to stop it. The Miami G20 left that question to each nation. The same question waits at every desk.</span></li>
       <li><a href="when-the-chatbot-noticed.html">When the Chatbot Noticed: Language Changes, Stroke Signs, and Familiar AI Tools</a><span>Michael J. Long · 11 December 2026</span></li>
       <li><a href="who-writes-the-rules-for-ai.html">Who writes the rules for AI?</a><span>Michael J. Long · 4 December 2026</span></li>
       <li><a href="visual-artists-guide.html">How Photographers Can Use AI Without Losing Their Style</a><span>Michael J. Long · 25 November 2026</span></li>
