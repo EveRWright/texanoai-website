@@ -40,6 +40,12 @@
       a.card .banner{background-image:none !important;padding-bottom:50vw}
       a.card .banner:after{background:url('/assets/blog/when-the-chatbot-noticed-hero.jpg') right bottom / 100% auto no-repeat;top:auto;height:56.25vw;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
     }
+    /* DRAFT: until Kit's mast lands, keep the new featured banner plain navy on phones.
+       The Dec 11 phone rule above paints when-the-chatbot-noticed-hero.jpg under a.card .banner. Remove/replace when the new plate is tuned. */
+    @media (max-width:640px){
+      a.card[href="the-new-red-button.html"] .banner{padding-bottom:0}
+      a.card[href="the-new-red-button.html"] .banner:after{background:#0E1628;top:0;height:auto;-webkit-mask-image:none;mask-image:none}
+    }
   </style>
   <link rel="stylesheet" href="/assets/nav-guides.css?v=20261203" />
   <script src="/assets/nav-guides.js?v=20261203" defer></script>
@@ -81,15 +87,18 @@
         </div>
       </div>
     </a>
-    <a class="card" href="when-the-chatbot-noticed.html">
-      <div class="banner" style="background-image:url('/assets/blog/when-the-chatbot-noticed-hero.jpg');background-position:right center">
-        <div class="txt">
-          <p class="eyebrow" style="color:#E4C86A">Featured · 11 December 2026</p>
-          <h2>When the Chatbot Noticed: Language Changes, Stroke Signs, and Familiar AI Tools</h2>
-          <p>A 60-year-old man in Jerusalem opened ChatGPT to fix a computer problem. The conversation was not about health.</p>
-        </div>
-      </div>
-    </a>
+    <!-- HELD (draft option, pending Michael): the previous featured card, "When the Chatbot Noticed", kept here intact.
+         Restore it in place of the card above only if Michael keeps the Dec 11 post featured.
+        <a class="card" href="when-the-chatbot-noticed.html">
+          <div class="banner" style="background-image:url('/assets/blog/when-the-chatbot-noticed-hero.jpg');background-position:right center">
+            <div class="txt">
+              <p class="eyebrow" style="color:#E4C86A">Featured · 11 December 2026</p>
+              <h2>When the Chatbot Noticed: Language Changes, Stroke Signs, and Familiar AI Tools</h2>
+              <p>A 60-year-old man in Jerusalem opened ChatGPT to fix a computer problem. The conversation was not about health.</p>
+            </div>
+          </div>
+        </a>
+    -->
     <ul class="list">
       <!-- DRAFT: new post list entry (Dec 11 pattern). Date assumes 17 December 2026. -->
       <li><a href="the-new-red-button.html">The New Red Button: What the Miami G20 Missed About Human Control</a><span>Michael J. Long · 17 December 2026</span></li>
