@@ -101,6 +101,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.texanoai.com/blog/the-new-red-button.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.texanoai.com/blog/when-the-chatbot-noticed.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
