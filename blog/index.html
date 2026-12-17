@@ -41,10 +41,10 @@
       a.card .banner:after{background:url('/assets/blog/when-the-chatbot-noticed-hero.jpg') right bottom / 100% auto no-repeat;top:auto;height:56.25vw;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
     }
     /* DRAFT: until Kit's mast lands, keep the new featured banner plain navy on phones.
-       The Dec 11 phone rule above paints when-the-chatbot-noticed-hero.jpg under a.card .banner. Remove/replace when the new plate is tuned. */
+       (Class selector, because the Netlify preview serves pretty URLs and drops .html from hrefs.) The Dec 11 phone rule above paints when-the-chatbot-noticed-hero.jpg under a.card .banner. Remove/replace when the new plate is tuned. */
     @media (max-width:640px){
-      a.card[href="the-new-red-button.html"] .banner{padding-bottom:0}
-      a.card[href="the-new-red-button.html"] .banner:after{background:#0E1628;top:0;height:auto;-webkit-mask-image:none;mask-image:none}
+      a.card.featured-redbutton .banner{padding-bottom:0}
+      a.card.featured-redbutton .banner:after{background:#0E1628;top:0;height:auto;-webkit-mask-image:none;mask-image:none}
     }
   </style>
   <link rel="stylesheet" href="/assets/nav-guides.css?v=20261203" />
@@ -78,7 +78,7 @@
          IMAGE SLOT (Kit): featured banner uses the post masthead /assets/blog/the-new-red-button-mast.jpg (1920x1080). Plain navy until it lands.
          The Dec 11 plate-specific crop rules above (a.card .banner ...) stay until the new plate's crop is tuned.
          If Michael keeps "When the Chatbot Noticed" featured, restore the original card below. -->
-    <a class="card" href="the-new-red-button.html">
+    <a class="card featured-redbutton" href="the-new-red-button.html">
       <div class="banner" style="background-image:none">
         <div class="txt">
           <p class="eyebrow" style="color:#E4C86A">Featured · 17 December 2026</p>
