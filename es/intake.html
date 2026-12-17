@@ -193,15 +193,13 @@
       <h2>Empiece aquí</h2>
       <p style="color:var(--muted);max-width:54ch;margin-bottom:28px;">Una persona lee esto. Nadie pulsa “generar compañero”.</p>
 
-      <form class="contact-form intake-form" action="https://formsubmit.co/eve@texanoai.com" method="POST" style="margin-bottom:48px;">
-        <input type="hidden" name="_subject" value="TexanoAI Companion Intake (ES)" />
-        <input type="hidden" name="_cc" value="michael@texanoai.com" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_next" value="https://www.texanoai.com/es/thanks-intake.html" />
+      <form class="contact-form intake-form" name="intake-v1-es" action="/es/thanks-intake.html" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="margin-bottom:48px;">
+        <input type="hidden" name="form-name" value="intake-v1-es" />
+        <input type="hidden" name="subject" value="TexanoAI Companion Intake (v1 ES)" />
+        <input type="hidden" name="form_source" value="intake-v1-es" />
         <input type="hidden" name="language" value="es" />
         <input type="hidden" name="intake_ref" id="intake_ref" value="" />
-        <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p hidden aria-hidden="true"><label>Leave empty <input type="text" name="bot-field" class="honey" tabindex="-1" autocomplete="off" /></label></p>
 
         <label>Nombre o cómo le dicen
           <input type="text" name="name" required maxlength="120" autocomplete="name" />
