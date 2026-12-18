@@ -469,13 +469,11 @@
       <div class="eyebrow">Next</div>
       <h2>Start a conversation</h2>
       <p style="color:var(--muted)">One team or one human. The form lands in TexanoAI™ mail — no app to install. We talk first. We do not publish a kit you can copy.</p>
-      <form class="contact-form" action="https://formsubmit.co/eve@texanoai.com" method="POST">
-        <input type="hidden" name="_subject" value="TexanoAI™ site inquiry" />
-        <input type="hidden" name="_cc" value="tio@texanoai.com" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_next" value="https://www.texanoai.com/thanks.html" />
-        <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <form class="contact-form" name="contact" action="/thanks.html" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact" />
+        <input type="hidden" name="subject" value="TexanoAI™ site inquiry" />
+        <input type="hidden" name="form_source" value="home-contact" />
+        <p hidden aria-hidden="true"><label>Leave empty <input type="text" name="bot-field" class="honey" tabindex="-1" autocomplete="off" /></label></p>
         <label>Name
           <input type="text" name="name" required maxlength="120" autocomplete="name" />
         </label>

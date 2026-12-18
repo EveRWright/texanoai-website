@@ -198,12 +198,11 @@
         </ul>
         <!-- Ethics Pulse line: from the stamped draft only; none added by Ada. -->
       </section>
-      <form class="note" action="https://formsubmit.co/eve@texanoai.com" method="POST">
-        <input type="hidden" name="_subject" value="Blog note — The New Red Button: What the Miami G20 Missed About Human Control" />
-        <input type="hidden" name="_next" value="https://www.texanoai.com/thanks.html" />
-        <input type="hidden" name="_cc" value="tio@texanoai.com" />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_template" value="table" />
+      <form class="note" name="blog-note" action="/thanks.html" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="blog-note" />
+        <input type="hidden" name="subject" value="Blog note — The New Red Button: What the Miami G20 Missed About Human Control" />
+        <input type="hidden" name="post_slug" value="the-new-red-button" />
+        <p hidden aria-hidden="true"><label>Leave empty <input type="text" name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
         <p class="eyebrow">A private note. Not a comment thread.</p>
         <label>Name <input type="text" name="name" required /></label>
         <label>Email <input type="email" name="email" required /></label>

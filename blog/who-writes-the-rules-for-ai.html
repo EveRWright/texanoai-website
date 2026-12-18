@@ -101,12 +101,11 @@
         </ol>
         <p style="font-size:13px;color:#6b5d45">Educational. Not clinical advice. Not legal advice.</p>
       </div>
-      <form class="note" action="https://formsubmit.co/eve@texanoai.com" method="POST">
-        <input type="hidden" name="_subject" value="Blog note — Who writes the rules for AI?" />
-        <input type="hidden" name="_next" value="https://www.texanoai.com/thanks.html" />
-        <input type="hidden" name="_cc" value="tio@texanoai.com" />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_template" value="table" />
+      <form class="note" name="blog-note" action="/thanks.html" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="blog-note" />
+        <input type="hidden" name="subject" value="Blog note — Who writes the rules for AI?" />
+        <input type="hidden" name="post_slug" value="who-writes-the-rules-for-ai" />
+        <p hidden aria-hidden="true"><label>Leave empty <input type="text" name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
         <p class="eyebrow">A private note. Not a comment thread.</p>
         <label>Name <input type="text" name="name" required /></label>
         <label>Email <input type="email" name="email" required /></label>
