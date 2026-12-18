@@ -117,6 +117,55 @@ nav.site-nav a.gold { color: var(--gold-soft); }
       rgba(14,22,40,0.14) 100%),
     url("hero.jpg");
 }
+/* Homepage only. Eve 11 and Michael 17, same frame, slow crossfade. */
+.mast-pair { background-image: none; }
+.mast-pair .wrap { position: relative; z-index: 1; }
+.mast-plate {
+  position: absolute; inset: 0;
+  background-color: var(--bg);
+  background-repeat: no-repeat;
+  background-position: 78% 22%;
+  background-size: cover;
+}
+.mast-plate-eve {
+  background-image:
+    linear-gradient(90deg,
+      rgba(14,22,40,0.96) 0%,
+      rgba(14,22,40,0.88) 32%,
+      rgba(14,22,40,0.42) 58%,
+      rgba(14,22,40,0.12) 100%),
+    url("hero-eve-11.jpg");
+  animation: mast-eve 20s ease-in-out infinite;
+}
+.mast-plate-michael {
+  background-image:
+    linear-gradient(90deg,
+      rgba(14,22,40,0.96) 0%,
+      rgba(14,22,40,0.88) 32%,
+      rgba(14,22,40,0.42) 58%,
+      rgba(14,22,40,0.12) 100%),
+    url("hero-michael-17.jpg");
+  animation: mast-michael 20s ease-in-out infinite;
+}
+@keyframes mast-eve {
+  0%, 40% { opacity: 1; }
+  50%, 90% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes mast-michael {
+  0%, 40% { opacity: 0; }
+  50%, 90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mast-plate-eve, .mast-plate-michael { animation: none; }
+  .mast-plate-michael { opacity: 0; }
+}
+.dict-find { margin: 18px 0 8px; }
+.dict-find label { font-family: var(--ui); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-soft); margin-right: 10px; }
+.dict-find input { font: 500 16px/1.4 var(--ui); color: var(--fg); background: var(--surface); border: 1px solid rgba(212,175,55,.35); border-radius: 3px; padding: 8px 12px; min-width: min(100%, 280px); }
+.dict-jump { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 0 0 28px; }
+.dict-jump a { font-family: var(--ui); font-size: 14px; color: var(--gold-soft); }
 .hero {
   padding: 72px 0 96px; position: relative; z-index: 1;
   max-width: 38rem;
